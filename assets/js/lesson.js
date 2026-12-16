@@ -143,6 +143,9 @@
   function game(box) {
     var TICK = 40, state, entered, clock, busyUntil, timerMark, timerDuration, led, timer = null;
     var down = { red: false, blue: false };
+    /* A quick tap can start and end between two passes. Remember it until the next pass has seen it. */
+    var tapped = { red: false, blue: false };
+    function pressed(colour) { return down[colour] || tapped[colour]; }
 
     var start = button('Start');
     var again = button('Restart');
@@ -179,6 +182,7 @@
 
     function press(colour, v) {
       down[colour] = v;
+      if (v && timer) tapped[colour] = true;
       players[colour].classList.toggle('down', v);
       draw();
     }
@@ -199,8 +203,8 @@
           say('timer expired, press your buttons!'); led = 'white'; go(2);
         }
       } else if (state === 2) {
-        if (down.red) { say('red won'); go(3); }
-        else if (down.blue) { say('blue won'); go(4); }
+        if (pressed('red')) { say('red won'); go(3); }
+        else if (pressed('blue')) { say('blue won'); go(4); }
       } else if (!entered) {
         led = state === 3 ? 'red' : 'blue'; entered = true; busyUntil = clock + 3000;
       } else go(0);
@@ -212,8 +216,8 @@
       ledEl.setAttribute('aria-label', 'LED is ' + led);
       lines.forEach(function (d, i) { d.classList.toggle('on', CODE[i][0] === lit); });
       var t = 'current_state = ' + state + '\n  (' + NAMES[state] + ')\n' +
-        'red_button.value = ' + (down.red ? 'True' : 'False') + '\n' +
-        'blue_button.value = ' + (down.blue ? 'True' : 'False');
+        'red_button.value = ' + (pressed('red') ? 'True' : 'False') + '\n' +
+        'blue_button.value = ' + (pressed('blue') ? 'True' : 'False');
       if (showTimer.checked) t += '\ntimer: ' + (state === 1 ? ((clock - timerMark) / 1000).toFixed(1) + ' of ' + timerDuration + ' s' : 'not checked now');
       vars.style.whiteSpace = 'pre-wrap';
       vars.textContent = t;
@@ -221,7 +225,7 @@
     function started() { return clock > 0; }
     function run(on) {
       clearInterval(timer);
-      timer = on ? setInterval(function () { clock += TICK; pass(); draw(); }, TICK) : null;
+      timer = on ? setInterval(function () { clock += TICK; pass(); draw(); tapped.red = tapped.blue = false; }, TICK) : null;
       start.textContent = on ? 'Pause' : 'Start';
     }
     function reset() {
@@ -235,8 +239,8 @@
     showTimer.addEventListener('change', draw);
     function key(v) {
       return function (e) {
-        if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target !== showTimer) return;
-        if (e.ctrlKey || e.metaKey || e.altKey || !timer) return;
+        if (v && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target !== showTimer) return;
+        if (v && (e.ctrlKey || e.metaKey || e.altKey || !timer)) return;
         var k = e.key.toLowerCase();
         if (k === 'a') press('red', v);
         if (k === 'l') press('blue', v);
@@ -244,6 +248,8 @@
     }
     document.addEventListener('keydown', key(true));
     document.addEventListener('keyup', key(false));
+    /* Never leave a button stuck when the student switches to another window */
+    window.addEventListener('blur', function () { press('red', false); press('blue', false); });
     reset();
   }
 
