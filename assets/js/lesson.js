@@ -18,6 +18,12 @@
      What really happens.
      </div>
      </div>
+
+   Simulations (add markdown="0"):
+     <div class="sim game-sim"></div>               the reaction game with its code
+     <div class="sim game-sim" data-rules></div>    the same game with a choice of rules, without code
+     <div class="sim timer-sim"></div>              what timer_expired() works out
+     <div class="sim pin-practice"></div>           cable and pin number
 */
 (function () {
   function el(tag, cls, text) {
@@ -149,9 +155,18 @@
 
     var start = button('Start');
     var again = button('Restart');
+    /* With data-rules the student tries out repaired versions. The code stays hidden: writing it is the exercise. */
+    var choose = box.hasAttribute('data-rules') ? el('select') : null;
+    if (choose) {
+      [['original', 'Original game'], ['penalty', 'Rule A: too early is losing'], ['restart', 'Rule B: too early, wait again']].forEach(function (o) {
+        var x = el('option', '', o[1]); x.value = o[0]; choose.appendChild(x);
+      });
+    }
     var showTimer = el('input'); showTimer.type = 'checkbox';
     var timerLabel = el('label'); timerLabel.append(showTimer, 'Show the timer (spoils the game)');
-    var row = el('div', 'sim-row'); row.append(start, again, timerLabel);
+    var row = el('div', 'sim-row');
+    if (choose) { var chooseLabel = el('label', '', 'Version '); chooseLabel.append(choose); row.append(chooseLabel); }
+    row.append(start, again, timerLabel);
 
     var ledEl = el('div', 'sim-led');
     ledEl.setAttribute('role', 'img');
@@ -175,8 +190,9 @@
     var vars = el('div', 'sim-vars'), serial = el('div', 'sim-serial');
     serial.tabIndex = 0;
     var left = el('div'), right = el('div');
-    left.append(el('p', 'sim-caption', 'The main loop'), codeEl);
-    right.append(el('p', 'sim-caption', 'Variables right now'), vars, el('p', 'sim-caption', 'Serial monitor'), serial);
+    if (!choose) left.append(el('p', 'sim-caption', 'The main loop'), codeEl);
+    (choose ? left : right).append(el('p', 'sim-caption', 'Variables right now'), vars);
+    right.append(el('p', 'sim-caption', 'Serial monitor'), serial);
     var panels = el('div', 'sim-panels'); panels.append(left, right);
     box.append(row, table, panels);
 
@@ -199,7 +215,12 @@
           say('starting game!'); entered = true; busyUntil = clock + 1000;
         } else { timerMark = clock; go(1); }
       } else if (state === 1) {
-        if (clock - timerMark > timerDuration * 1000) {
+        var rule = choose ? choose.value : 'original';
+        if (rule === 'penalty' && pressed('red')) { say('red was too early'); go(4); }
+        else if (rule === 'penalty' && pressed('blue')) { say('blue was too early'); go(3); }
+        else if (rule === 'restart' && (pressed('red') || pressed('blue'))) {
+          timerMark = clock; timerDuration = 3 + Math.floor(Math.random() * 8);
+        } else if (clock - timerMark > timerDuration * 1000) {
           say('timer expired, press your buttons!'); led = 'white'; go(2);
         }
       } else if (state === 2) {
@@ -237,6 +258,7 @@
     start.addEventListener('click', function () { run(!timer); });
     again.addEventListener('click', function () { reset(); run(true); });
     showTimer.addEventListener('change', draw);
+    if (choose) choose.addEventListener('change', reset);
     function key(v) {
       return function (e) {
         if (v && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && e.target !== showTimer) return;
@@ -253,10 +275,42 @@
     reset();
   }
 
+  /* --- The timer: the same sum as timer_expired() in the game --- */
+  function timerSim(box) {
+    var born = Date.now() - 120000, mark = 0, duration = 0;
+    function now() { return (Date.now() - born) / 1000; }
+    var label = el('label', '', 'Seconds ');
+    var secs = el('select');
+    [3, 5, 10].forEach(function (n) { var o = el('option', '', String(n)); o.value = n; secs.appendChild(o); });
+    secs.value = 5;
+    label.append(secs);
+    var set = button('');
+    function name() { set.textContent = 'Run set_timer(' + secs.value + ')'; }
+    secs.addEventListener('change', name);
+    name();
+    set.addEventListener('click', function () { duration = +secs.value; mark = now(); draw(); });
+    var row = el('div', 'sim-row'); row.append(label, set);
+    var out = el('div', 'sim-vars sim-timer');
+    function draw() {
+      var t = now(), past = t - mark, done = past > duration;
+      out.textContent = 'time.monotonic()  ' + t.toFixed(1) + '   the clock, always running\n' +
+        'timer_mark        ' + mark.toFixed(1) + '   the time when the timer was set\n' +
+        'timer_duration    ' + duration + '\n\n' +
+        t.toFixed(1) + ' - ' + mark.toFixed(1) + ' > ' + duration + '\n' +
+        past.toFixed(1) + ' > ' + duration + '\n' +
+        'timer_expired() gives back ' + (done ? 'True' : 'False');
+      out.classList.toggle('done', done);
+    }
+    box.append(row, out);
+    draw();
+    setInterval(draw, 100);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.quiz').forEach(quiz);
     document.querySelectorAll('.predict').forEach(predict);
     document.querySelectorAll('.pin-practice').forEach(pins);
     document.querySelectorAll('.game-sim').forEach(game);
+    document.querySelectorAll('.timer-sim').forEach(timerSim);
   });
 })();

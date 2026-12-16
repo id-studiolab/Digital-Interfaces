@@ -10,6 +10,8 @@ nav_order: 0
 
 [Week 1: Reaction game](weeks/week-1/index.md)
 
+[Week 2: Make it fair](weeks/week-2/index.md)
+
 ## Assignments
 
 [1: Reaction Game - Discover](assignments/01-reaction-game-discover/index.md)

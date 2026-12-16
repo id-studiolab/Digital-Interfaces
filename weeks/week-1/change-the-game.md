@@ -151,3 +151,4 @@ Is one of these difficult? Take that one to your coach or the helpdesk on Wednes
 **Next week** you'll repair the trick with the pressed button, and look inside the functions. Until then, think about what kind of game yours could be.
 
 [Back to the week overview](./){: .btn }
+[Go to week 2](../week-2/){: .btn .btn-blue }

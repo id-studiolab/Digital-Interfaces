@@ -10,6 +10,9 @@ After last week’s assignment, in which we built the hardware and wrote the cod
 
 The standard game consists of two buttons and one LED, but there are many possible variations that can strongly influence the gameplay. This week, the focus is on the embodiment, but small adjustments to the code can always be made if they support your design and improve the gameplay.
 
+{: .note }
+The [week 2 lesson](../../weeks/week-2/index.md) helps you make the game fair and add a rule of your own.
+
 ## Commercial Reaction Games
 
 |        Catching Sticks Game          |  Whac-A-Mole  |
