@@ -72,3 +72,5 @@
 .sim-caption { font-weight: 600; margin: 0 0 0.3rem; }
 .sim-panels .sim-vars { margin-bottom: 1rem; }
 @media (max-width: 640px) { .sim-panels { grid-template-columns: minmax(0, 1fr); } }
+.sim-timer { white-space: pre; border-left: 4px solid #b9b5c0; }
+.sim-timer.done { border-left-color: #1c7a3d; background: #e6f4ea; }
