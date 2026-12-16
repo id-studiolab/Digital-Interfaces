@@ -1,0 +1,74 @@
+/* Weekly lessons: quiz, predict-and-compare, pin practice and game simulation */
+.quiz, .predict, .sim {
+  border: 1px solid #d9d6de;
+  border-left: 4px solid #E94A3A;
+  border-radius: 4px;
+  padding: 0.9rem 1.1rem;
+  margin: 1.25rem 0;
+  background: #fff;
+}
+.quiz > :first-child, .predict > :first-child { margin-top: 0; }
+.quiz .options { display: grid; gap: 0.5rem; margin: 0.75rem 0 0; }
+.quiz .options > button { text-align: left; }
+.lesson-btn {
+  font: inherit;
+  line-height: 1.4;
+  color: #27262b;
+  background: #f5f4f7;
+  border: 1px solid #b9b5c0;
+  border-radius: 4px;
+  padding: 0.5rem 0.8rem;
+  cursor: pointer;
+}
+.lesson-btn:hover:not(:disabled) { background: #eae8ee; }
+.lesson-btn:focus-visible, .predict textarea:focus-visible, .sim select:focus-visible {
+  outline: 3px solid #1e6fd0; outline-offset: 2px;
+}
+.lesson-btn:disabled { cursor: default; opacity: 0.6; }
+.lesson-btn.is-right { border-color: #1c7a3d; background: #e6f4ea; opacity: 1; }
+.lesson-btn.is-wrong { border-color: #a8431c; background: #fbeee6; opacity: 1; }
+.feedback { margin: 0.75rem 0 0; min-height: 1.5em; }
+.predict textarea {
+  display: block; box-sizing: border-box; width: 100%; min-height: 4.2rem;
+  font: inherit; padding: 0.5rem; margin: 0.5rem 0;
+  border: 1px solid #b9b5c0; border-radius: 4px;
+}
+.predict .compare { border-top: 1px solid #d9d6de; margin-top: 0.9rem; padding-top: 0.5rem; }
+.main-content details { margin: 0.6rem 0; }
+.main-content details > summary { cursor: pointer; color: #b5301f; }
+
+/* Simulations */
+.sim h4 { margin-top: 0; }
+.sim-row { display: flex; flex-wrap: wrap; gap: 0.75rem 1rem; align-items: center; margin: 0.75rem 0; }
+.sim label { display: inline-flex; gap: 0.4rem; align-items: center; }
+.sim select { font: inherit; padding: 0.3rem; }
+.sim-table { display: flex; justify-content: space-around; align-items: center; gap: 0.75rem; padding: 1rem 0; }
+.sim-led {
+  width: 84px; height: 84px; border-radius: 50%; flex: none;
+  border: 3px solid #44434d; background: #2c2b33;
+  display: grid; place-items: center; color: #fff; font-size: 0.8rem;
+}
+.sim-led.white { background: #fff; color: #27262b; box-shadow: 0 0 26px #c9c6d1; }
+.sim-led.red { background: #d3201a; box-shadow: 0 0 26px #d3201a; }
+.sim-led.blue { background: #1b4fd6; box-shadow: 0 0 26px #1b4fd6; }
+.sim-player {
+  width: 92px; height: 92px; border-radius: 50%; border: 0; color: #fff;
+  font: inherit; font-weight: 600; line-height: 1.25; cursor: pointer;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.sim-player.red { background: #b81a15; }
+.sim-player.blue { background: #1b45b8; }
+.sim-player.down { transform: scale(0.92); box-shadow: inset 0 0 0 5px rgba(255,255,255,0.6); }
+.sim-player:focus-visible { outline: 3px solid #27262b; outline-offset: 3px; }
+.sim-panels { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; }
+.sim-code, .sim-vars, .sim-serial {
+  font-family: "SFMono-Regular", menlo, consolas, monospace; font-size: 0.75rem; line-height: 1.55;
+  background: #f5f4f7; border-radius: 4px; padding: 0.6rem 0; overflow-x: auto;
+}
+.sim-code div { white-space: pre; padding: 0 0.7rem; min-width: max-content; border-left: 4px solid transparent; color: #57545f; }
+.sim-code div.on { background: #ffe9a8; border-left-color: #b57900; color: #1d1c20; }
+.sim-vars, .sim-serial { padding: 0.6rem 0.7rem; }
+.sim-serial { white-space: pre-wrap; height: 9.5em; overflow-y: auto; box-sizing: border-box; }
+.sim-caption { font-weight: 600; margin: 0 0 0.3rem; }
+.sim-panels .sim-vars { margin-bottom: 1rem; }
+@media (max-width: 640px) { .sim-panels { grid-template-columns: minmax(0, 1fr); } }

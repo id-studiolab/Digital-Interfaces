@@ -6,6 +6,10 @@ nav_order: 0
 
 # Digital Interfaces
 
+## Weekly lessons
+
+[Week 1: Reaction game](weeks/week-1/index.md)
+
 ## Assignments
 
 [1: Reaction Game - Discover](assignments/01-reaction-game-discover/index.md)

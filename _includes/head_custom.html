@@ -6,3 +6,8 @@
 
 
 
+{% if page.lesson %}
+<!-- Weekly lessons: quizzes, predictions and simulations -->
+<script src="{{ '/assets/js/lesson.js' | relative_url }}" type="text/javascript"></script>
+<link rel="stylesheet" href="{{ '/assets/css/lesson.css' | relative_url }}">
+{% endif %}

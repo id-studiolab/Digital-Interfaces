@@ -13,6 +13,9 @@ Your kit contains a touch sensor that can act as a button but there is only one.
 ---
 
 ## Coding Instructions
+{: .note }
+First time programming? The [week 1 lesson](../../weeks/week-1/index.md) takes you through this code step by step.
+
 In this tutorial, you’ll learn how to set up a CircuitPython program to bring your microcontroller, buttons, and LED to life. We’ll guide you through an example designed to match the behavior outlined in the Acting Machine Diagram (shown below). Take your time to study the code and understand how everything fits together.
 
 As you work through the tutorial, you’ll explore key Python concepts such as declaring variables, using loops (`while`), making decisions with `if` and `elif` statements, and defining and using functions. Additionally, you’ll learn to work with the `neopixel` library to control LED colors, giving your prototype a vibrant and interactive feel.
