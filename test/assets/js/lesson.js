@@ -24,6 +24,7 @@
      <div class="sim game-sim" data-rules></div>    the same game with a choice of rules, without code
      <div class="sim timer-sim"></div>              what timer_expired() works out
      <div class="sim pin-practice"></div>           cable and pin number
+     <div class="sim pad-sim" data-pad="stuck"></div>   game controller; also "flood" and "works"
 */
 (function () {
   function el(tag, cls, text) {
@@ -306,11 +307,71 @@
     setInterval(draw, 100);
   }
 
+  /* --- Game controller: what the button does and what the laptop notices --- */
+  function pad(box) {
+    var kind = box.getAttribute('data-pad'), CELLS = 60;
+    var held = false, tapped = false, keyDown = false, count = 0;
+    var b = el('button', 'sim-player red', 'button');
+    b.type = 'button';
+    function set(v) { held = v; if (v) tapped = true; b.classList.toggle('down', v); }
+    b.addEventListener('pointerdown', function (e) { b.setPointerCapture(e.pointerId); set(true); });
+    ['pointerup', 'pointercancel', 'lostpointercapture', 'blur'].forEach(function (n) { b.addEventListener(n, function () { set(false); }); });
+    b.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) set(true); } });
+    b.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') set(false); });
+    window.addEventListener('blur', function () { set(false); });
+
+    var info = el('div', 'sim-vars');
+    info.style.whiteSpace = 'pre-wrap';
+    var again = button('Unplug and start again');
+    var row = el('div', 'sim-row'); row.append(b, info, again);
+    function strip(name) {
+      var line = el('div', 'strip'), cells = [];
+      line.appendChild(el('span', 'strip-name', name));
+      var track = el('div', 'strip-track');
+      for (var i = 0; i < CELLS; i++) { var c = el('i'); cells.push(c); track.appendChild(c); }
+      line.appendChild(track);
+      return { el: line, push: function (cls) {
+        for (var i = 0; i < CELLS - 1; i++) cells[i].className = cells[i + 1].className;
+        cells[CELLS - 1].className = cls;
+      } };
+    }
+    var buttonStrip = strip('Button'), keyStrip = strip('Space key');
+    var strips = el('div', 'strips');
+    strips.setAttribute('aria-hidden', 'true');
+    strips.append(buttonStrip.el, keyStrip.el);
+    box.append(row, strips);
+
+    /* One pass every 0.07 s, just like the code of the assignment */
+    function pass() {
+      var pressed = held || tapped, mark = '';
+      tapped = false;
+      if (kind === 'flood') {
+        if (pressed) { count++; mark = 'tap'; }
+      } else {
+        if (pressed && !keyDown) { keyDown = true; count++; }
+        else if (!pressed && keyDown && kind === 'works') keyDown = false;
+        mark = keyDown ? 'down' : '';
+      }
+      buttonStrip.push(pressed ? 'down' : '');
+      keyStrip.push(mark);
+      info.textContent = 'button.value = ' + (pressed ? 'True' : 'False') + '\n' +
+        'Space key on the laptop: ' + (mark === 'tap' ? 'down and up' : keyDown ? 'down' : 'up') + '\n' +
+        'Times the key went down: ' + count;
+    }
+    again.addEventListener('click', function () {
+      keyDown = false; count = 0;
+      for (var i = 0; i < CELLS; i++) { buttonStrip.push(''); keyStrip.push(''); }
+    });
+    pass();
+    setInterval(pass, 70);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.quiz').forEach(quiz);
     document.querySelectorAll('.predict').forEach(predict);
     document.querySelectorAll('.pin-practice').forEach(pins);
     document.querySelectorAll('.game-sim').forEach(game);
     document.querySelectorAll('.timer-sim').forEach(timerSim);
+    document.querySelectorAll('.pad-sim').forEach(pad);
   });
 })();
