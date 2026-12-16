@@ -43,7 +43,7 @@ Here below we present a template with **almost** everything you need to make you
 
 Your assignment is to use the template code and the acting machine diagram here below to create a working controller.
 
-**Before starting**, if it's your first time coding or has been a while since the last time, we created this page that quickly introduces you to some key coding elements: [Coding instructions](coding_instructions.md)
+**Before starting**, do the [week 3 lesson](../../weeks/week-3/index.md). It takes you from the diagram to your own code, step by step. Is it your first time coding, or has it been a while? Then begin with the [four ideas of week 1](../../weeks/week-1/four-ideas.md).
 
 | Acting Machine Diagram | 
 | -------------------------------------- | 
@@ -81,7 +81,7 @@ key = Keycode.SPACE
 
 ##--- Button variables
 
-## Define a new button variable and assign it to port D13 of our board
+## Define a new button variable and assign it to port D6 of our board
 button = digitalio.DigitalInOut(board.D6)
 
 ## Define the button as an input component
@@ -108,14 +108,51 @@ while True:
 
 ```
 
-If you are struggling with the assignment we provide the solution here below.
-**Attention:** Keep in mind that from next week on you won't find a solution to the assignments, so you should take this opportunity to become familiar with programming concepts and try hard to make the code work.
+### Stuck?
 
+Try to write the loop yourself first, even if it doesn't work straight away. That's where you learn the most. Open one hint at a time.
 
-{: .warning } 
-Jumping straight to the solution might seem tempting, but it’s important to work through the assignment on your own first. By skipping ahead, you’ll miss out on learning critical concepts and skills that are essential for the next stages of the course. 
+<details markdown="1">
+<summary>Hint 1: where do I start?</summary>
+
+The diagram has two arrows. Say each one aloud: "In the state ..., when ..., then ..., and go to ..." Every arrow becomes one piece of code. The [week 3 lesson](../../weeks/week-3/from-diagram-to-code.md#from-arrow-to-code) shows how.
+</details>
+
+<details markdown="1">
+<summary>Hint 2: the shape</summary>
+
+```python
+if current_state == ...:
+    if ...:
+        ...
+        current_state = ...
+
+elif current_state == ...:
+    if ...:
+        ...
+        current_state = ...
+```
+</details>
+
+<details markdown="1">
+<summary>Hint 3: the first arrow</summary>
+
+```python
+if current_state == state_wait:
+    if button.value:
+        keyboard.press(key)
+        current_state = state_button_is_pressed
+```
+</details>
+
+<details markdown="1">
+<summary>The solution</summary>
+
+Have you written something for both arrows? Then compare your version with ours, line by line.
 
 [Code solution](code_solution.md){: .btn .btn-blue }
+</details>
+
 
 --- 
 

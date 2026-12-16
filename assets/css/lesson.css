@@ -74,3 +74,10 @@
 @media (max-width: 640px) { .sim-panels { grid-template-columns: minmax(0, 1fr); } }
 .sim-timer { white-space: pre; border-left: 4px solid #b9b5c0; }
 .sim-timer.done { border-left-color: #1c7a3d; background: #e6f4ea; }
+.pad-sim .sim-vars { flex: 1 1 15rem; }
+.strip { display: flex; align-items: center; gap: 0.6rem; margin: 0.4rem 0; }
+.strip-name { flex: 0 0 5.5rem; font-size: 0.85rem; }
+.strip-track { display: flex; flex: 1; height: 22px; background: #f5f4f7; border-radius: 3px; overflow: hidden; }
+.strip-track i { flex: 1; }
+.strip-track i.down { background: #b81a15; }
+.strip-track i.tap { background: linear-gradient(to right, #b81a15 50%, transparent 50%); }

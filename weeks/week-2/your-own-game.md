@@ -163,3 +163,4 @@ Try to do this without looking back:
 Put a short comment above every piece you changed, such as `# too early: the other player wins`. It helps your coach, and it helps you when you open this code again later.
 
 [Back to the week overview](./){: .btn }
+[Go to week 3](../week-3/){: .btn .btn-blue }

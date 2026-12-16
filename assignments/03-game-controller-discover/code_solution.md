@@ -11,14 +11,14 @@ has_children: false
 
 ```python
 while True:
-    if current_state is state_wait:
-        if button.value == True:
+    if current_state == state_wait:
+        if button.value:
             keyboard.press(key)  # Send our defined key as a command...
             print("button is pressed") #Print a confirmation in the serial monitor
             current_state = state_button_is_pressed # Update our state
-       
-    if current_state is state_button_is_pressed:
-        if button.value == False:
+
+    elif current_state == state_button_is_pressed:
+        if not button.value:
             keyboard.release_all()  # and release all keys again
             print("button is released") # Print a confirmation in the serial monitor
             current_state = state_wait # Reset the state
