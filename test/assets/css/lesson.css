@@ -81,3 +81,10 @@
 .strip-track i { flex: 1; }
 .strip-track i.down { background: #b81a15; }
 .strip-track i.tap { background: linear-gradient(to right, #b81a15 50%, transparent 50%); }
+.threshold-sim input[type=range] { width: 12rem; max-width: 50vw; vertical-align: middle; }
+.threshold-sim label strong { display: inline-block; min-width: 4.5em; font-weight: 600; }
+.plot { display: block; width: 100%; height: auto; background: #f5f4f7; border-radius: 4px; margin: 0.5rem 0; }
+.plot-trace { fill: none; stroke: #27262b; stroke-width: 2; }
+.plot-near { stroke: #b81a15; stroke-width: 2; stroke-dasharray: 6 4; }
+.plot-far { stroke: #1b45b8; stroke-width: 2; stroke-dasharray: 6 4; }
+.plot-label { font: 600 14px system-ui, sans-serif; fill: #6e6b75; }

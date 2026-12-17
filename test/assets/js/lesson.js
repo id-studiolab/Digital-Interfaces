@@ -25,6 +25,7 @@
      <div class="sim timer-sim"></div>              what timer_expired() works out
      <div class="sim pin-practice"></div>           cable and pin number
      <div class="sim pad-sim" data-pad="stuck"></div>   game controller; also "flood" and "works"
+     <div class="sim threshold-sim"></div>          distance sensor as a button; data-two for two thresholds
 */
 (function () {
   function el(tag, cls, text) {
@@ -366,6 +367,70 @@
     setInterval(pass, 70);
   }
 
+  /* --- A distance sensor used as a button, with one or two thresholds --- */
+  function threshold(box) {
+    var two = box.hasAttribute('data-two'), N = 90, MAX = 400, W = 600, H = 200;
+    var samples = [], keyDown = false, count = 0, last = 250;
+    function slider(label, min, max, value, step) {
+      var l = el('label', '', label + ' ');
+      var i = el('input'); i.type = 'range'; i.min = min; i.max = max; i.value = value; i.step = step || 5;
+      var v = el('strong'); l.append(i, v);
+      function show() { v.textContent = i.value + ' mm'; }
+      i.addEventListener('input', show); show();
+      return { label: l, input: i, get: function () { return +i.value; }, set: function (x) { i.value = x; show(); } };
+    }
+    var hand = slider('Your hand is at', 20, 380, 250);
+    var near = slider(two ? 'Press below' : 'Threshold', 40, 300, 100);
+    var far = two ? slider('Let go above', 40, 340, 150) : null;
+    if (far) {
+      near.input.addEventListener('input', function () { if (far.get() < near.get()) far.set(near.get()); });
+      far.input.addEventListener('input', function () { if (far.get() < near.get()) near.set(far.get()); });
+    }
+    var row = el('div', 'sim-row'); row.append(hand.label);
+    var row2 = el('div', 'sim-row'); row2.append(near.label); if (far) row2.append(far.label);
+
+    var NS = 'http://www.w3.org/2000/svg';
+    function svg(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    var plot = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'plot', role: 'img', 'aria-label': 'Graph of the measured distance over time' });
+    var nearLine = svg('line', { x1: 0, x2: W, 'class': 'plot-near' });
+    var farLine = svg('line', { x1: 0, x2: W, 'class': 'plot-far' });
+    var trace = svg('polyline', { 'class': 'plot-trace' });
+    var farText = svg('text', { x: 8, y: 20, 'class': 'plot-label' }); farText.textContent = 'far';
+    var closeText = svg('text', { x: 8, y: H - 10, 'class': 'plot-label' }); closeText.textContent = 'close';
+    plot.append(farText, closeText, nearLine); if (far) plot.append(farLine); plot.append(trace);
+    var y = function (mm) { return (H - Math.min(MAX, mm) / MAX * H).toFixed(1); };
+
+    var info = el('div', 'sim-vars'); info.style.whiteSpace = 'pre-wrap';
+    var again = button('Start again');
+    var row3 = el('div', 'sim-row'); row3.append(info, again);
+    var keyCells = [];
+    var keyTrack = el('div', 'strip-track');
+    for (var i = 0; i < N; i++) { var c = el('i'); keyCells.push(c); keyTrack.appendChild(c); }
+    var strip = el('div', 'strip'); strip.append(el('span', 'strip-name', 'Space key'), keyTrack);
+    strip.setAttribute('aria-hidden', 'true');
+    box.append(row, plot, strip, row2, row3);
+
+    /* One pass every 0.07 s: measure, then the two states of week 3 */
+    function pass() {
+      var d = Math.round(hand.get() + (Math.random() - 0.5) * 24);
+      last = d;
+      if (!keyDown && d < near.get()) { keyDown = true; count++; }
+      else if (keyDown && d > (far ? far.get() : near.get())) keyDown = false;
+      samples.push(d); if (samples.length > N) samples.shift();
+      keyCells.forEach(function (cell, i) { cell.className = keyCells[i + 1] ? keyCells[i + 1].className : ''; });
+      keyCells[N - 1].className = keyDown ? 'down' : '';
+      trace.setAttribute('points', samples.map(function (v, i) { return (i * W / (N - 1)).toFixed(1) + ',' + y(v); }).join(' '));
+      nearLine.setAttribute('y1', y(near.get())); nearLine.setAttribute('y2', y(near.get()));
+      if (far) { farLine.setAttribute('y1', y(far.get())); farLine.setAttribute('y2', y(far.get())); }
+      info.textContent = 'distance = ' + d + ' mm\n' +
+        'Space key on the laptop: ' + (keyDown ? 'down' : 'up') + '\n' +
+        'Times the key went down: ' + count;
+    }
+    again.addEventListener('click', function () { keyDown = false; count = 0; keyCells.forEach(function (c) { c.className = ''; }); });
+    pass();
+    setInterval(pass, 70);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.quiz').forEach(quiz);
     document.querySelectorAll('.predict').forEach(predict);
@@ -373,5 +438,6 @@
     document.querySelectorAll('.game-sim').forEach(game);
     document.querySelectorAll('.timer-sim').forEach(timerSim);
     document.querySelectorAll('.pad-sim').forEach(pad);
+    document.querySelectorAll('.threshold-sim').forEach(threshold);
   });
 })();
