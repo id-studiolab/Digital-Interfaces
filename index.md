@@ -14,6 +14,8 @@ nav_order: 0
 
 [Week 3: Game controller](weeks/week-3/index.md)
 
+[Week 4: Beyond buttons](weeks/week-4/index.md)
+
 ## Assignments
 
 [1: Reaction Game - Discover](assignments/01-reaction-game-discover/index.md)

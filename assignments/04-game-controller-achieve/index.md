@@ -7,6 +7,9 @@ has_children: true
 
 # Game Controller - Achieve
 
+{: .note }
+The [week 4 lesson](../../weeks/week-4/index.md) helps you use a sensor instead of a button, so the input suits your controller.
+
 This week we have the second embodiment assignment, this time for a game controller. When we think of a classic game controller, we often think of a joystick, and in more modern systems we almost always have a gamepad. However, the game controller is certainly not limited to these two options. Over the years, many different input devices have existed for home consoles. As early as the 1980s, the first Nintendo introduced the Light Gun to play Duck Hunt, and in 2006 they introduced the Nintendo Wii, which made use of player movement.
 
 |        Home Game Controllers  |
