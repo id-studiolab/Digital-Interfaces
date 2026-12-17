@@ -88,3 +88,11 @@
 .plot-near { stroke: #b81a15; stroke-width: 2; stroke-dasharray: 6 4; }
 .plot-far { stroke: #1b45b8; stroke-width: 2; stroke-dasharray: 6 4; }
 .plot-label { font: 600 14px system-ui, sans-serif; fill: #6e6b75; }
+.net { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.net-device { display: grid; gap: 0.5rem; align-content: start; }
+.net-field { display: grid !important; gap: 0.2rem; font-size: 0.85rem; }
+.net-field input { font: 0.8rem "SFMono-Regular", menlo, consolas, monospace; padding: 0.35rem; border: 1px solid #b9b5c0; border-radius: 4px; min-width: 0; }
+.net-got { margin: 0; font-size: 0.85rem; color: #57545f; }
+.net-got.flash { color: #1c7a3d; font-weight: 600; }
+.net-broker { margin-top: 1rem; }
+@media (max-width: 640px) { .net { grid-template-columns: 1fr; } }

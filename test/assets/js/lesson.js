@@ -26,6 +26,7 @@
      <div class="sim pin-practice"></div>           cable and pin number
      <div class="sim pad-sim" data-pad="stuck"></div>   game controller; also "flood" and "works"
      <div class="sim threshold-sim"></div>          distance sensor as a button; data-two for two thresholds
+     <div class="sim network-sim"></div>            two walkie-talkies, a broker and their topics
 */
 (function () {
   function el(tag, cls, text) {
@@ -431,6 +432,49 @@
     setInterval(pass, 70);
   }
 
+  /* --- Two devices and a broker: a message only arrives if the topics match exactly --- */
+  function network(box) {
+    var devices = [
+      { name: 'Sam', speak: 'Studio05-Sam-WalkieTalkie', listen: 'Studio05-Alex-WalkieTalkie' },
+      { name: 'Alex', speak: 'Studio05-Alex-WalkieTalkie', listen: 'Studio05-sam-WalkieTalkie' }
+    ];
+    var log = el('div', 'sim-serial');
+    log.setAttribute('aria-live', 'polite');
+    var cols = el('div', 'net');
+    function field(d, key, label) {
+      var l = el('label', 'net-field', label);
+      var i = el('input'); i.type = 'text'; i.value = d[key]; i.spellcheck = false;
+      i.addEventListener('input', function () { d[key] = i.value; });
+      l.appendChild(i);
+      return l;
+    }
+    function device(d, other) {
+      var col = el('div', 'net-device');
+      col.append(el('p', 'sim-caption', d.name + "'s walkie-talkie"), field(d, 'speak', 'Speak topic'), field(d, 'listen', 'Listen topic'));
+      var send = button('Send ping');
+      var got = el('p', 'net-got', 'Nothing received yet');
+      d.got = got;
+      send.addEventListener('click', function () {
+        var line = d.name + ' publishes "ping" on ' + d.speak;
+        if (d.speak === other.listen) {
+          line += '\n  -> passed on to ' + other.name;
+          other.got.textContent = 'Received "ping" on ' + other.listen;
+          other.got.classList.remove('flash'); void other.got.offsetWidth; other.got.classList.add('flash');
+        } else {
+          line += '\n  -> nobody listens to this topic. No error, the message is simply gone.';
+        }
+        log.textContent += line + '\n';
+        log.scrollTop = log.scrollHeight;
+      });
+      col.append(send, got);
+      return col;
+    }
+    var broker = el('div', 'net-broker');
+    broker.append(el('p', 'sim-caption', 'The broker (like the Shiftr dashboard)'), log);
+    cols.append(device(devices[0], devices[1]), device(devices[1], devices[0]));
+    box.append(cols, broker);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.quiz').forEach(quiz);
     document.querySelectorAll('.predict').forEach(predict);
@@ -439,5 +483,6 @@
     document.querySelectorAll('.timer-sim').forEach(timerSim);
     document.querySelectorAll('.pad-sim').forEach(pad);
     document.querySelectorAll('.threshold-sim').forEach(threshold);
+    document.querySelectorAll('.network-sim').forEach(network);
   });
 })();
