@@ -96,3 +96,4 @@ Try to do this without looking back:
 - Show your AI log, and explain one line you kept
 
 [Back to the week overview](./){: .btn }
+[Go to week 5](../week-5/){: .btn .btn-blue }

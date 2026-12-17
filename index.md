@@ -16,6 +16,8 @@ nav_order: 0
 
 [Week 4: Beyond buttons](weeks/week-4/index.md)
 
+[Week 5: Walkie-talkie](weeks/week-5/index.md)
+
 ## Assignments
 
 [1: Reaction Game - Discover](assignments/01-reaction-game-discover/index.md)

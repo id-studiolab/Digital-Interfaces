@@ -6,6 +6,9 @@ has_children: false
 ---
 
 # Walkie-Talkie - Discover
+
+{: .note }
+The [week 5 lesson](../../weeks/week-5/index.md) explains how messages travel, and helps you build and test the walkie-talkie step by step.
 This week you’ll build a small device that can send messages to someone else’s device. The message can be as simple as a single buzz, or something more structured—like a sequence in [Morse code](https://en.wikipedia.org/wiki/Morse_code).
 We’ll use [MQTT](https://mqtt.org/) (a lightweight messaging protocol commonly used in Internet of Things projects) to send your message to a server. Once your message is published to the server, someone else can subscribe to your topic and receive it on their device.
 
