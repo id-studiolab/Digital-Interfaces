@@ -22,6 +22,8 @@ nav_order: 0
 
 [Week 7: A creature that feels alive](weeks/week-7/index.md)
 
+[Week 8: Bring your creature to life](weeks/week-8/index.md)
+
 ## Assignments
 
 [1: Reaction Game - Discover](assignments/01-reaction-game-discover/index.md)

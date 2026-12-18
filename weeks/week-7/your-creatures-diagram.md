@@ -104,3 +104,4 @@ Try to do this without looking back:
 - Point to the arrow in your diagram that's most likely to flicker, and say how you prevent it
 
 [Back to the week overview](./){: .btn }
+[Go to week 8](../week-8/){: .btn .btn-blue }
