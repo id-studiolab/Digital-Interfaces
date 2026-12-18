@@ -101,3 +101,12 @@
 .press-got { min-height: 2.4rem; padding: 0.3rem 0.6rem; background: #f5f6fa; border-radius: 4px; font-size: 1.6rem; line-height: 1.5; letter-spacing: 0.3rem; word-break: break-all; }
 .press-mark.dash { color: #c4392b; }
 .press-sim .net-device { margin: 1rem 0; }
+.blk-led { width: 3.2rem; height: 3.2rem; border-radius: 50%; background: #2a2730; border: 3px solid #d5d2da; transition: background 0.05s; }
+.blk-led.white { background: #fffbe8; box-shadow: 0 0 18px #ffe9a8; }
+.blk-led.red { background: #e0402f; box-shadow: 0 0 18px #e0402f; }
+.seq-led { background: #fffbe8; box-shadow: 0 0 18px #ffe9a8; opacity: 0.08; flex: none; }
+.seq-top { display: flex; gap: 1rem; align-items: center; }
+.seq-text { flex: 1; min-width: 0; font: 0.8rem/1.5 "SFMono-Regular", menlo, consolas, monospace; padding: 0.5rem; border: 1px solid #b9b5c0; border-radius: 4px; }
+.seq-dot { fill: #c4392b; }
+.block-sim .sim-code { font-size: 0.72rem; margin: 0.5rem 0 0; }
+.blk-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
