@@ -105,3 +105,4 @@ Explain to someone next to you:
 
 [Extra: dots and dashes](dots-and-dashes){: .btn .btn-blue }
 [Back to the week overview](./){: .btn }
+[Go to week 7](../week-7/){: .btn .btn-blue }

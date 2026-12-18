@@ -28,6 +28,9 @@
      <div class="sim threshold-sim"></div>          distance sensor as a button; data-two for two thresholds
      <div class="sim network-sim"></div>            two walkie-talkies, a broker and their topics
      <div class="sim press-sim"></div>              hold a button: dot or dash, as the board measures it
+     <div class="sim block-sim"></div>              two creatures: one with time.sleep, one non-blocking
+     <div class="sim seq-sim" data-seq="..."></div> write a VarSpeed sequence and see the light move;
+                                                    data-seq holds the starting text, lines split by |
 */
 (function () {
   function el(tag, cls, text) {
@@ -528,6 +531,237 @@
     box.append(row, partner, row2);
   }
 
+  /* --- Blocking and non-blocking: the same creature written twice --- */
+  function blocking(box) {
+    var touched = false, t = 0, TICK = 0.02;
+    var CODE_A = [
+      'while True:',
+      '    if touch.value:',
+      '        set_led_color(led_red)',
+      '        time.sleep(0.1)',
+      '    else:',
+      '        set_led_color(led_white)',
+      '        time.sleep(1)',
+      '        set_led_color(led_off)',
+      '        time.sleep(1)'
+    ];
+    var CODE_B = [
+      'start_timer(1)',
+      'while True:',
+      '    if touch.value:',
+      '        set_led_color(led_red)',
+      '    elif is_timer_expired():',
+      '        if light_on:',
+      '            set_led_color(led_off)',
+      '            light_on = False',
+      '        else:',
+      '            set_led_color(led_white)',
+      '            light_on = True',
+      '        start_timer(1)',
+      '    time.sleep(0.05)'
+    ];
+    function creature(title, lines) {
+      var head = el('div', 'net-device');
+      var led = el('div', 'blk-led');
+      var said = el('p', 'net-got', 'Not touched yet');
+      var pre = el('div', 'sim-code'), rows = lines.map(function (l) { var x = el('div', '', l); pre.appendChild(x); return x; });
+      head.append(el('p', 'sim-caption', title), led, said);
+      var code = el('div', 'net-device'); code.append(el('p', 'sim-caption', title), pre);
+      return { head: head, code: code, led: led, said: said, rows: rows, colour: 'off', wake: 0, pc: 0, touchAt: null };
+    }
+    var A = creature('With time.sleep', CODE_A), B = creature('Non-blocking, with a timer', CODE_B);
+    B.timer = 0; B.on = false; B.wake = 0;
+    function show(c, colour, line) {
+      c.colour = colour; c.led.className = 'blk-led ' + colour;
+      c.rows.forEach(function (r, i) { r.classList.toggle('on', i === line); });
+      if (colour === 'red' && c.touchAt !== null) {
+        c.said.textContent = 'Reacted after ' + (t - c.touchAt).toFixed(2) + ' s';
+        c.touchAt = null;
+      }
+    }
+    function stepA() {
+      if (t < A.wake) return;
+      if (A.pc === 1) { show(A, 'off', 7); A.wake = t + 1; A.pc = 0; return; }
+      if (touched) { show(A, 'red', 3); A.wake = t + 0.1; }
+      else { show(A, 'white', 6); A.wake = t + 1; A.pc = 1; }
+    }
+    function stepB() {
+      if (t < B.wake) return;
+      if (touched) show(B, 'red', 3);
+      else if (t - B.timer > 1) {
+        if (B.on) { show(B, 'off', 6); B.on = false; } else { show(B, 'white', 9); B.on = true; }
+        B.timer = t;
+      } else B.rows.forEach(function (r, i) { r.classList.toggle('on', i === 12); });
+      B.wake = t + 0.05;
+    }
+    var touch = button('Touch both creatures');
+    touch.classList.add('press-hold');
+    function down(e) { if (e) e.preventDefault(); if (touched) return; touched = true; touch.classList.add('is-down'); A.touchAt = B.touchAt = t; A.said.textContent = B.said.textContent = 'Touched...'; }
+    function up() {
+      if (!touched) return; touched = false; touch.classList.remove('is-down');
+      [A, B].forEach(function (c) { if (c.touchAt !== null) { c.said.textContent = 'Missed your touch'; c.touchAt = null; } });
+    }
+    touch.addEventListener('pointerdown', function (e) { touch.setPointerCapture && touch.setPointerCapture(e.pointerId); down(e); });
+    touch.addEventListener('pointerup', up); touch.addEventListener('pointercancel', up);
+    touch.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); if (!e.repeat) down(); } });
+    touch.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); up(); } });
+    window.addEventListener('blur', up);
+    var heads = el('div', 'blk-heads'); heads.append(A.head, B.head);
+    var codes = el('div', 'net'); codes.append(A.code, B.code);
+    var row = el('div', 'sim-row'); row.append(touch, el('span', 'sim-caption', 'Hold it, or give a short tap'));
+    box.append(row, heads, codes);
+    box._sim = { tick: function (dt) { var end = t + dt; while (t < end) { t += TICK; stepA(); stepB(); } }, down: down, up: up };
+    setInterval(function () { if (document.hidden) return; box._sim.tick(0.04); }, 40);
+  }
+
+  /* --- VarSpeed, ported line by line so the page does what the library does on the board --- */
+  var EASE = (function () {
+    var P = Math.PI, pw = Math.pow, sin = Math.sin, cos = Math.cos, sq = Math.sqrt;
+    function bOut(t) {
+      if (t < 4 / 11) return 121 * t * t / 16;
+      if (t < 8 / 11) return (363 / 40 * t * t) - (99 / 10 * t) + 17 / 5;
+      if (t < 9 / 10) return (4356 / 361 * t * t) - (35442 / 1805 * t) + 16061 / 1805;
+      return (54 / 5 * t * t) - (513 / 25 * t) + 268 / 25;
+    }
+    function bIn(t) { return 1 - bOut(1 - t); }
+    return {
+      LinearInOut: function (t) { return t; },
+      QuadEaseInOut: function (t) { return t < 0.5 ? 2 * t * t : (-2 * t * t) + (4 * t) - 1; },
+      QuadEaseIn: function (t) { return t * t; },
+      QuadEaseOut: function (t) { return -(t * (t - 2)); },
+      CubicEaseIn: function (t) { return t * t * t; },
+      CubicEaseOut: function (t) { return (t - 1) * (t - 1) * (t - 1) + 1; },
+      CubicEaseInOut: function (t) { if (t < 0.5) return 4 * t * t * t; var p = 2 * t - 2; return 0.5 * p * p * p + 1; },
+      QuarticEaseIn: function (t) { return t * t * t * t; },
+      QuarticEaseOut: function (t) { return (t - 1) * (t - 1) * (t - 1) * (1 - t) + 1; },
+      QuarticEaseInOut: function (t) { if (t < 0.5) return 8 * t * t * t * t; var p = t - 1; return -8 * p * p * p * p + 1; },
+      QuinticEaseIn: function (t) { return t * t * t * t * t; },
+      QuinticEaseOut: function (t) { return (t - 1) * (t - 1) * (t - 1) * (t - 1) * (t - 1) + 1; },
+      QuinticEaseInOut: function (t) { if (t < 0.5) return 16 * t * t * t * t * t; var p = 2 * t - 2; return 0.5 * p * p * p * p * p + 1; },
+      SineEaseIn: function (t) { return sin((t - 1) * P / 2) + 1; },
+      SineEaseOut: function (t) { return sin(t * P / 2); },
+      SineEaseInOut: function (t) { return 0.5 * (1 - cos(t * P)); },
+      CircularEaseIn: function (t) { return 1 - sq(1 - t * t); },
+      CircularEaseOut: function (t) { return sq((2 - t) * t); },
+      CircularEaseInOut: function (t) { return t < 0.5 ? 0.5 * (1 - sq(1 - 4 * t * t)) : 0.5 * (sq(-((2 * t) - 3) * ((2 * t) - 1)) + 1); },
+      ExponentialEaseIn: function (t) { return t === 0 ? 0 : pw(2, 10 * (t - 1)); },
+      ExponentialEaseOut: function (t) { return t === 1 ? 1 : 1 - pw(2, -10 * t); },
+      ExponentialEaseInOut: function (t) { if (t === 0 || t === 1) return t; return t < 0.5 ? 0.5 * pw(2, 20 * t - 10) : -0.5 * pw(2, -20 * t + 10) + 1; },
+      ElasticEaseIn: function (t) { return sin(13 * P / 2 * t) * pw(2, 10 * (t - 1)); },
+      ElasticEaseOut: function (t) { return sin(-13 * P / 2 * (t + 1)) * pw(2, -10 * t) + 1; },
+      ElasticEaseInOut: function (t) { return t < 0.5 ? 0.5 * sin(13 * P / 2 * (2 * t)) * pw(2, 10 * (2 * t - 1)) : 0.5 * (sin(-13 * P / 2 * ((2 * t - 1) + 1)) * pw(2, -10 * (2 * t - 1)) + 2); },
+      BackEaseIn: function (t) { return t * t * t - t * sin(t * P); },
+      BackEaseOut: function (t) { var p = 1 - t; return 1 - (p * p * p - p * sin(p * P)); },
+      BackEaseInOut: function (t) { var p; if (t < 0.5) { p = 2 * t; return 0.5 * (p * p * p - p * sin(p * P)); } p = 1 - (2 * t - 1); return 0.5 * (1 - (p * p * p - p * sin(p * P))) + 0.5; },
+      BounceEaseIn: bIn,
+      BounceEaseOut: bOut,
+      BounceEaseInOut: function (t) { return t < 0.5 ? 0.5 * bIn(t * 2) : 0.5 * bOut(t * 2 - 1) + 0.5; }
+    };
+  })();
+  function pyRound(x) {           // Python's round(): halves go to the even number
+    var f = Math.floor(x), d = x - f;
+    if (d === 0.5) return f % 2 === 0 ? f : f + 1;
+    return Math.round(x);
+  }
+  // Runs a sequence once, calling vs.sequence() every `pass` seconds, like the main loop does.
+  function runSequence(seq, lo, hi, pass, limit) {
+    var now = 0, pos = lo, last = lo, started = false, target = null, startT = 0, stepDelay = 0, steps = 0, step = 0, easeF = null, from = 0, delay = 0, delayDone = false;
+    var seqPos = -1, next = true, out = [[0, lo]];
+    while (now <= limit) {
+      if (next) {
+        seqPos += 1;
+        if (seqPos >= seq.length) return { points: out, end: now };
+        next = false;
+      }
+      var m = seq[seqPos];
+      if (!started || m[0] !== target) {
+        target = m[0]; startT = now; stepDelay = m[1] / m[2]; steps = m[2]; step = 0; started = true;
+        easeF = EASE[m[3]]; from = pos; delay = m[4] || 0; delayDone = false;
+      }
+      var running = true;
+      if (now - startT >= delay && !delayDone) delayDone = true;
+      if (now - startT > stepDelay && delayDone) {
+        step += 1; startT = now;
+        var a = easeF(step / steps); pos = target * a + from * (1 - a);
+        if (step >= steps) { pos = target; running = false; started = false; }
+      }
+      var p = pyRound(pos);
+      p = Math.max(lo, Math.min(p, hi));
+      pos = p;
+      if (p !== last) out.push([now, p]);
+      last = p;
+      if (!running) next = true;
+      now = Math.round((now + pass) * 1e6) / 1e6;
+    }
+    return { points: out, end: null };
+  }
+
+  function sequenceSim(box) {
+    var LO = 0, HI = 255, W = 600, H = 180;
+    var text = el('textarea', 'seq-text'); text.spellcheck = false; text.rows = 5;
+    text.value = 'my_sequence = [\n' + (box.getAttribute('data-seq') || '(MAX, 2.0, 20, "SineEaseInOut")|(MIN, 2.0, 20, "SineEaseInOut")').split('|').map(function (l) { return '    ' + l.trim() + ','; }).join('\n') + '\n]';
+    var pass = el('select');
+    [['0.1', 'time.sleep(0.1), as in the template'], ['0.05', 'time.sleep(0.05)'], ['0.01', 'time.sleep(0.01)']].forEach(function (o) { var x = el('option', '', o[1]); x.value = o[0]; pass.appendChild(x); });
+    var passL = el('label', '', 'Main loop: '); passL.appendChild(pass);
+    var play = button('Play the sequence once');
+    var led = el('div', 'blk-led seq-led');
+    var info = el('div', 'sim-vars'); info.style.whiteSpace = 'pre-wrap';
+    var NS = 'http://www.w3.org/2000/svg';
+    function svg(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+    var plot = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'plot', role: 'img', 'aria-label': 'Graph of the light over time' });
+    var trace = svg('polyline', { 'class': 'plot-trace' }), wanted = svg('line', { y1: 0, y2: H, 'class': 'plot-far' }), dot = svg('circle', { r: 5, 'class': 'seq-dot' });
+    var lab1 = svg('text', { x: W - 8, y: 18, 'class': 'plot-label', 'text-anchor': 'end' }); lab1.textContent = 'MAX';
+    var lab2 = svg('text', { x: W - 8, y: H - 14, 'class': 'plot-label', 'text-anchor': 'end' }); lab2.textContent = 'MIN';
+    plot.append(lab1, lab2, wanted, trace, dot);
+    var anim = null;
+    function parse() {
+      var steps = [], bad = null;
+      var body = text.value.replace(/#.*$/gm, '');
+      var re = /\(([^()]*)\)/g, m;
+      while ((m = re.exec(body))) {
+        var parts = m[1].split(',').map(function (x) { return x.trim(); }).filter(function (x, i, a) { return x !== '' || i < a.length - 1; });
+        function num(x) { if (x === 'MIN') return LO; if (x === 'MAX') return HI; return /^-?\d+(\.\d+)?$/.test(x) ? parseFloat(x) : NaN; }
+        var q = parts[3] ? parts[3].match(/^"([^"]*)"$|^'([^']*)'$/) : null;
+        var st = [num(parts[0]), num(parts[1]), num(parts[2]), q ? (q[1] !== undefined ? q[1] : q[2]) : null, parts[4] ? num(parts[4]) : 0];
+        if ((parts.length !== 4 && parts.length !== 5) || isNaN(st[0]) || isNaN(st[1]) || isNaN(st[2]) || st[3] === null || isNaN(st[4])) { bad = 'This step has the wrong shape: (' + m[1].trim() + ')\nA step needs four values: (position, seconds, steps, "Easing")'; break; }
+        if (!/^\d+$/.test(parts[2]) || st[2] < 1) { bad = 'The number of steps must be a whole number of at least 1: (' + m[1].trim() + ')'; break; }
+        if (!EASE[st[3]]) { bad = 'On the board this stops with an error: the library has no easing called "' + st[3] + '".\nCheck the spelling and the capital letters, for example "QuadEaseInOut".'; break; }
+        steps.push(st);
+      }
+      if (!bad && !steps.length) bad = 'There are no steps in the list yet. A step looks like (MAX, 2.0, 20, "SineEaseInOut")';
+      return { steps: steps, bad: bad };
+    }
+    function x(tt, T) { return (tt / T * (W - 20) + 10).toFixed(1); }
+    function y(v) { return (H - 10 - (v - LO) / (HI - LO) * (H - 30)).toFixed(1); }
+    function run() {
+      if (anim) { clearInterval(anim); anim = null; }
+      var p = parse();
+      if (p.bad) { info.textContent = p.bad; trace.setAttribute('points', ''); return; }
+      var asked = p.steps.reduce(function (a, s) { return a + s[1] + s[4]; }, 0);
+      var res = runSequence(p.steps, LO, HI, +pass.value, 60);
+      var end = res.end === null ? 60 : res.end, T = Math.max(end, asked, 0.5) * 1.05;
+      var pts = [], prev = LO;
+      res.points.forEach(function (q) { pts.push(x(q[0], T) + ',' + y(prev)); pts.push(x(q[0], T) + ',' + y(q[1])); prev = q[1]; });
+      pts.push(x(end, T) + ',' + y(prev));
+      trace.setAttribute('points', pts.join(' '));
+      wanted.setAttribute('x1', x(asked, T)); wanted.setAttribute('x2', x(asked, T));
+      info.textContent = 'Your steps ask for:   ' + asked.toFixed(2) + ' s\nOn the board it takes: ' + (res.end === null ? 'more than 60 s' : end.toFixed(2) + ' s') + '\nThe light changed ' + (res.points.length - 1) + ' times.';
+      var t0 = performance.now(), i = 0, cur = LO;
+      anim = setInterval(function () {
+        var tt = (performance.now() - t0) / 1000;
+        while (i < res.points.length && res.points[i][0] <= tt) { cur = res.points[i][1]; i++; }
+        led.style.opacity = 0.08 + 0.92 * (cur - LO) / (HI - LO);
+        dot.setAttribute('cx', x(Math.min(tt, end), T)); dot.setAttribute('cy', y(cur));
+        if (tt > end) { clearInterval(anim); anim = null; }
+      }, 30);
+    }
+    play.addEventListener('click', run);
+    var top = el('div', 'seq-top'); top.append(text, led);
+    var row = el('div', 'sim-row'); row.append(play, passL);
+    box.append(top, row, plot, info);
+    box._sim = { run: run, parse: parse, text: text, pass: pass, info: info, simulate: runSequence };
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.quiz').forEach(quiz);
     document.querySelectorAll('.predict').forEach(predict);
@@ -538,5 +772,7 @@
     document.querySelectorAll('.threshold-sim').forEach(threshold);
     document.querySelectorAll('.network-sim').forEach(network);
     document.querySelectorAll('.press-sim').forEach(pressLength);
+    document.querySelectorAll('.block-sim').forEach(blocking);
+    document.querySelectorAll('.seq-sim').forEach(sequenceSim);
   });
 })();

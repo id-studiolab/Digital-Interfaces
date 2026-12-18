@@ -167,3 +167,4 @@ Try to do this without looking back:
 - Measure how long a button is held, with `time.monotonic()`
 
 [Back to the week overview](./){: .btn }
+[Go to week 7](../week-7/){: .btn .btn-blue }

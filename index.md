@@ -20,6 +20,8 @@ nav_order: 0
 
 [Week 6: A body for your walkie-talkie](weeks/week-6/index.md)
 
+[Week 7: A creature that feels alive](weeks/week-7/index.md)
+
 ## Assignments
 
 [1: Reaction Game - Discover](assignments/01-reaction-game-discover/index.md)

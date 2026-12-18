@@ -7,6 +7,9 @@ has_children: true
 
 # Animistic Design
 
+{: .note }
+The [week 7 lesson](../../weeks/week-7/index.md) explains blocking and non-blocking code and the VarSpeed sequences, and helps you design your creature before you build it.
+
 Over the next two weeks, you will create an **animistic creature** — a digital interface that appears alive through different behaviors.
 
 For this final assignment, it is essential that you understand the difference between **Blocking** and **Non-Blocking** code.
