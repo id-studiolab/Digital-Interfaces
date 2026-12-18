@@ -71,7 +71,7 @@
   },"10": {
     "doc": "3. Add a button with AI",
     "title": "4. Predict, then try to break it",
-    "content": "First fill in the middle column. Then put the code on your board, and test in an empty text document with two different letters. | Test | What do you expect? | What happened? | . | Only button 1 |   |   | . | Only button 2 |   |   | . | Hold 1, then tap 2 |   |   | . | Hold both, then let go of one |   |   | . The last test is the most important one. In a game you often hold two buttons: walk and jump. You hold both and let go of one. What happens to the other key? And which line causes that? . Does the code use keyboard.release_all()? Then both keys go up, even though you’re still holding one button. With one button that was no problem. With two it is. keyboard.release(key) lets go of only that one key. Maybe AI already changed this, maybe it didn’t. Your test tells you, not the AI. And notice this: the problem may be in the line you wrote earlier. Code that was right can become wrong when something is added. One way to do it In the Variables part: . button_2 = digitalio.DigitalInOut(board.D8) button_2.direction = digitalio.Direction.INPUT key_2 = Keycode.LEFT_ARROW current_state_2 = state_wait . In the main loop, the part for button 1 stays the same, except that release_all() becomes release(key). Below it, and above time.sleep(0.07): . if current_state_2 == state_wait: if button_2.value: keyboard.press(key_2) current_state_2 = state_button_is_pressed elif current_state_2 == state_button_is_pressed: if not button_2.value: keyboard.release(key_2) current_state_2 = state_wait . It starts with if, not elif. Why? . Because this is a new list of questions. With elif, it would belong to button 1’s list. Button 1 is always in one of its two states, so there is always a match there, and Python would never get to button 2. ",
+    "content": "First answer these questions from the code, without trying anything: . | What do you expect when you press only button 1? | And only button 2? | What do you expect when you hold 1, then tap 2? | What do you expect when you hold both, then let go of one? | . Then put the code on your board, and test in an empty text document with two different letters. Did each test do what you expected? . The last test is the most important one. In a game you often hold two buttons: walk and jump. You hold both and let go of one. What happens to the other key? And which line causes that? . Does the code use keyboard.release_all()? Then both keys go up, even though you’re still holding one button. With one button that was no problem. With two it is. keyboard.release(key) lets go of only that one key. Maybe AI already changed this, maybe it didn’t. Your test tells you, not the AI. And notice this: the problem may be in the line you wrote earlier. Code that was right can become wrong when something is added. One way to do it In the Variables part: . button_2 = digitalio.DigitalInOut(board.D8) button_2.direction = digitalio.Direction.INPUT key_2 = Keycode.LEFT_ARROW current_state_2 = state_wait . In the main loop, the part for button 1 stays the same, except that release_all() becomes release(key). Below it, and above time.sleep(0.07): . if current_state_2 == state_wait: if button_2.value: keyboard.press(key_2) current_state_2 = state_button_is_pressed elif current_state_2 == state_button_is_pressed: if not button_2.value: keyboard.release(key_2) current_state_2 = state_wait . It starts with if, not elif. Why? . Because this is a new list of questions. With elif, it would belong to button 1’s list. Button 1 is always in one of its two states, so there is always a match there, and Python would never get to button 2. ",
     "url": "/Digital-Interfaces/test/weeks/week-3/add-a-button-with-ai.html#4-predict-then-try-to-break-it",
     
     "relUrl": "/weeks/week-3/add-a-button-with-ai.html#4-predict-then-try-to-break-it"
@@ -211,7 +211,7 @@
   },"30": {
     "doc": "3. Dots and dashes (extra)",
     "title": "Test it",
-    "content": "| Test | Expected | OK? | . | A short press | Your partner feels a short buzz |   | . | A long press | Your partner feels a long buzz |   | . | Your partner sends \"ping\" | Your walkie-talkie prints unknown message: ping, and still receives after that |   | . | A press of exactly about dash_time | Sometimes a dot, sometimes a dash. Why? |   | . ",
+    "content": ". | Give a short press. Does your partner feel a short buzz? | Give a long press. Does your partner feel a long buzz? | Let your partner send \"ping\". Does your walkie-talkie print unknown message: ping, and does it still receive after that? | Press for about dash_time. Sometimes you get a dot, sometimes a dash. Why? | . ",
     "url": "/Digital-Interfaces/test/weeks/week-6/dots-and-dashes.html#test-it",
     
     "relUrl": "/weeks/week-6/dots-and-dashes.html#test-it"
@@ -309,7 +309,7 @@
   },"44": {
     "doc": "2. From diagram to code",
     "title": "Test it",
-    "content": "You can’t see a space very well. For the first tests, change the key to Keycode.A and use an empty text document. Write down what you expect before each test. | Test | What should happen? | . | Tap the button once |   | . | Hold it for three seconds |   | . | Let go |   | . | Tap five times quickly |   | . When you hold the button, a whole row of letters may appear: aaaaaaa. But your code runs press only once. Where do the others come from? . From your laptop. It does the same with your own keyboard: if you hold a key, it repeats the letter. Try it. You can check this in the serial monitor: button is pressed appears only once. Printing is a good way to find out which of the two is doing something, your board or your laptop. Everything right? Change the key to the one your game needs, and play. ",
+    "content": "You can’t see a space very well. For the first tests, change the key to Keycode.A and use an empty text document. Before each test, say what should happen. Then try it. | What should happen when you tap the button once? | And when you hold it for three seconds? | And when you let go? | And when you tap five times quickly? | . When you hold the button, a whole row of letters may appear: aaaaaaa. But your code runs press only once. Where do the others come from? . From your laptop. It does the same with your own keyboard: if you hold a key, it repeats the letter. Try it. You can check this in the serial monitor: button is pressed appears only once. Printing is a good way to find out which of the two is doing something, your board or your laptop. Everything right? Change the key to the one your game needs, and play. ",
     "url": "/Digital-Interfaces/test/weeks/week-3/from-diagram-to-code.html#test-it",
     
     "relUrl": "/weeks/week-3/from-diagram-to-code.html#test-it"
@@ -400,7 +400,7 @@
   },"57": {
     "doc": "2. From number to button",
     "title": "Test it",
-    "content": "| Test | What should happen? | . | Move your hand slowly closer |   | . | Hold it just below the first threshold |   | . | Hold it between the two thresholds |   | . | Pull your hand away completely |   | . | Nothing in front of the sensor for a minute |   | . Look at the last test. With nothing in front of it, the sensor may give 8190. Does your controller do the right thing? . Yes: 8190 is greater than release_above, so the key goes up, or stays up. Here the strange number happens to do no harm. But imagine you wanted “far away” to press a key. Then 8190 would press it as soon as nobody is there. Check what a sensor does at the edges of its range, not only in the middle. ",
+    "content": "Before each test, say what should happen. Then try it. | What should happen when you move your hand slowly closer? | And when you hold it just below the first threshold? | And when you hold it between the two thresholds? | And when you pull your hand away completely? | What should happen with nothing in front of the sensor for a minute? | . Look at the last test. With nothing in front of it, the sensor may give 8190. Does your controller do the right thing? . Yes: 8190 is greater than release_above, so the key goes up, or stays up. Here the strange number happens to do no harm. But imagine you wanted “far away” to press a key. Then 8190 would press it as soon as nobody is there. Check what a sensor does at the edges of its range, not only in the middle. ",
     "url": "/Digital-Interfaces/test/weeks/week-4/from-number-to-button.html#test-it",
     
     "relUrl": "/weeks/week-4/from-number-to-button.html#test-it"
@@ -1072,7 +1072,7 @@
   },"153": {
     "doc": "1. Into the housing",
     "title": "Test again, part by part",
-    "content": "Each time you’ve built something in, test it as in week 5: one part at a time. | Test | Expected | OK? | . | Hold the channel button | The LED changes |   | . | Press the speak button while the channel is open | A message appears on the Shiftr dashboard |   | . | Your partner sends a ping | Your actuator reacts, and you can feel or hear it through the housing |   | . | Shake the housing gently | Nothing comes loose, nothing is sent by itself |   | . ",
+    "content": "Each time you’ve built something in, test it as in week 5: one part at a time. | Hold the channel button. Does the LED change? | Press the speak button while the channel is open. Does a message appear on the Shiftr dashboard? | Let your partner send a ping. Does your actuator react, and can you feel or hear it through the housing? | Shake the housing gently. Does everything stay in place, and is nothing sent by itself? | . ",
     "url": "/Digital-Interfaces/test/weeks/week-6/into-the-housing.html#test-again-part-by-part",
     
     "relUrl": "/weeks/week-6/into-the-housing.html#test-again-part-by-part"
@@ -1120,11 +1120,11 @@
     "relUrl": "/weeks/week-4/measure-your-sensor.html#watch-it-as-a-line"
   },"160": {
     "doc": "1. Measure your sensor",
-    "title": "Fill in your own measurements",
-    "content": "Write down what your sensor gives. Use the numbers, not what you expect. | Situation | Your number | . | Hand 5 cm above the sensor |   | . | Hand 20 cm above the sensor |   | . | Hand very close, almost touching |   | . | Nothing in front of it |   | . | Your hand still, how much does it wobble? |   | . With nothing in front of the sensor, you may see a very large number, such as 8190. What does that mean? . | Something is 8 metres away The sensor works up to about 1.2 metres. Can it really see 8 metres? | The sensor sees nothing in its range A large, fixed number is the sensor’s way of saying “nothing”. Your code must not mistake it for a real distance. | The sensor is broken It gives that number every time nothing is there, and a normal number again when your hand comes back. | . The sensor works best between about 5 and 95 cm, and with light surfaces. A dark sleeve can give different numbers than a bare hand. Try it! . ",
-    "url": "/Digital-Interfaces/test/weeks/week-4/measure-your-sensor.html#fill-in-your-own-measurements",
+    "title": "Measure your own sensor",
+    "content": "Look at the numbers your sensor gives, not at what you expect. | What number do you get with your hand 5 cm above the sensor? | And with your hand 20 cm above it? | And with your hand very close, almost touching? | And with nothing in front of it? | Hold your hand still. How much does the number wobble? | . With nothing in front of the sensor, you may see a very large number, such as 8190. What does that mean? . | Something is 8 metres away The sensor works up to about 1.2 metres. Can it really see 8 metres? | The sensor sees nothing in its range A large, fixed number is the sensor’s way of saying “nothing”. Your code must not mistake it for a real distance. | The sensor is broken It gives that number every time nothing is there, and a normal number again when your hand comes back. | . The sensor works best between about 5 and 95 cm, and with light surfaces. A dark sleeve can give different numbers than a bare hand. Try it! . ",
+    "url": "/Digital-Interfaces/test/weeks/week-4/measure-your-sensor.html#measure-your-own-sensor",
     
-    "relUrl": "/weeks/week-4/measure-your-sensor.html#fill-in-your-own-measurements"
+    "relUrl": "/weeks/week-4/measure-your-sensor.html#measure-your-own-sensor"
   },"161": {
     "doc": "1. Measure your sensor",
     "title": "The other sensors in your kit",
@@ -1331,7 +1331,7 @@
   },"190": {
     "doc": "2. Repair the game",
     "title": "Test it like a designer",
-    "content": "“It works” means: you tried to break it and couldn’t. Write down what you expect before each test. | Test | What should happen? | . | Red presses after the white light |   | . | Blue presses after the white light |   | . | Red presses too early |   | . | Blue presses too early |   | . | Someone holds the button down from the previous round |   | . | Nobody presses |   | . The fifth test is the interesting one. With your rule, what happens if the winner never lets go of the button? . | Rule A: as soon as the new round begins, the winner is “too early” and loses straight away. | Rule B: the timer is set again and again. The light doesn’t turn white until everyone lets go. | . Is that what you want? Then it’s a rule of your game, and you should tell your players. If not, you’ve found your next improvement. ",
+    "content": "“It works” means: you tried to break it and couldn’t. Before each test, say what should happen. Then try it. | What should happen when red presses after the white light? | And when blue presses after the white light? | What should happen when red presses too early? | And when blue presses too early? | What should happen when someone holds the button down from the previous round? | What should happen when nobody presses? | . The fifth test is the interesting one. With your rule, what happens if the winner never lets go of the button? . | Rule A: as soon as the new round begins, the winner is “too early” and loses straight away. | Rule B: the timer is set again and again. The light doesn’t turn white until everyone lets go. | . Is that what you want? Then it’s a rule of your game, and you should tell your players. If not, you’ve found your next improvement. ",
     "url": "/Digital-Interfaces/test/weeks/week-2/repair-the-game.html#test-it-like-a-designer",
     
     "relUrl": "/weeks/week-2/repair-the-game.html#test-it-like-a-designer"
@@ -1597,7 +1597,7 @@
   },"228": {
     "doc": "3. Test and finish",
     "title": "Test every arrow",
-    "content": "Write down every arrow in your diagram, what should make it happen, and what you expect to see. Then try each one, and also try what should not make it happen. | Arrow | Try this | Expected | OK? | . | sleeping to awake | Hand closer than 100 mm | Wakes up |   | . | awake to sleeping | Hand away, wait 3 s | Falls asleep |   | . | (none) | Hand still at about 120 mm | Stays in its state |   | . | (none) | Nothing in front of the sensor | Keeps sleeping |   | . Replace these rows with your own arrows. ",
+    "content": "Go through every arrow in your diagram. What should make it happen, and what do you expect to see? Try each one, and also try what should not make it happen. For the example creature, the questions are: . | sleeping to awake: bring your hand closer than 100 mm. Does it wake up? | awake to sleeping: take your hand away and wait 3 s. Does it fall asleep? | No arrow: hold your hand still at about 120 mm. Does it stay in its state? | No arrow: leave nothing in front of the sensor. Does it keep sleeping? | . Ask the same questions about your own arrows. ",
     "url": "/Digital-Interfaces/test/weeks/week-8/test-and-finish.html#test-every-arrow",
     
     "relUrl": "/weeks/week-8/test-and-finish.html#test-every-arrow"
@@ -1611,7 +1611,7 @@
   },"230": {
     "doc": "3. Test and finish",
     "title": "Tidy your code",
-    "content": "Code that you hand in is read by others: your coach, and maybe a teammate next year. Go through this list: . | Question | Yes? | . | Do the names of states say what the creature does, such as state_sleeping, and not state_behaviour_1? |   | . | Are all pins and thresholds at the top, with a comment saying what they’re for? |   | . | Did you remove code that isn’t used anymore? |   | . | Does each sequence have a comment saying what it should look like? |   | . | Is your AI log at the top complete? |   | . ",
+    "content": "Code that you hand in is read by others: your coach, and maybe a teammate next year. Go through this list: . | Do the names of states say what the creature does, such as state_sleeping, and not state_behaviour_1? | Are all pins and thresholds at the top, with a comment saying what they’re for? | Did you remove code that isn’t used anymore? | Does each sequence have a comment saying what it should look like? | Is your AI log at the top complete? | . ",
     "url": "/Digital-Interfaces/test/weeks/week-8/test-and-finish.html#tidy-your-code",
     
     "relUrl": "/weeks/week-8/test-and-finish.html#tidy-your-code"
@@ -1639,14 +1639,14 @@
   },"234": {
     "doc": "3. Test with a partner",
     "title": "Agree on the topics",
-    "content": "Write down both topics, and check them together, letter for letter: . |   | Speak topic | Listen topic | . | You |   |   | . | Your partner |   |   | . Your speak topic must be exactly your partner’s listen topic, including capital letters. ",
+    "content": "Check your topics together, letter for letter: . | What are your speak topic and your listen topic? | What are your partner’s speak topic and listen topic? | . Your speak topic must be exactly your partner’s listen topic, including capital letters. ",
     "url": "/Digital-Interfaces/test/weeks/week-5/test-with-a-partner.html#agree-on-the-topics",
     
     "relUrl": "/weeks/week-5/test-with-a-partner.html#agree-on-the-topics"
   },"235": {
     "doc": "3. Test with a partner",
     "title": "Test plan",
-    "content": "Write down what you expect before each test. Do every test in both directions. | Test | What should happen? | . | A sends a ping, B’s channel is closed |   | . | B sends a ping, A’s channel is closed |   | . | A sends while B’s channel is open |   | . | A opens the channel, presses transmit, then releases the channel button first |   | . | A sends three pings quickly |   | . The third test: B’s channel is open when A’s ping arrives. What happens on B’s side, and is that what the assignment asks? . Nothing happens on B’s side. B is in open, and only idle looks at the flag. One pass later the flag is lowered, and the message has gone by. That is what the assignment asks: a walkie-talkie can’t receive while its channel is open. But is it what you want for your design? Now you know where you would change it. ",
+    "content": "Before each test, say what should happen. Then try it. Do every test in both directions. | What should happen when A sends a ping and B’s channel is closed? | And when B sends a ping and A’s channel is closed? | What should happen when A sends while B’s channel is open? | A opens the channel, presses transmit, then releases the channel button first. What should happen? | What should happen when A sends three pings quickly? | . The third test: B’s channel is open when A’s ping arrives. What happens on B’s side, and is that what the assignment asks? . Nothing happens on B’s side. B is in open, and only idle looks at the flag. One pass later the flag is lowered, and the message has gone by. That is what the assignment asks: a walkie-talkie can’t receive while its channel is open. But is it what you want for your design? Now you know where you would change it. ",
     "url": "/Digital-Interfaces/test/weeks/week-5/test-with-a-partner.html#test-plan",
     
     "relUrl": "/weeks/week-5/test-with-a-partner.html#test-plan"
@@ -1786,7 +1786,7 @@
   },"255": {
     "doc": "2. Write a movement",
     "title": "Design two movements",
-    "content": "Make two movements that feel opposite, for example calm and nervous, or sleepy and curious. Try them on your board, and write them down. You need them next week. | Feeling | My steps | . |   |   | . |   |   | . ",
+    "content": "Make two movements that feel opposite, for example calm and nervous, or sleepy and curious. Try them on your board, and save them in your code. You need them next week. | Which two feelings did you choose? | What are the steps of each movement? | . ",
     "url": "/Digital-Interfaces/test/weeks/week-7/write-a-movement.html#design-two-movements",
     
     "relUrl": "/weeks/week-7/write-a-movement.html#design-two-movements"
@@ -2010,7 +2010,7 @@
   },"287": {
     "doc": "3. Your creature's diagram",
     "title": "Check your diagram",
-    "content": "Go through these questions. Each “no” is something you can fix now, on paper, instead of next week in your code. | Question | Yes? | . | Does every state have at least one arrow out of it? |   | . | Can you get back to the starting state from every other state? |   | . | Does every arrow have a cause that the board can measure? |   | . | Does every state have a movement, written as steps? |   | . | Are your fast movements still fast with your main loop’s time.sleep()? Check them in the simulation. |   | . ",
+    "content": "Go through these questions. Each “no” is something you can fix now, on paper, instead of next week in your code. | Does every state have at least one arrow out of it? | Can you get back to the starting state from every other state? | Does every arrow have a cause that the board can measure? | Does every state have a movement, written as steps? | Are your fast movements still fast with your main loop’s time.sleep()? Check them in the simulation. | . ",
     "url": "/Digital-Interfaces/test/weeks/week-7/your-creatures-diagram.html#check-your-diagram",
     
     "relUrl": "/weeks/week-7/your-creatures-diagram.html#check-your-diagram"
