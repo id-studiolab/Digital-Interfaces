@@ -202,7 +202,7 @@ while True:
         print(f'Sequence Num: {vs.seq_pos}, Step: {vs.step}, Position: {position}')
         my_servo.angle = position
 
-    time.sleep(0.1)
+    time.sleep(0.01)
 ```
 
 [Go back to the assignment](index){: .btn .btn-gray }
