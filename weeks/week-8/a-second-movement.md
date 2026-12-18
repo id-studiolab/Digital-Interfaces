@@ -36,7 +36,7 @@ We tried this with the real library: with one shared object, both outputs stayed
 </div>
 
 {: .note }
-> In the text of the [running two sequences](../../assignments/07+08-animistic-design/running-two-sequences-index) example, the LED is on D6 and the servo on D8. In its code, they're on D10 and D12. Check which connectors your cables are in, and make the code match.
+> In the [running two sequences](../../assignments/07+08-animistic-design/running-two-sequences-index) example, the LED is on D10 and the servo on D12. Check which connectors your cables are in, and make the code match.
 
 ## The servo
 
