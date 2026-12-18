@@ -739,7 +739,7 @@
 
   /* --- A creature with two states, played by the library, woken by a distance sensor --- */
   function creatureSim(box) {
-    var naive = box.hasAttribute('data-naive'), PASS = 0.1, now = 0, last = 250, flips = 0, timerMark = 0;
+    var naive = box.hasAttribute('data-naive'), PASS = 0.01, now = 0, last = 250, flips = 0, timerMark = 0;
     var SLEEP = [[80, 3.0, 15, 'SineEaseInOut'], [0, 3.0, 15, 'SineEaseInOut']];
     var AWAKE = [[255, 0.3, 2, 'QuadEaseOut'], [60, 0.3, 2, 'QuadEaseIn']];
     var vs = new Vspeed(0, 0, 255), state = 0, colour = 'white', pos = 0;
@@ -761,7 +761,7 @@
       '        if distance > 100:',
       '            current_state = state_sleeping',
       '',
-      '    time.sleep(0.1)'
+      '    time.sleep(0.01)'
     ] : [
       'while True:',
       '    distance = dist_sensor.range',
@@ -781,7 +781,7 @@
       '        if distance > sleep_above and is_timer_expired():',
       '            current_state = state_sleeping',
       '',
-      '    time.sleep(0.1)'
+      '    time.sleep(0.01)'
     ];
     var awakeFrom = naive ? 10 : 11;
     var hand = el('input'); hand.type = 'range'; hand.min = 20; hand.max = 380; hand.step = 5; hand.value = 250;
@@ -798,8 +798,8 @@
     function pass() {
       now = Math.round((now + PASS) * 1e6) / 1e6;
       var target = +hand.value, noise = (Math.random() * 2 - 1) * 12;
-      var distance = Math.round(Math.max(20, last + (target - last) * 0.5 + noise));
-      last = last + (target - last) * 0.5;
+      var distance = Math.round(Math.max(20, last + (target - last) * 0.1 + noise));
+      last = last + (target - last) * 0.1;
       var r;
       if (state === 0) {
         r = vs.sequence(SLEEP, 0, now); if (r[2]) { pos = r[0]; colour = 'white'; }
@@ -817,7 +817,7 @@
       rows.forEach(function (x, i) { x.classList.toggle('on', state === 0 ? (i >= 3 && i < awakeFrom - 1) : (i >= awakeFrom && i < CODE.length - 2)); });
     }
     box._sim = { pass: pass, hand: hand, info: info, flips: function () { return flips; } };
-    setInterval(function () { if (!document.hidden) pass(); }, 100);
+    setInterval(function () { if (document.hidden) return; for (var k = 0; k < 4; k++) pass(); }, 40);
   }
 
   function sequenceSim(box) {
@@ -825,7 +825,7 @@
     var text = el('textarea', 'seq-text'); text.spellcheck = false; text.rows = 5;
     text.value = 'my_sequence = [\n' + (box.getAttribute('data-seq') || '(MAX, 2.0, 20, "SineEaseInOut")|(MIN, 2.0, 20, "SineEaseInOut")').split('|').map(function (l) { return '    ' + l.trim() + ','; }).join('\n') + '\n]';
     var pass = el('select');
-    [['0.1', 'time.sleep(0.1), as in the template'], ['0.05', 'time.sleep(0.05)'], ['0.01', 'time.sleep(0.01)']].forEach(function (o) { var x = el('option', '', o[1]); x.value = o[0]; pass.appendChild(x); });
+    [['0.01', 'time.sleep(0.01), as in the template'], ['0.05', 'time.sleep(0.05)'], ['0.1', 'time.sleep(0.1)']].forEach(function (o) { var x = el('option', '', o[1]); x.value = o[0]; pass.appendChild(x); });
     var passL = el('label', '', 'Main loop: '); passL.appendChild(pass);
     var play = button('Play the sequence once');
     var led = el('div', 'blk-led seq-led');
