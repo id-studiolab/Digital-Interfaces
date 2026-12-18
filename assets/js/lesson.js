@@ -27,6 +27,7 @@
      <div class="sim pad-sim" data-pad="stuck"></div>   game controller; also "flood" and "works"
      <div class="sim threshold-sim"></div>          distance sensor as a button; data-two for two thresholds
      <div class="sim network-sim"></div>            two walkie-talkies, a broker and their topics
+     <div class="sim press-sim"></div>              hold a button: dot or dash, as the board measures it
 */
 (function () {
   function el(tag, cls, text) {
@@ -475,6 +476,58 @@
     box.append(cols, broker);
   }
 
+  /* --- Press length to dot or dash. The board only looks once per pass of about 0.22 s --- */
+  function pressLength(box) {
+    var PASS = 0.22, start = null;
+    var hold = button('Hold to transmit');
+    hold.classList.add('press-hold');
+    var l = el('label', '', 'dash_time = ');
+    var dash = el('input'); dash.type = 'range'; dash.min = 0.1; dash.max = 1; dash.step = 0.05; dash.value = 0.5;
+    var dv = el('strong'); l.append(dash, dv);
+    function showDash() { dv.textContent = (+dash.value).toFixed(2) + ' s'; }
+    dash.addEventListener('input', showDash); showDash();
+    var info = el('div', 'sim-vars'); info.style.whiteSpace = 'pre-wrap';
+    info.textContent = 'Hold the button, short or long.';
+    var got = el('div', 'press-got');
+    var partner = el('div', 'net-device');
+    partner.append(el('p', 'sim-caption', "Your partner's walkie-talkie shows"), got);
+    function now() { return performance.now() / 1000; }
+    function down(e) {
+      if (e) e.preventDefault();
+      if (start !== null) return;
+      start = now(); hold.classList.add('is-down'); info.textContent = 'Button down...';
+    }
+    function up() {
+      if (start === null) return;
+      var held = now() - start;
+      var phase = Math.random() * PASS;
+      var passes = Math.max(0, Math.ceil((held + phase) / PASS) - 1);
+      var measured = passes * PASS;
+      start = null; hold.classList.remove('is-down');
+      if (passes === 0) {
+        info.textContent = 'You held it:   ' + held.toFixed(2) + ' s\nThe board never saw this press. It was shorter than one pass of the loop.';
+        return;
+      }
+      var kind = measured < +dash.value ? 'dot' : 'dash';
+      info.textContent = 'You held it:   ' + held.toFixed(2) + ' s\ntime_down:     ' + measured.toFixed(2) + ' s  (what the board measured)\npublished:     "' + kind + '"';
+      var mark = el('span', 'press-mark ' + kind, kind === 'dot' ? '\u2022' : '\u2014');
+      got.appendChild(mark);
+      while (got.childNodes.length > 14) got.removeChild(got.firstChild);
+    }
+    hold.addEventListener('pointerdown', function (e) { hold.setPointerCapture && hold.setPointerCapture(e.pointerId); down(e); });
+    hold.addEventListener('pointerup', up);
+    hold.addEventListener('pointercancel', up);
+    hold.addEventListener('keydown', function (e) { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) down(e); else if (e.key === ' ' || e.key === 'Enter') e.preventDefault(); });
+    hold.addEventListener('keyup', function (e) { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); up(); } });
+    hold.addEventListener('click', function (e) { e.preventDefault(); });
+    window.addEventListener('blur', up);
+    var clear = button('Clear');
+    clear.addEventListener('click', function () { got.textContent = ''; info.textContent = 'Hold the button, short or long.'; });
+    var row = el('div', 'sim-row'); row.append(hold, l);
+    var row2 = el('div', 'sim-row'); row2.append(info, clear);
+    box.append(row, partner, row2);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     document.querySelectorAll('.quiz').forEach(quiz);
     document.querySelectorAll('.predict').forEach(predict);
@@ -484,5 +537,6 @@
     document.querySelectorAll('.pad-sim').forEach(pad);
     document.querySelectorAll('.threshold-sim').forEach(threshold);
     document.querySelectorAll('.network-sim').forEach(network);
+    document.querySelectorAll('.press-sim').forEach(pressLength);
   });
 })();

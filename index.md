@@ -18,6 +18,8 @@ nav_order: 0
 
 [Week 5: Walkie-talkie](weeks/week-5/index.md)
 
+[Week 6: A body for your walkie-talkie](weeks/week-6/index.md)
+
 ## Assignments
 
 [1: Reaction Game - Discover](assignments/01-reaction-game-discover/index.md)

@@ -107,3 +107,4 @@ Try to do this without looking back:
 **Next week** your walkie-talkie gets a body. Think about who would use it, and where.
 
 [Back to the week overview](./){: .btn }
+[Go to week 6](../week-6/){: .btn .btn-blue }
