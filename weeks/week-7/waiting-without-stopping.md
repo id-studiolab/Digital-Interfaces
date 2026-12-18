@@ -89,7 +89,7 @@ It doesn't need `global` either: a function may *read* a global variable without
 
 ## So, never sleep?
 
-The template of the assignment still ends with `time.sleep(0.1)`. That's fine: a short sleep gives the board a moment of rest, and 0.1 seconds is too short for anyone to notice. The problem is a *long* sleep in the middle of a behaviour.
+The template of the assignment still ends with `time.sleep(0.01)`. That's fine: a very short sleep gives the board a moment of rest, and 0.01 seconds is far too short for anyone to notice. The problem is a *long* sleep in the middle of a behaviour.
 
 <div class="quiz" markdown="1">
 Which of these lines would make your creature feel dead?

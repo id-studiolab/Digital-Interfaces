@@ -13,7 +13,7 @@ Your creature works on the table. This page helps you make sure it also works fo
 
 ## Let it tell you what it does
 
-When something odd happens, you want to know which state your creature is in. Add this at the bottom of the main loop, just above `time.sleep(0.1)`:
+When something odd happens, you want to know which state your creature is in. Add this at the bottom of the main loop, just above `time.sleep(0.01)`:
 
 ```python
     if current_state != last_state:
@@ -27,7 +27,7 @@ And above the main loop: `last_state = -1`
 Why not simply `print("state:", current_state)` on every pass?
 
 <div class="compare" markdown="1">
-Then the serial monitor fills with 10 lines per second, all the same. With `last_state`, it only prints when the state **changes**. You see exactly when, and how often, your creature switches. If it prints many lines when you hold your hand still, you have flickering.
+Then the serial monitor fills with up to 100 lines per second, all the same. With `last_state`, it only prints when the state **changes**. You see exactly when, and how often, your creature switches. If it prints many lines when you hold your hand still, you have flickering.
 
 It's the same idea as `changed` in the library: only act when something is different.
 </div>

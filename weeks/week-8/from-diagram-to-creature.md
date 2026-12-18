@@ -61,7 +61,7 @@ while True:
         if distance > sleep_above and is_timer_expired():
             current_state = state_sleeping
 
-    time.sleep(0.1)
+    time.sleep(0.01)
 ```
 
 Each state does two things on every pass: it plays its movement, and it checks its arrows.
@@ -80,10 +80,12 @@ First, a version that looks almost right: one threshold at 100 mm, and no timer.
 <div class="sim creature-sim" data-naive markdown="0"></div>
 
 <div class="predict" markdown="1">
-What happens when your hand stays at about 100 mm? Count how often the creature wakes up and falls asleep.
+What happens when your hand stays at about 100 mm? Count how often the creature wakes up and falls asleep. And what does the light do?
 
 <div class="compare" markdown="1">
-It switches between asleep and awake all the time, because the sensor's number jumps around the threshold. It looks nervous, but not in a way you designed: it looks broken.
+It switches between asleep and awake all the time, sometimes dozens of times per second, because the sensor's number jumps around the threshold.
+
+And the light **freezes**. Each switch gives the library a different sequence, so it starts that sequence again from its first step. It never gets to take a step before the next switch. The creature doesn't look nervous: it looks dead.
 
 It's the problem you solved in week 4 with two thresholds.
 </div>
@@ -202,7 +204,7 @@ while True:
         if distance > sleep_above and is_timer_expired():
             current_state = state_sleeping
 
-    time.sleep(0.1)
+    time.sleep(0.01)
 ```
 </details>
 

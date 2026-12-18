@@ -202,7 +202,7 @@ while True:
     # v DO NOT CHANGE ANYTHING BELOW THIS POINT v  |
     # ----------------------------------------------
     led.show()
-    time.sleep(0.1)
+    time.sleep(0.01)
    ```
 
 ## Example Code

@@ -58,14 +58,16 @@ Now make a fast movement: a startle.
 <div class="sim seq-sim" data-seq="(MAX, 0.2, 10, &quot;QuadEaseOut&quot;)|(MIN, 1.0, 50, &quot;QuadEaseIn&quot;)" markdown="0"></div>
 
 <div class="predict" markdown="1">
-**Predict.** These steps ask for 1.2 seconds. Play them with `time.sleep(0.1)`. How long does it really take? And then with `time.sleep(0.01)`?
+**Predict.** These steps ask for 1.2 seconds. Play them with `time.sleep(0.01)`, as in the template. Then choose `time.sleep(0.1)`. What changes, and why?
 
 <div class="compare" markdown="1">
-With `time.sleep(0.1)` it takes about 6 seconds, five times longer. With `time.sleep(0.01)` it takes about 1.4 seconds.
+With `time.sleep(0.01)` it takes about 1.4 seconds, close to what you asked. With `time.sleep(0.1)` it takes about 6 seconds, five times longer.
 
 The library takes **at most one step per pass** through the main loop. With `time.sleep(0.1)`, a pass takes at least 0.1 second. So 60 steps can never take less than 6 seconds, whatever you write as the time.
 
-Even slow movements get a bit slower: a small step that's due just as a pass comes by often waits one pass more. Look at the first simulation again. The breathing asks for 4 seconds, and takes 6.5.
+Even slow movements get slower: a small step that's due just as a pass comes by often waits one pass more. Play the breathing in the first simulation with `time.sleep(0.1)`: it asks for 4 seconds, and takes 6.5.
+
+That's why the template uses `time.sleep(0.01)`: a pass is so short that the library can take its steps almost on time. Anything else in your loop that takes time, such as reading a sensor, makes each pass longer again.
 
 It's the same thing you saw with dots and dashes in week 6: the board only acts once per pass.
 </div>

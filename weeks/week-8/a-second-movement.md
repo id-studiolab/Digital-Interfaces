@@ -106,7 +106,7 @@ while True:
     angle, moving, angle_changed = vs.sequence(sequence=sleep_servo, loop_max=0)
     if angle_changed:
         my_servo.angle = angle
-    time.sleep(0.1)
+    time.sleep(0.01)
 ```
 
 <details markdown="1">
@@ -124,6 +124,6 @@ With both mistakes, nothing moves at all. Which one would you have found first b
 
 - Does each actuator have its own `Vspeed` object, with its own bounds?
 - Does each state play a movement for each actuator?
-- Do your fast movements still feel fast with `time.sleep(0.1)`? Try them in the [simulation of week 7](../week-7/write-a-movement#why-does-it-take-longer-than-you-asked).
+- Do your fast movements still feel fast with your main loop's `time.sleep()`? Try them in the [simulation of week 7](../week-7/write-a-movement#why-does-it-take-longer-than-you-asked).
 
 [Next: test and finish](test-and-finish){: .btn .btn-blue }
