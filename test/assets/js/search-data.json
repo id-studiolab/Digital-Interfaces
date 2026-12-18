@@ -447,425 +447,425 @@
     
     "relUrl": "/weeks/week-5/how-messages-travel.html#before-you-go-on"
   },"64": {
-    "doc": "Week 5: Walkie-talkie",
-    "title": "Week 5: Walkie-talkie",
-    "content": "Until now, your board only talked to your laptop. This week it sends messages to someone else’s board, over the internet. You build a walkie-talkie: open the channel, send a message, and feel or hear it when your partner sends one. By the end of this week you can explain how a message gets from one board to another, write a program from a larger diagram in small steps, and find a fault when two devices are involved. | Step | What you do | You need | . | 1. How messages travel | Find out what a broker and a topic are | This page | . | 2. Write it in parts | Build the walkie-talkie one arrow at a time | Your board, two buttons, the LED and a vibration motor or buzzer | . | 3. Test with a partner | Make two walkie-talkies work together | Your partner and their walkie-talkie | . Your board has to be connected to the internet first. Follow the steps at the top of assignment 5 before Wednesday. ",
-    "url": "/Digital-Interfaces/test/weeks/week-5/",
-    
-    "relUrl": "/weeks/week-5/"
-  },"65": {
-    "doc": "Week 5: Walkie-talkie",
-    "title": "Can you still do this?",
-    "content": "How do you turn a diagram into code? Every circle becomes if current_state == ...:. Every arrow becomes a question inside it, the action below the line, and a new value for current_state. See from diagram to code. What is an AI log? A comment at the top of your code.py: what you asked AI, what you checked, and what you kept. See your controller. Start with the messages . ",
-    "url": "/Digital-Interfaces/test/weeks/week-5/#can-you-still-do-this",
-    
-    "relUrl": "/weeks/week-5/#can-you-still-do-this"
-  },"66": {
-    "doc": "Week 3: Game controller",
-    "title": "Week 3: Game controller",
-    "content": "So far you read code and repaired a piece of it. This week you write your first complete main loop, starting from a diagram. It turns your board into a controller for a game on your laptop. | Step | What you do | You need | . | 1. Your board is a keyboard | Let your board press a key, and learn how to stop it | Your board | . | 2. From diagram to code | Write the main loop yourself | Your board and one button | . | 3. Add a button with AI | Let AI write a small piece, and check it | Your working controller and a second button | . Step 3 only makes sense when your own controller works. Not there yet on Wednesday? Then spend your time on step 2. That’s where you learn the most. ",
-    "url": "/Digital-Interfaces/test/weeks/week-3/",
-    
-    "relUrl": "/weeks/week-3/"
-  },"67": {
-    "doc": "Week 3: Game controller",
-    "title": "Can you still do this?",
-    "content": "Answer without looking back. What does if not button.value: ask? “Is the button not pressed right now?” See inside the functions. What's the difference between = and ==? = means “becomes” and changes something. == asks “is it equal to?” and changes nothing. See four ideas. How does a program go from one state to another? It gives current_state a new value. The next time around the loop, another part is active. See four ideas. Start with the keyboard . ",
-    "url": "/Digital-Interfaces/test/weeks/week-3/#can-you-still-do-this",
-    
-    "relUrl": "/weeks/week-3/#can-you-still-do-this"
-  },"68": {
-    "doc": "Week 8: Bring your creature to life",
-    "title": "Week 8: Bring your creature to life",
-    "content": "Last week you designed your creature on paper. This week you build it: its states, its movements, and the sensor that makes it change. It’s the last week, so it’s also the week where everything from the course comes together: states from week 3, thresholds from week 4, building in parts from week 5, timers and sequences from week 7. By the end of this week you can turn your diagram into a working creature, give it a second movement, and explain every line of your code. | Step | What you do | You need | . | 1. From diagram to creature | Build the states and their movements, one part at a time | Your diagram and sequences from week 7, your board and sensor | . | 2. A second movement | Add a motor that moves along with the light | A servo or another actuator | . | 3. Test and finish | Test every arrow, tidy your code, and look back | Your creature, and someone from another team | . Haven’t finished the design from week 7? Do that first. It takes half an hour, and it saves you hours of code that does the wrong thing. ",
-    "url": "/Digital-Interfaces/test/weeks/week-8/",
-    
-    "relUrl": "/weeks/week-8/"
-  },"69": {
-    "doc": "Week 8: Bring your creature to life",
-    "title": "Can you still do this?",
-    "content": "How do you turn a circle and an arrow into code? Every circle becomes if current_state == ...:. Every arrow becomes a question inside it, with the action and the new value of current_state below. See from diagram to code in week 3. Why does a sensor need two thresholds? Because its number jumps up and down a little. With one threshold, a hand that stops at the line switches on and off. See from number to button in week 4. What does vs.sequence() give back? Three values: position (the value for now), running (still going?) and changed (different from the last pass?). See write a movement in week 7. Start building . ",
-    "url": "/Digital-Interfaces/test/weeks/week-8/#can-you-still-do-this",
-    
-    "relUrl": "/weeks/week-8/#can-you-still-do-this"
-  },"70": {
-    "doc": "Week 1: Reaction game",
-    "title": "Week 1: Reaction game",
-    "content": "This week you get a working game of almost a hundred lines. You don’t have to write it. By the end of this lesson you can follow one round of the game through the code, and change how it plays. | Step | What you do | You need | . | 1. Your board | Find out how your board runs code, and how to ask it questions | Pico Expander, USB cable, Mu Editor | . | 2. Four ideas | Learn the four ideas that the game is built from | Your board, to try things | . | 3. Read the game | Follow one round through the code | Two buttons and the LED | . | 4. Change the game | Make it play differently | Everything from step 3 | . ",
-    "url": "/Digital-Interfaces/test/weeks/week-1/",
-    
-    "relUrl": "/weeks/week-1/"
-  },"71": {
-    "doc": "Week 1: Reaction game",
-    "title": "How to work",
-    "content": ". | Predict. Say what you think will happen. Out loud or in the text box, but before you look. | Run. Try it on your board. | Compare. If it did something else, find the line that explains why. | . Work in pairs if you can. Explaining a line to someone else is the quickest way to notice what you don’t understand yet. What you type on these pages stays in your browser. It is not saved and nobody else sees it. ",
-    "url": "/Digital-Interfaces/test/weeks/week-1/#how-to-work",
-    
-    "relUrl": "/weeks/week-1/#how-to-work"
-  },"72": {
-    "doc": "Week 1: Reaction game",
-    "title": "No experience needed",
-    "content": "Is this your first time programming? Then this lesson is made for you. Haven’t installed Mu Editor yet? Do that first. Start with your board . ",
-    "url": "/Digital-Interfaces/test/weeks/week-1/#no-experience-needed",
-    
-    "relUrl": "/weeks/week-1/#no-experience-needed"
-  },"73": {
-    "doc": "Week 4: Beyond buttons",
-    "title": "Week 4: Beyond buttons",
-    "content": "This week your controller gets a body. Often a button isn’t the input that suits it best. Players could also lean, wave, squeeze or blow. Sensors for that don’t tell you True or False, but give you a number. By the end of this week you can measure a sensor, and turn its number into a button that works with the code you wrote in week 3. | Step | What you do | You need | . | 1. Measure your sensor | Find out what numbers a sensor gives | Your board and the distance sensor | . | 2. From number to button | Use a sensor as a button, without flickering | Your controller from week 3 | . | 3. Your controller | Choose the sensor that suits your design, and keep an AI log | The sensor of your choice | . Not finished with week 3? Then do step 2 and step 3 of week 3 first. This week builds on a controller that works. A good controller with a button is better than a sensor that half works. ",
-    "url": "/Digital-Interfaces/test/weeks/week-4/",
-    
-    "relUrl": "/weeks/week-4/"
-  },"74": {
-    "doc": "Week 4: Beyond buttons",
-    "title": "Can you still do this?",
-    "content": "Why does a controller need two states? Because the key must go down once when the button is pressed, and up once when it’s released. The state remembers whether the key is already down. See from diagram to code. What does if tilt &gt; 5: ask? “Is tilt greater than 5?” The answer is True or False, just like button.value. Start measuring . ",
-    "url": "/Digital-Interfaces/test/weeks/week-4/#can-you-still-do-this",
-    
-    "relUrl": "/weeks/week-4/#can-you-still-do-this"
-  },"75": {
-    "doc": "Week 6: A body for your walkie-talkie",
-    "title": "Week 6: A body for your walkie-talkie",
-    "content": "This week your walkie-talkie gets a housing. Most of your time goes to design: who uses it, where, and how it feels in the hand. The code changes less, but it does change. Moving parts into a housing breaks things, and a walkie-talkie that only knows “ping” has little to say. By the end of this week you can keep your walkie-talkie working while you build it in, and make it react to what a message says. | Step | What you do | You need | . | 1. Into the housing | Change connectors safely, and find out whether a fault is in the wires or the code | Your walkie-talkie from week 5 | . | 2. Messages with meaning | React differently to “ping” and to anything else | Your walkie-talkie and your partner | . | 3. Dots and dashes (extra) | Send a short or a long press, like Morse code | A working step 2 | . Step 3 is an extra, just like the extra challenge in assignment 5. Do steps 1 and 2 first. A walkie-talkie that works in a good housing is worth more than dots and dashes that half work. ",
-    "url": "/Digital-Interfaces/test/weeks/week-6/",
-    
-    "relUrl": "/weeks/week-6/"
-  },"76": {
-    "doc": "Week 6: A body for your walkie-talkie",
-    "title": "Can you still do this?",
-    "content": "A message doesn't arrive. Where do you look first? On the Shiftr dashboard. If the message is there, the problem is on the receiving side. If it isn’t, it’s on the sending side. See test with a partner. How do you measure how long something takes? Store time.monotonic() in a variable when it starts, and subtract it from time.monotonic() later. You did this for the reaction time in week 2. Start with the housing . ",
-    "url": "/Digital-Interfaces/test/weeks/week-6/#can-you-still-do-this",
-    
-    "relUrl": "/weeks/week-6/#can-you-still-do-this"
-  },"77": {
-    "doc": "Week 2: Make it fair",
-    "title": "Week 2: Make it fair",
-    "content": "Last week you found a way to win every round: hold your button before the light turns white. This week you repair that. By the end you can read what a function does, and add a rule of your own to the game. | Step | What you do | You need | . | 1. Inside the functions | Look at how the commands and the timer work | Your board, to try things | . | 2. Repair the game | Choose a rule, write it, and test it | Your working game from week 1 | . | 3. Your own game | Add one idea that fits what you’re making | Your repaired game | . This week you also build the physical game, so keep the code small. Do steps 1 and 2. From step 3, choose one idea that suits your design. ",
-    "url": "/Digital-Interfaces/test/weeks/week-2/",
-    
-    "relUrl": "/weeks/week-2/"
-  },"78": {
-    "doc": "Week 2: Make it fair",
-    "title": "Can you still do this?",
-    "content": "Answer without looking back. If one is difficult, open that page of week 1 again. What does current_state remember? Which part of the game is active: preparing, waiting, checking the buttons, or showing a winner. See four ideas. How many parts of an if / elif can run in one go? One at most: the first one that is true. See four ideas. Why does holding your button always win? While the timer runs, nobody checks the buttons. As soon as the light is white, the first check already finds your button pressed. See read the game. Start with the functions . ",
-    "url": "/Digital-Interfaces/test/weeks/week-2/#can-you-still-do-this",
-    
-    "relUrl": "/weeks/week-2/#can-you-still-do-this"
-  },"79": {
-    "doc": "Week 7: A creature that feels alive",
-    "title": "Week 7: A creature that feels alive",
-    "content": "In weeks 7 and 8 you make an animistic creature: an object that seems to be alive. It sleeps, wakes up, gets shy or curious, and you can see and feel that in how it moves and glows. Something feels alive when it does two things at once: it keeps moving, and it notices you. This week you learn how your code can do both, and you design your creature on paper. Next week you build it. By the end of this week you can explain the difference between blocking and non-blocking code, write a movement as a sequence, and draw the diagram of your creature. | Step | What you do | You need | . | 1. Waiting without stopping | Find out why time.sleep makes a creature feel dead | This page | . | 2. Write a movement | Make a light breathe, flash or tremble with the VarSpeed library | Your board and the Chainable LED | . | 3. Your creature’s diagram | Design its states, its movements and what makes it change | Paper, and the sensor you want to use | . Weeks 7 and 8 share assignment 7+8. This week you understand and design. Next week you build. Bring your diagram and two sequences to next week’s studio. ",
-    "url": "/Digital-Interfaces/test/weeks/week-7/",
-    
-    "relUrl": "/weeks/week-7/"
-  },"80": {
-    "doc": "Week 7: A creature that feels alive",
-    "title": "Can you still do this?",
-    "content": "How does the timer from the reaction game work? It remembers when it started, and keeps checking: now, minus when I started, is that more than the duration? See inside the functions in week 2. How often does the board look at a button? Once per pass through the main loop. If the loop waits, the board doesn’t look. You saw this with dots and dashes in week 6. Start with waiting . ",
-    "url": "/Digital-Interfaces/test/weeks/week-7/#can-you-still-do-this",
-    
-    "relUrl": "/weeks/week-7/#can-you-still-do-this"
-  },"81": {
-    "doc": "Weekly lessons",
-    "title": "Weekly lessons",
-    "content": "In these lessons you learn to read code: to look at a program and know what it will do. You also change it a little. Each week uses the code of that week’s assignment. You learn most if you guess first and look afterwards. A wrong guess is useful, because it shows you exactly what to look at next. ",
-    "url": "/Digital-Interfaces/test/weeks/",
-    
-    "relUrl": "/weeks/"
-  },"82": {
     "doc": "1: Reaction Game - Discover",
     "title": "Reaction Game - Discover",
     "content": "In this week’s assignment we are going to build a simple reaction game. The game consists of two players who wait for a trigger signal after which the first one to push the button is the winner of the game. Your kit contains a touch sensor that can act as a button but there is only one. So in order to test your game you’ll have to borrow a touch sensor or a button from one of your fellow students or the staff. During the coming week there will be time for you to go to the PMB and assemble and solder one or two tactile switches from parts available in your Connected Interaction Kit. ",
     "url": "/Digital-Interfaces/test/assignments/01-reaction-game-discover/#reaction-game---discover",
     
     "relUrl": "/assignments/01-reaction-game-discover/#reaction-game---discover"
-  },"83": {
+  },"65": {
     "doc": "1: Reaction Game - Discover",
     "title": "Coding Instructions",
     "content": "First time programming? The week 1 lesson takes you through this code step by step. In this tutorial, you’ll learn how to set up a CircuitPython program to bring your microcontroller, buttons, and LED to life. We’ll guide you through an example designed to match the behavior outlined in the Acting Machine Diagram (shown below). Take your time to study the code and understand how everything fits together. As you work through the tutorial, you’ll explore key Python concepts such as declaring variables, using loops (while), making decisions with if and elif statements, and defining and using functions. Additionally, you’ll learn to work with the neopixel library to control LED colors, giving your prototype a vibrant and interactive feel. By the end, you’ll have an understanding of how to run code on your board, how to connect components and a rough idea of how the code is structured. ",
     "url": "/Digital-Interfaces/test/assignments/01-reaction-game-discover/#coding-instructions",
     
     "relUrl": "/assignments/01-reaction-game-discover/#coding-instructions"
-  },"84": {
+  },"66": {
     "doc": "1: Reaction Game - Discover",
     "title": "Game hardware and control flow",
     "content": "The basic game makes use of two input components (either Touch Sensor or Tactile Switch), and a Chainable RGB LED as an output. | Touch Sensor | Tactile Switch | Chainable RGB/W (ChaiNEO) | . | | | | . |   |   |   | . Once the LED turns white, both players have to try and touch/press their input as quickly as possible. Whoever is faster wins the round, and the LED will light up in the color of the winner. The image above shows the diagram representing the control flow of the game. We will go into more detail about Acting Machine Diagrams later. For now you can already interpret how the control flow if you start in the state (circle) labeled “wait” and then traverse the transitions (arrows) from state to state. ",
     "url": "/Digital-Interfaces/test/assignments/01-reaction-game-discover/#game-hardware-and-control-flow",
     
     "relUrl": "/assignments/01-reaction-game-discover/#game-hardware-and-control-flow"
-  },"85": {
+  },"67": {
     "doc": "1: Reaction Game - Discover",
     "title": "Connecting the cables",
     "content": "Your PicoExpander has several connection ports on it. To be sure that your code works properly, you need to make sure that the ports to which you connected your components are the same as those used in your code. your code. For example, if you connect a component to port D7, you need to use the following code to reference it: . | | . ",
     "url": "/Digital-Interfaces/test/assignments/01-reaction-game-discover/#connecting-the-cables",
     
     "relUrl": "/assignments/01-reaction-game-discover/#connecting-the-cables"
-  },"86": {
+  },"68": {
     "doc": "1: Reaction Game - Discover",
     "title": "Code for the game",
     "content": "We provide you with the basic code for the game. When you connect your Pico Expander board to your laptop using a micro-USB cable the device will show up as a USB drive named CIRCUITPY. On this drive there is a file called code.py. Copy the code below into your code.py file and connect all hardware components to have a basic game ready. Look through the code and use the examples from the previous section to deduce where to connect your components! If you want to know more about the workings of the Pico Expander you can visit the Connected Interaction Kit site. ##--- Imports import digitalio import board import neopixel import time import random ##--- Variables state_wait = 0 state_start_game = 1 state_wait_button_press = 2 state_red_wins = 3 state_blue_wins = 4 current_state = 0 # Button variables red_pin = board.D6 red_button = digitalio.DigitalInOut(red_pin) red_button.direction = digitalio.Direction.INPUT blue_pin = board.D8 blue_button = digitalio.DigitalInOut(blue_pin) blue_button.direction = digitalio.Direction.INPUT # For the Chainable LED: pin_leds = board.D10 num_leds = 1 leds = neopixel.NeoPixel(pin_leds, num_leds, auto_write=False, pixel_order=neopixel.GRBW) led_off = (0, 0, 0, 0) led_red = (255, 0, 0, 0) led_blue = (0, 0, 255, 0) led_white = (0, 0, 0, 255) # Timer variables timer_duration = 0 timer_mark = 0 ##--- Functions def set_led_color(color): global leds leds.fill(color) leds.show() def set_timer(duration): global timer_duration, timer_mark timer_duration = duration timer_mark = time.monotonic() def timer_expired(): global timer_mark, timer_duration if time.monotonic() - timer_mark &gt; timer_duration: return True else: return False ##--- Main loop while True: if current_state == state_wait: set_led_color(led_off) set_timer(random.randint(3, 10)) print(\"starting game!\") current_state = state_start_game elif current_state == state_start_game: if timer_expired(): print(\"timer expired, press your buttons!\") set_led_color(led_white) current_state = state_wait_button_press elif current_state == state_wait_button_press: if red_button.value: print(\"red won\") current_state = state_red_wins elif blue_button.value: print(\"blue won\") current_state = state_blue_wins elif current_state == state_blue_wins: set_led_color(led_blue) time.sleep(3) current_state = state_wait elif current_state == state_red_wins: set_led_color(led_red) time.sleep(3) current_state = state_wait . ",
     "url": "/Digital-Interfaces/test/assignments/01-reaction-game-discover/#code-for-the-game",
     
     "relUrl": "/assignments/01-reaction-game-discover/#code-for-the-game"
-  },"87": {
+  },"69": {
     "doc": "1: Reaction Game - Discover",
     "title": "Extra Challenge: Make It Better!",
     "content": "Congratulations on getting the basic version of the game running! Now it’s time to put on your problem-solving hats and improve the game! The code you’ve been working with has a few intentional bugs. One key challenge involves the way button presses are handled: . Hint: If you keep a button pressed before the LED turns white, you’ll always win. That doesn’t sound very fair, does it? . Your task is to identify and fix this bug so the game works as intended. Look through the code and think of how you could achieve this, maybe also penalizing a player if they press the button before the LED turns white! . While improving the game already think about what kind of game you would want it to be and what kind of embodiment would support your imagined style of gameplay. Is it going to be small and table top, will it become a physical challenge, will it have a certain theme? Everything is possible as long as you can imagine and realise it. ",
     "url": "/Digital-Interfaces/test/assignments/01-reaction-game-discover/#extra-challenge-make-it-better",
     
     "relUrl": "/assignments/01-reaction-game-discover/#extra-challenge-make-it-better"
-  },"88": {
+  },"70": {
     "doc": "1: Reaction Game - Discover",
     "title": "1: Reaction Game - Discover",
     "content": " ",
     "url": "/Digital-Interfaces/test/assignments/01-reaction-game-discover/",
     
     "relUrl": "/assignments/01-reaction-game-discover/"
-  },"89": {
-    "doc": "5: Walkie-Talkie - Discover",
-    "title": "Walkie-Talkie - Discover",
-    "content": "The week 5 lesson explains how messages travel, and helps you build and test the walkie-talkie step by step. This week you’ll build a small device that can send messages to someone else’s device. The message can be as simple as a single buzz, or something more structured—like a sequence in Morse code. We’ll use MQTT (a lightweight messaging protocol commonly used in Internet of Things projects) to send your message to a server. Once your message is published to the server, someone else can subscribe to your topic and receive it on their device. What you’ll do . | Publish a message from your device to an MQTT broker (server) | Subscribe to someone else’s topic to receive their messages | Design a message format (e.g., short buzz patterns or Morse-like timing) | . ",
-    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#walkie-talkie---discover",
-    
-    "relUrl": "/assignments/05-walkie-talkie-discover/#walkie-talkie---discover"
-  },"90": {
-    "doc": "5: Walkie-Talkie - Discover",
-    "title": "Before we begin",
-    "content": "For this week’s assignment, we prepared a lot of different code snippets to help you along. They are meant for you to use and modify for your specific design and device. Simple copy-pasting without at least a rough understanding of what you are copying will not work! . Although we will use a lot of code, you are not required to understand every little line, but rather analyze your needs and search for the specific code sample. As a prerequisite for this tutorial to work, make sure you followed and successfully completed Tutorial 4 of the Connected Interaction Kit website and connected your PicoExpander to the internet. After connecting to the internet, download the MQTT library: MQTT.zip. Once downloaded, extract its contents to a folder. Open the extracted MQTT folder and copy the file named MQTT.py to your the /lib folder in your CIRCUITPY drive. Make sure the MQTT.py file is successfully placed in the /lib folder before proceeding to the next step. Next we are going to update the settings.toml file in order to connect to the MQTT server. Open the settings.toml file in a text-editor (Not word, use kladblok or similar. Unfortunately mu-editor cannot open it). CIRCUITPY_WIFI_SSID = \"TUD-facility\" # name of your wifi CIRCUITPY_WIFI_PASSWORD = \"YOUR_PASSWORD\" # your iPSK code DEVICE_ID = \"YOUR_UNIQUE_NAME\" # Unique client ID for your device MQTT_BROKER = \"ide-education.cloud.shiftr.io\" # MQTT Broker URL MQTT_USERNAME = \"ide-education\" # MQTT Username MQTT_PASSWORD = \"slpfhrGJNqRgA7Qw\" # MQTT Password MQTT_PORT = 1883 # Default MQTT Port . Extend your settings.toml file with the entries for the MQTT server and fill in your iPSK code and your device id. ",
-    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#before-we-begin",
-    
-    "relUrl": "/assignments/05-walkie-talkie-discover/#before-we-begin"
-  },"91": {
-    "doc": "5: Walkie-Talkie - Discover",
-    "title": "Coding Instructions",
-    "content": "When connected to an MQTT broker, a device can subscribe to a topic to receive data, and publish to a topic to send data. Publishing sends a message to the broker, which then forwards it to all devices that are subscribed to that topic. ",
-    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#coding-instructions",
-    
-    "relUrl": "/assignments/05-walkie-talkie-discover/#coding-instructions"
-  },"92": {
-    "doc": "5: Walkie-Talkie - Discover",
-    "title": "Coding Assignment",
-    "content": "Your goal is to implement 2 buttons and an actuator of your choice (we recommend either a piezo buzzer or a vibration motor), in the following way: . | 1 button dedicated to opening the walkie-talkie channel | 1 button to send messages on the channel | 1 actuator that is triggered when a message is received | . Remember that walkie-talkies cannot receive messages while their channel is open. Just like last week, below we present a template with almost everything you need to make your walkie-talkie work. Although, one crucial part is missing, the part inside the while loop, you should use the acting machine diagram below the code to make your walkie-talkie work. Happy coding! . Code template . ##--- Library Imports import time import digitalio import board import neopixel import os from MQTT import Create_MQTT ##--- Defining states state_idle = 0 state_receive = 1 state_channel_open = 2 state_transmit = 3 current_state = 0 # Define variable to save data received from the MQTT broker last_received_value = 0 ##--- Button variables open_channel_pin = board.D6 open_channel_button = digitalio.DigitalInOut(open_channel_pin) open_channel_button.direction = digitalio.Direction.INPUT speak_channel_pin = board.D8 speak_button = digitalio.DigitalInOut(speak_channel_pin) speak_button.direction = digitalio.Direction.INPUT ##-- Led variables pin_leds = board.D10 num_leds = 1 leds = neopixel.NeoPixel(pin_leds, num_leds, auto_write=False, pixel_order=neopixel.GRBW) led_off = (0, 0, 0, 0) led_red = (255, 0, 0, 0) led_blue = (0, 0, 255, 0) led_green = (0, 255, 0, 0) led_white = (0, 0, 0, 255) def set_led_color(color): leds.fill(color) leds.show() ##--- Actuator variables actuator = digitalio.DigitalInOut(board.D12) actuator.direction = digitalio.Direction.OUTPUT # For more information on how to use PWM check this link: # https://id-studiolab.github.io/Connected-Interaction-Kit/components/piezo-buzzer/piezo-buzzer.html#define-a-tone-using-pulse-width-modulation-pwm #actuator = pwmio.PWMOut(board.GP14, variable_frequency=True) ##--- MQTT configuration device_has_received_new_value = False def handle_message(client, topic, msg): global last_received_value global device_has_received_new_value last_received_value = msg device_has_received_new_value = True # Client id from settings.toml via environment client_id = os.getenv(\"DEVICE_ID\") if not client_id: raise RuntimeError(\"settings.toml is missing DEVICE_ID\") # Create MQTT connection (returns client + safe loop timeout) mqtt_client, mqtt_loop_timeout = Create_MQTT(client_id, handle_message) # &lt;--------------------------------------------&gt; # -- DEFINE YOUR SPEAK AND LISTEN TOPIC HERE -- mqtt_speak_topic = \"Studio05-YourName-WalkieTalkie\" mqtt_listen_topic = \"Studio05-PartnerName-WalkieTalkie\" # &lt;--------------------------------------------&gt; mqtt_client.subscribe(mqtt_listen_topic) ##--- Main loop while True: try: # IMPORTANT: loop timeout must be &gt; socket_timeout mqtt_client.loop(timeout=mqtt_loop_timeout) except (ValueError, RuntimeError) as e: print(\"MQTT error, reconnecting:\", e) try: mqtt_client.reconnect() except Exception as e2: print(\"Reconnect failed:\", e2) time.sleep(2) continue # --------------------------------------------- # ^ DO NOT CHANGE ANYTHING ABOVE THIS POINT ^ | # --------------------------------------------- message = \"ping\" # Use this method to publish messages on a topic: # mqtt_client.publish(mqtt_speak_topic, message) # ----------------------------------------------------------------| # | # Use the Acting Machine Diagram to program your solution here | # | # Hint: Use of the \"device_has_received_new_value\" variable | # Use the open_channel_button and speak_button variables | # Use the led variable (copied from the reaction game code) | # ----------------------------------------------------------------| # ---------------------------------------------- # v DO NOT CHANGE ANYTHING BELOW THIS POINT v | # ---------------------------------------------- device_has_received_new_value = False time.sleep(0.1) . | Acting Machine Diagram | . | | . After running the code, you can verify whether you’re connected to the MQTT broker and see the messages sent through this website: Shiftr.io . ",
-    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#coding-assignment",
-    
-    "relUrl": "/assignments/05-walkie-talkie-discover/#coding-assignment"
-  },"93": {
-    "doc": "5: Walkie-Talkie - Discover",
-    "title": "Understanding Speak and Listen Topics",
-    "content": "In the code, you’ll find two variables called mqtt_speak_topic and mqtt_listen_topic. You can use them to establish communication between walkie-talkies. Speak Topic = where you send messages Listen Topic = where you receive messages . For two devices to communicate: . | Your speak topic must be your partner’s listen topic | Your listen topic must be your partner’s speak topic | . Example: . Your Device: - Speak Topic: \"Studio05-YourName-WalkieTalkie\" - Listen Topic: \"Studio05-PartnerName-WalkieTalkie\" Partner's Device: - Speak Topic: \"Studio05-PartnerName-WalkieTalkie\" - Listen Topic: \"Studio05-YourName-WalkieTalkie\" . Note: Topics must match exactly, including capitalization! . ",
-    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#understanding-speak-and-listen-topics",
-    
-    "relUrl": "/assignments/05-walkie-talkie-discover/#understanding-speak-and-listen-topics"
-  },"94": {
-    "doc": "5: Walkie-Talkie - Discover",
-    "title": "Extra Challenge: Interpret received messages",
-    "content": "In the current assignment, your walkie-talkie sends a fixed message (“ping”) each time you press the button. But real communication isn’t just about sending the same thing over and over; messages can carry different meanings! . For this challenge, modify your code so that different messages can be sent instead of always sending “ping”. Think about the different ways in which you could send different messages, for example, assign two buttons or create a switch to select messages before sending. When receiving messages, be sure that your walkie-talkie also interprets incoming messages and responds differently based on their content. Think about how this could enhance the interaction, different messages could trigger different responses from the actuator, maybe also triggering different actuators. Push yourself to explore how MQTT can be used for more dynamic communication! . Here below we provide a more advanced acting machine diagram to help you create your improved walkie-talkie . | Acting Machine Diagram | . | | . ",
-    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#extra-challenge-interpret-received-messages",
-    
-    "relUrl": "/assignments/05-walkie-talkie-discover/#extra-challenge-interpret-received-messages"
-  },"95": {
-    "doc": "5: Walkie-Talkie - Discover",
-    "title": "5: Walkie-Talkie - Discover",
-    "content": " ",
-    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/",
-    
-    "relUrl": "/assignments/05-walkie-talkie-discover/"
-  },"96": {
-    "doc": "7+8: Animistic Design",
-    "title": "Animistic Design",
-    "content": "The week 7 lesson explains blocking and non-blocking code and the VarSpeed sequences, and helps you design your creature before you build it. The week 8 lesson helps you build it, part by part. Over the next two weeks, you will create an animistic creature — a digital interface that appears alive through different behaviors. For this final assignment, it is essential that you understand the difference between Blocking and Non-Blocking code. ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#animistic-design",
-    
-    "relUrl": "/assignments/07+08-animistic-design/#animistic-design"
-  },"97": {
-    "doc": "7+8: Animistic Design",
-    "title": "Timing Explained",
-    "content": "Blocking Code . So far, most of the code you have written has been blocking. Blocking code controls time using: . time.sleep() . When time.sleep() is called, the microcontroller halts execution for the specified number of seconds. During this time: . | No inputs are read | No outputs are updated | Nothing else can happen | . This approach is fine for simple interactions, such as the Reaction Game. However, it quickly becomes a problem when your system needs to: . | Continuously update LEDs | Monitor buttons or sensors | Respond to multiple events at the same time | . Non-blocking code with time.monotonic() . To avoid blocking the program, we can use: . time.monotonic() . This function returns the number of seconds (as a floating-point value) that have passed since the Python program started running. Instead of waiting, we: . | Store a time reference | Continuously check how much time has passed | Act only when a set interval has expired | . This allows the rest of the program to keep running. Timer functions . The code below provides two helper functions for working with time-based events in a non-blocking way. Try to understand how it works before using it in your own program. # -- Import timer library import time # -- Timer functions last_timer_mark = 0 timer_duration = 0 def start_timer(duration): # Takes duration in seconds global last_timer_mark, timer_duration last_timer_mark = time.monotonic() timer_duration = duration def is_timer_expired(): # Returns True / False return (time.monotonic() - last_timer_mark) &gt; timer_duration . Key idea: The program never stops running — it only checks whether enough time has passed. Timer examples . import time start_timer(2.0) # Creates and starts a timer of 2 seconds print(is_timer_expired()) # Will print \"False\", since 2 seconds haven't passed time.sleep(3) # Wait 3 seconds print(is_timer_expired()) # Will print \"True\", since more than 2 seconds have passed . Once a timer has expired, you can always create a new timer with start_timer() — this will start a fresh timer with the duration you specify. Remember . Blocking:    “Do this, wait, then do the next thing.” Non-blocking:    “Keep checking — act when it’s time.” . ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#timing-explained",
-    
-    "relUrl": "/assignments/07+08-animistic-design/#timing-explained"
-  },"98": {
-    "doc": "7+8: Animistic Design",
-    "title": "Assignment goal",
-    "content": "In this assignment, you will use non-blocking code to create more complex interactive behaviors. Your object must have: . | At least two opposing behavioral states (e.g., calm/agitated, shy/curious, sleeping/awake) | State changes triggered by sensor input (e.g., buttons, sliders, distance, movement) | Behaviors expressed through outputs (e.g. LEDs, sound, movement) | . This approach is essential for creating systems that feel responsive, reactive, and alive. ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#assignment-goal",
-    
-    "relUrl": "/assignments/07+08-animistic-design/#assignment-goal"
-  },"99": {
-    "doc": "7+8: Animistic Design",
-    "title": "The VarSpeed library",
-    "content": "Last week we experimented with timers to write non-blocking code. This allowed us to check if a button was being pressed even while fading a led. But using timers is not the only way to achieve this. A different approach involves using the VarSpeed library. Go through the page below to learn what the VarSpeed library does and how to use it, then come back to this page once you’re done. VarSpeed Library Guide . ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#the-varspeed-library",
-    
-    "relUrl": "/assignments/07+08-animistic-design/#the-varspeed-library"
-  },"100": {
-    "doc": "7+8: Animistic Design",
-    "title": "Coding assignment",
-    "content": "Your assignment is to design your own Acting Machine Diagram and then implement it in the code. Here below we provide a code template to help you get started. ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#coding-assignment",
-    
-    "relUrl": "/assignments/07+08-animistic-design/#coding-assignment"
-  },"101": {
-    "doc": "7+8: Animistic Design",
-    "title": "Code Template",
-    "content": "##--- Main Loop import board import neopixel import digitalio import time import pwmio from varspeed import Vspeed # -- Define states # TODO: Change variables according to your behaviours names state_behaviour_1 = 0 state_behaviour_2 = 1 #state_behaviour_3 = 2 current_state = state_behaviour_1 # -- Initialize the NeoPixel led_pin = board.D10 led = neopixel.NeoPixel(led_pin, 1, brightness=0.5, auto_write=False, pixel_order=neopixel.GRBW) # Define basic led colors led_off = (0, 0, 0, 0) led_red = (255, 0, 0, 0) led_green = (0, 255, 0, 0) led_blue = (0, 0, 255, 0) led_white = (0, 0, 0, 255) def set_led_color(color): global led led.fill(color) led.show() ##-- VarSpeed Variables # TODO: Change according to your component MIN = 0 # The minimum possible value of our component MAX = 255 # The maximum possible value of our component # init_position = initial start position - result = \"float\", \"int\" vs = Vspeed(init_position=MIN, result=\"int\") # make the output of the function be within the bounds set vs.set_bounds(lower_bound=MIN, upper_bound=MAX) # TODO: Define your sequence my_sequence = [ ] # Define how many times the defined sequence should be repeated looping = 0 # play the sequence in an endless loop forever #looping = 1 # play the sequence only once #looping = 10 # play the sequence 10 times while True: # Make a call to the library and request the parameters position, running, changed = vs.sequence(sequence=my_sequence, loop_max=looping) # - Position: The new value to assign to our servo # - Running: False if the sequence is finished, True if it's still running # - Changed: False if the value hasn't changed since the last function call, True if it has # See if the values changed for the next move, then do so if changed: print(f'Sequence Num: {vs.seq_pos}, Step: {vs.step}, Position: {position}') # ----------------------------------------------------------------| # | # Use your own Acting Machine Diagram to program your interaction | # | # ----------------------------------------------------------------| # ---------------------------------------------- # v DO NOT CHANGE ANYTHING BELOW THIS POINT v | # ---------------------------------------------- led.show() time.sleep(0.01) . ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#code-template",
-    
-    "relUrl": "/assignments/07+08-animistic-design/#code-template"
-  },"102": {
-    "doc": "7+8: Animistic Design",
-    "title": "Example Code",
-    "content": "Here are some examples to get you started: . Fading and blinking a Chainable LED . Running two sequences . Trigger different sequences . ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#example-code",
-    
-    "relUrl": "/assignments/07+08-animistic-design/#example-code"
-  },"103": {
-    "doc": "7+8: Animistic Design",
-    "title": "7+8: Animistic Design",
-    "content": " ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/",
-    
-    "relUrl": "/assignments/07+08-animistic-design/"
-  },"104": {
+  },"71": {
     "doc": "3: Game Controller - Discover",
     "title": "Game Controller - Discover",
     "content": "In this week’s assignment we are going to build and embody a physical controller to control a game on our screen. ",
     "url": "/Digital-Interfaces/test/assignments/03-game-controller-discover/#game-controller---discover",
     
     "relUrl": "/assignments/03-game-controller-discover/#game-controller---discover"
-  },"105": {
+  },"72": {
     "doc": "3: Game Controller - Discover",
     "title": "Coding Instructions",
     "content": "In this assignment, you’ll learn how to use the usb_hid library to simulate keyboard or mouse inputs with your microcontroller. Remember that when working with keyboards, it’s important to understand how keys are mapped to characters in a specific layout, and that you have the correct layout configured in your code. Pressing a key once typically produces a single character on the screen. However, holding a key down can result in multiple repeated characters. The usb_hid library lets you simulate these behaviors with commands like keyboard.press(key) to simulate a key press and keyboard.release_all() to release all pressed keys. In this assignment you’ll also explore Python basics, such as variables, loops (while), conditional statements (if, elif, else), and working with functions. By integrating these concepts with the usb_hid library, you’ll gain the skills to create interactive devices that can simulate keyboard or mouse actions dynamically. ",
     "url": "/Digital-Interfaces/test/assignments/03-game-controller-discover/#coding-instructions",
     
     "relUrl": "/assignments/03-game-controller-discover/#coding-instructions"
-  },"106": {
+  },"73": {
     "doc": "3: Game Controller - Discover",
     "title": "Possible games you can play",
     "content": "These are just some examples of games you can play, and there are many more online (or to download). Your chosen embodiment should fit the game! . | Flappy Bird | Drift Boss | Pong Game | Crazy Flips | Canabalt | Any other game that you find fun… | . ",
     "url": "/Digital-Interfaces/test/assignments/03-game-controller-discover/#possible-games-you-can-play",
     
     "relUrl": "/assignments/03-game-controller-discover/#possible-games-you-can-play"
-  },"107": {
+  },"74": {
     "doc": "3: Game Controller - Discover",
     "title": "Safe mode",
     "content": "Especially when your PicoExpander is sending (wrong) keyboard inputs to your laptop, it can be useful to be able to stop the code from running, while still editing the code. By pressing the BOOTSEL button right after start-up, while the LED is blinking yellow, the PicoExpander goes into Safe mode where it will not execute any of your code.py. You can do this right after plugging it in to your computer, or by pressing the reset button, waiting for the yellow lights, and pressing BOOTSEL. This allows you to fix the code without it interfering with your inputs. It will also disable auto-reload, so to start running your code again, you have to press the reset button once more. ",
     "url": "/Digital-Interfaces/test/assignments/03-game-controller-discover/#safe-mode",
     
     "relUrl": "/assignments/03-game-controller-discover/#safe-mode"
-  },"108": {
+  },"75": {
     "doc": "3: Game Controller - Discover",
     "title": "Coding Assignment",
     "content": "You will see that different games need different inputs. Here below we present a template with almost everything you need to make your game controller work. Although, one crucial part is missing, the part inside the while loop. Your assignment is to use the template code and the acting machine diagram here below to create a working controller. Before starting, do the week 3 lesson. It takes you from the diagram to your own code, step by step. Is it your first time coding, or has it been a while? Then begin with the four ideas of week 1. | Acting Machine Diagram | . | | . Code template . ##--- Library Imports import time import board import digitalio # We want to emulate a keyboard interface # To do so we use the usb_hid (Human-interface device) library to send commands to our computer import usb_hid from adafruit_hid.keyboard import Keyboard from adafruit_hid.keyboard_layout_us import KeyboardLayoutUS from adafruit_hid.keycode import Keycode ##--- Defining states state_wait = 0 state_button_is_pressed = 1 current_state = 0 ##--- Keyboard variables # Define a new keyboard and set the layout to US (mostly same as the Dutch layout) keyboard = Keyboard(usb_hid.devices) keyboard_layout = KeyboardLayoutUS(keyboard) # We want to send the SPACE key when the button is pressed # For other keys search online \"CircuitPython Keycode\" key = Keycode.SPACE ##--- Button variables ## Define a new button variable and assign it to port D6 of our board button = digitalio.DigitalInOut(board.D6) ## Define the button as an input component button.direction = digitalio.Direction.INPUT ##--- Main loop # Sleep for a bit to allow the host operating system to configure the new USB device time.sleep(1) while True: # -------------------------------------------------------------| # | # Use the Acting Machine Diagram to program your solution here | # | # -------------------------------------------------------------| # Sleep briefly so keypress events occur at a human time scale. # Skilled users can manage ~7 button presses per second, so we # sample at roughly twice that rate to satisfy the Nyquist criterion. time.sleep(0.07) . Stuck? . Try to write the loop yourself first, even if it doesn’t work straight away. That’s where you learn the most. Open one hint at a time. Hint 1: where do I start? The diagram has two arrows. Say each one aloud: “In the state …, when …, then …, and go to …” Every arrow becomes one piece of code. The week 3 lesson shows how. Hint 2: the shape if current_state == ...: if ...: ... current_state = ... elif current_state == ...: if ...: ... current_state = ... Hint 3: the first arrow if current_state == state_wait: if button.value: keyboard.press(key) current_state = state_button_is_pressed . The solution Have you written something for both arrows? Then compare your version with ours, line by line. Code solution . ",
     "url": "/Digital-Interfaces/test/assignments/03-game-controller-discover/#coding-assignment",
     
     "relUrl": "/assignments/03-game-controller-discover/#coding-assignment"
-  },"109": {
+  },"76": {
     "doc": "3: Game Controller - Discover",
     "title": "Extra Challenge 1: Control your mouse!",
     "content": "In this week’s extra challenge you’ll explore how to use the usb_hid library to control mouse movements and simulate clicks. Here we propose a brief introduction on how to use the mouse functions from the usb_hid library: . Key Functions for Mouse Control . Mouse Clicks . | Use mouse.press(button) to simulate pressing a mouse button (e.g., Mouse.LEFT_BUTTON for the left button or Mouse.RIGHT_BUTTON for the right button). | Use mouse.release(button) to simulate releasing the button. | To ensure all buttons are released, use mouse.release_all(). | . Moving the Mouse . | Use mouse.move(x=amount, y=amount) to move the mouse pointer: . | The x parameter controls horizontal movement (positive for right, negative for left). | The y parameter controls vertical movement (positive for down, negative for up). | . | . Scrolling . | Use mouse.move(wheel=amount) to simulate scrolling the mouse wheel. Positive values scroll up, and negative values scroll down. | . Your Challenge . The previous section shows how to handle button inputs and control the mouse. Use it to try and implement your own logic to play different games from the ones listed. Have fun with this challenge, and don’t hesitate to test out creative ideas! The more you experiment, the more you’ll understand how to bring your prototypes to life. If you’re lost check the state diagram below for some inspiration on how to structure your code! . | Acting Machine Diagram | . | | . ",
     "url": "/Digital-Interfaces/test/assignments/03-game-controller-discover/#extra-challenge-1-control-your-mouse",
     
     "relUrl": "/assignments/03-game-controller-discover/#extra-challenge-1-control-your-mouse"
-  },"110": {
+  },"77": {
     "doc": "3: Game Controller - Discover",
     "title": "Extra Challenge 2: Use an IMU sensor as input!",
     "content": "This IMU (Inertial Measurement Unit) can measure both linear acceleration and angular velocity. It also senses gravity, which makes it possible to determine the device’s orientation relative to the world. Unlike simple digital sensors that only return a 0 or 1, the IMU outputs continuous (“analog”) values. Acceleration is measured in a range of −16 g to +16 g, and angular velocity in a range of −2000 dps to +2000 dps. Because it can track movement and orientation, this type of sensor enables a wide range of possibilities for creative game input devices. | IMU Sensor | . | | . Your Challenge . In the code example below, acceleration is mapped to the mouse pointer. The implementation is minimal but functional. How could you adapt this code to create a fun gameplay experience? Think about issues as smoothing, velocity mapping and input frequency and of course there is always the possibility to map the input on to different outputs (like key presses) or to use the angular velocity as an input. Just play around and see what gives a fun result. Code template . ##--- library imports import time import board import busio import digitalio import usb_hid from adafruit_hid.mouse import Mouse from adafruit_lsm6ds.lsm6ds3trc import LSM6DS3TRC ##--- object declarations mouse = Mouse(usb_hid.devices) imu_i2c = busio.I2C(board.SCL, board.SDA) sensor = LSM6DS3TRC(imu_i2c, address=0x6b) while True: accel_x, accel_y, accel_z = sensor.acceleration print(f\"Acceleration: X:{accel_x:.2f}, Y: {accel_y:.2f}, Z: {accel_z:.2f} m/s^2\") gyro_x, gyro_y, gyro_z = sensor.gyro print(f\"Gyro X:{gyro_x:.2f}, Y: {gyro_y:.2f}, Z: {gyro_z:.2f} radians/s\") mouse.move(int(accel_x),int(accel_y)) time.sleep(0.2) . ",
     "url": "/Digital-Interfaces/test/assignments/03-game-controller-discover/#extra-challenge-2-use-an-imu-sensor-as-input",
     
     "relUrl": "/assignments/03-game-controller-discover/#extra-challenge-2-use-an-imu-sensor-as-input"
-  },"111": {
+  },"78": {
     "doc": "3: Game Controller - Discover",
     "title": "3: Game Controller - Discover",
     "content": " ",
     "url": "/Digital-Interfaces/test/assignments/03-game-controller-discover/",
     
     "relUrl": "/assignments/03-game-controller-discover/"
-  },"112": {
-    "doc": "6: Walkie-Talkie - Achieve",
-    "title": "Walkie-Talkie - Achieve",
-    "content": "The week 6 lesson helps you keep your walkie-talkie working while you build it in, and make it react to what a message says. In this assignment, the goal is to give the walkie-talkie you built last week a housing. You are free to explore your creativity in terms of form and interaction, as long as the device remains operable. It must be possible to press one button to open the channel and then use the other button to send a message. What you are making this week can best be described as a hybrid between a pager and a walkie-talkie. Pagers are intended to receive short, often cryptic messages (newer models can also receive text messages), whereas walkie-talkies allow for direct two-way communication. Your design conceptually sits somewhere between these two devices. | Wireless Communicators |   | . | | | . | Pager | Walkie-Talkie | . ",
-    "url": "/Digital-Interfaces/test/assignments/06-walkie-talkie-achieve/#walkie-talkie---achieve",
-    
-    "relUrl": "/assignments/06-walkie-talkie-achieve/#walkie-talkie---achieve"
-  },"113": {
-    "doc": "6: Walkie-Talkie - Achieve",
-    "title": "Inspiration",
-    "content": "Originally, the walkie-talkie was developed during World War II by Motorola. The earliest devices were clearly designed for military use, both in form and function. After the war, the technology branched into different application domains. Simplified and inexpensive versions were developed as children’s toys, while more robust and reliable variants were designed for professional use, such as law enforcement and security services. Even today, in the era of smartphones, walkie-talkies are still widely used. For example, hikers and hunters rely on them in remote areas where there is no cellular coverage but where short-range communication remains essential. Each of these use cases comes with its own distinct design language, as illustrated in the images below. What will be your use case, and how does it define the embodiment of your device? . | Different Types of Walkie-Talkies |   | . | | | . | The First Walkie-Talkie | Walkie-Talkies in Space!! | . | | . | Professional | Outdoorsy | . ",
-    "url": "/Digital-Interfaces/test/assignments/06-walkie-talkie-achieve/#inspiration",
-    
-    "relUrl": "/assignments/06-walkie-talkie-achieve/#inspiration"
-  },"114": {
-    "doc": "6: Walkie-Talkie - Achieve",
-    "title": "6: Walkie-Talkie - Achieve",
-    "content": " ",
-    "url": "/Digital-Interfaces/test/assignments/06-walkie-talkie-achieve/",
-    
-    "relUrl": "/assignments/06-walkie-talkie-achieve/"
-  },"115": {
+  },"79": {
     "doc": "4: Game Controller Achieve",
     "title": "Game Controller - Achieve",
     "content": "The week 4 lesson helps you use a sensor instead of a button, so the input suits your controller. This week we have the second embodiment assignment, this time for a game controller. When we think of a classic game controller, we often think of a joystick, and in more modern systems we almost always have a gamepad. However, the game controller is certainly not limited to these two options. Over the years, many different input devices have existed for home consoles. As early as the 1980s, the first Nintendo introduced the Light Gun to play Duck Hunt, and in 2006 they introduced the Nintendo Wii, which made use of player movement. | Home Game Controllers |   | . | | | . | Classic Joystick | Modern Gamepad | . | | . | Nintendo Light Gun | Nintendo Wii | . ",
     "url": "/Digital-Interfaces/test/assignments/04-game-controller-achieve/#game-controller---achieve",
     
     "relUrl": "/assignments/04-game-controller-achieve/#game-controller---achieve"
-  },"116": {
+  },"80": {
     "doc": "4: Game Controller Achieve",
     "title": "Japan’s Arcades",
     "content": "For truly creative alternative inputs, Japan’s arcade halls are a great place to look. There you can find everything from motorcycles you can sit on to full train simulators, dance machines, and the famous Cho Chabudai Gaeshi (Super Dinner Table Flipping), where the game controller is nothing more than a table that you can pound on after which you can flip the whole thing upside down to vent all your frustrations. | Japan’s Arcades |   | . | | | . | Motor Arcade | Train Operator Simulator | . | | . | Dance for a High Score Super Dinner Table Flipping |   | . ",
     "url": "/Digital-Interfaces/test/assignments/04-game-controller-achieve/#japans-arcades",
     
     "relUrl": "/assignments/04-game-controller-achieve/#japans-arcades"
-  },"117": {
+  },"81": {
     "doc": "4: Game Controller Achieve",
     "title": "Homemade Alternatives",
     "content": "We will keep things a bit more limited, but a simple input interface, if well designed and appropriately matched, can make a game much more enjoyable. For inspiration, you can find some alternative inputs here from the 2014 Alt.Ctrl.GDC event. | Alt.Ctrl.GDC |   | . | | | . | Missile Control Board | Guitar Paddles as Input | . | | . | Caterpillar Simulator | Wooosh | . Finally, here are some input devices designed by students during a previous edition of this course. ",
     "url": "/Digital-Interfaces/test/assignments/04-game-controller-achieve/#homemade-alternatives",
     
     "relUrl": "/assignments/04-game-controller-achieve/#homemade-alternatives"
-  },"118": {
+  },"82": {
     "doc": "4: Game Controller Achieve",
     "title": "4: Game Controller Achieve",
     "content": " ",
     "url": "/Digital-Interfaces/test/assignments/04-game-controller-achieve/",
     
     "relUrl": "/assignments/04-game-controller-achieve/"
-  },"119": {
+  },"83": {
+    "doc": "7+8: Animistic Design",
+    "title": "Animistic Design",
+    "content": "The week 7 lesson explains blocking and non-blocking code and the VarSpeed sequences, and helps you design your creature before you build it. The week 8 lesson helps you build it, part by part. Over the next two weeks, you will create an animistic creature — a digital interface that appears alive through different behaviors. For this final assignment, it is essential that you understand the difference between Blocking and Non-Blocking code. ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#animistic-design",
+    
+    "relUrl": "/assignments/07+08-animistic-design/#animistic-design"
+  },"84": {
+    "doc": "7+8: Animistic Design",
+    "title": "Timing Explained",
+    "content": "Blocking Code . So far, most of the code you have written has been blocking. Blocking code controls time using: . time.sleep() . When time.sleep() is called, the microcontroller halts execution for the specified number of seconds. During this time: . | No inputs are read | No outputs are updated | Nothing else can happen | . This approach is fine for simple interactions, such as the Reaction Game. However, it quickly becomes a problem when your system needs to: . | Continuously update LEDs | Monitor buttons or sensors | Respond to multiple events at the same time | . Non-blocking code with time.monotonic() . To avoid blocking the program, we can use: . time.monotonic() . This function returns the number of seconds (as a floating-point value) that have passed since the Python program started running. Instead of waiting, we: . | Store a time reference | Continuously check how much time has passed | Act only when a set interval has expired | . This allows the rest of the program to keep running. Timer functions . The code below provides two helper functions for working with time-based events in a non-blocking way. Try to understand how it works before using it in your own program. # -- Import timer library import time # -- Timer functions last_timer_mark = 0 timer_duration = 0 def start_timer(duration): # Takes duration in seconds global last_timer_mark, timer_duration last_timer_mark = time.monotonic() timer_duration = duration def is_timer_expired(): # Returns True / False return (time.monotonic() - last_timer_mark) &gt; timer_duration . Key idea: The program never stops running — it only checks whether enough time has passed. Timer examples . import time start_timer(2.0) # Creates and starts a timer of 2 seconds print(is_timer_expired()) # Will print \"False\", since 2 seconds haven't passed time.sleep(3) # Wait 3 seconds print(is_timer_expired()) # Will print \"True\", since more than 2 seconds have passed . Once a timer has expired, you can always create a new timer with start_timer() — this will start a fresh timer with the duration you specify. Remember . Blocking:    “Do this, wait, then do the next thing.” Non-blocking:    “Keep checking — act when it’s time.” . ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#timing-explained",
+    
+    "relUrl": "/assignments/07+08-animistic-design/#timing-explained"
+  },"85": {
+    "doc": "7+8: Animistic Design",
+    "title": "Assignment goal",
+    "content": "In this assignment, you will use non-blocking code to create more complex interactive behaviors. Your object must have: . | At least two opposing behavioral states (e.g., calm/agitated, shy/curious, sleeping/awake) | State changes triggered by sensor input (e.g., buttons, sliders, distance, movement) | Behaviors expressed through outputs (e.g. LEDs, sound, movement) | . This approach is essential for creating systems that feel responsive, reactive, and alive. ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#assignment-goal",
+    
+    "relUrl": "/assignments/07+08-animistic-design/#assignment-goal"
+  },"86": {
+    "doc": "7+8: Animistic Design",
+    "title": "The VarSpeed library",
+    "content": "Last week we experimented with timers to write non-blocking code. This allowed us to check if a button was being pressed even while fading a led. But using timers is not the only way to achieve this. A different approach involves using the VarSpeed library. Go through the page below to learn what the VarSpeed library does and how to use it, then come back to this page once you’re done. VarSpeed Library Guide . ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#the-varspeed-library",
+    
+    "relUrl": "/assignments/07+08-animistic-design/#the-varspeed-library"
+  },"87": {
+    "doc": "7+8: Animistic Design",
+    "title": "Coding assignment",
+    "content": "Your assignment is to design your own Acting Machine Diagram and then implement it in the code. Here below we provide a code template to help you get started. ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#coding-assignment",
+    
+    "relUrl": "/assignments/07+08-animistic-design/#coding-assignment"
+  },"88": {
+    "doc": "7+8: Animistic Design",
+    "title": "Code Template",
+    "content": "##--- Main Loop import board import neopixel import digitalio import time import pwmio from varspeed import Vspeed # -- Define states # TODO: Change variables according to your behaviours names state_behaviour_1 = 0 state_behaviour_2 = 1 #state_behaviour_3 = 2 current_state = state_behaviour_1 # -- Initialize the NeoPixel led_pin = board.D10 led = neopixel.NeoPixel(led_pin, 1, brightness=0.5, auto_write=False, pixel_order=neopixel.GRBW) # Define basic led colors led_off = (0, 0, 0, 0) led_red = (255, 0, 0, 0) led_green = (0, 255, 0, 0) led_blue = (0, 0, 255, 0) led_white = (0, 0, 0, 255) def set_led_color(color): global led led.fill(color) led.show() ##-- VarSpeed Variables # TODO: Change according to your component MIN = 0 # The minimum possible value of our component MAX = 255 # The maximum possible value of our component # init_position = initial start position - result = \"float\", \"int\" vs = Vspeed(init_position=MIN, result=\"int\") # make the output of the function be within the bounds set vs.set_bounds(lower_bound=MIN, upper_bound=MAX) # TODO: Define your sequence my_sequence = [ ] # Define how many times the defined sequence should be repeated looping = 0 # play the sequence in an endless loop forever #looping = 1 # play the sequence only once #looping = 10 # play the sequence 10 times while True: # Make a call to the library and request the parameters position, running, changed = vs.sequence(sequence=my_sequence, loop_max=looping) # - Position: The new value to assign to our servo # - Running: False if the sequence is finished, True if it's still running # - Changed: False if the value hasn't changed since the last function call, True if it has # See if the values changed for the next move, then do so if changed: print(f'Sequence Num: {vs.seq_pos}, Step: {vs.step}, Position: {position}') # ----------------------------------------------------------------| # | # Use your own Acting Machine Diagram to program your interaction | # | # ----------------------------------------------------------------| # ---------------------------------------------- # v DO NOT CHANGE ANYTHING BELOW THIS POINT v | # ---------------------------------------------- led.show() time.sleep(0.01) . ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#code-template",
+    
+    "relUrl": "/assignments/07+08-animistic-design/#code-template"
+  },"89": {
+    "doc": "7+8: Animistic Design",
+    "title": "Example Code",
+    "content": "Here are some examples to get you started: . Fading and blinking a Chainable LED . Running two sequences . Trigger different sequences . ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/#example-code",
+    
+    "relUrl": "/assignments/07+08-animistic-design/#example-code"
+  },"90": {
+    "doc": "7+8: Animistic Design",
+    "title": "7+8: Animistic Design",
+    "content": " ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/",
+    
+    "relUrl": "/assignments/07+08-animistic-design/"
+  },"91": {
     "doc": "2: Reaction Game - Achieve",
     "title": "Reaction Game - Achieve",
     "content": "After last week’s assignment, in which we built the hardware and wrote the code, this week we will work on the embodiment of the reaction game. Materials are available in the studio, but you are of course welcome to use materials you bring yourself. The standard game consists of two buttons and one LED, but there are many possible variations that can strongly influence the gameplay. This week, the focus is on the embodiment, but small adjustments to the code can always be made if they support your design and improve the gameplay. The week 2 lesson helps you make the game fair and add a rule of your own. ",
     "url": "/Digital-Interfaces/test/assignments/02-reaction-game-achieve/#reaction-game---achieve",
     
     "relUrl": "/assignments/02-reaction-game-achieve/#reaction-game---achieve"
-  },"120": {
+  },"92": {
     "doc": "2: Reaction Game - Achieve",
     "title": "Commercial Reaction Games",
     "content": "| Catching Sticks Game | Whac-A-Mole | . | | | . |   |   | . ",
     "url": "/Digital-Interfaces/test/assignments/02-reaction-game-achieve/#commercial-reaction-games",
     
     "relUrl": "/assignments/02-reaction-game-achieve/#commercial-reaction-games"
-  },"121": {
+  },"93": {
     "doc": "2: Reaction Game - Achieve",
     "title": "Inspiration from Previous Years",
     "content": "| Minifigs as Buttons | . | | . | Extended Levers | . | | . | ??? | . | | . | Gun Duel | . | | . ",
     "url": "/Digital-Interfaces/test/assignments/02-reaction-game-achieve/#inspiration-from-previous-years",
     
     "relUrl": "/assignments/02-reaction-game-achieve/#inspiration-from-previous-years"
-  },"122": {
+  },"94": {
     "doc": "2: Reaction Game - Achieve",
     "title": "2: Reaction Game - Achieve",
     "content": " ",
     "url": "/Digital-Interfaces/test/assignments/02-reaction-game-achieve/",
     
     "relUrl": "/assignments/02-reaction-game-achieve/"
-  },"123": {
+  },"95": {
+    "doc": "5: Walkie-Talkie - Discover",
+    "title": "Walkie-Talkie - Discover",
+    "content": "The week 5 lesson explains how messages travel, and helps you build and test the walkie-talkie step by step. This week you’ll build a small device that can send messages to someone else’s device. The message can be as simple as a single buzz, or something more structured—like a sequence in Morse code. We’ll use MQTT (a lightweight messaging protocol commonly used in Internet of Things projects) to send your message to a server. Once your message is published to the server, someone else can subscribe to your topic and receive it on their device. What you’ll do . | Publish a message from your device to an MQTT broker (server) | Subscribe to someone else’s topic to receive their messages | Design a message format (e.g., short buzz patterns or Morse-like timing) | . ",
+    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#walkie-talkie---discover",
+    
+    "relUrl": "/assignments/05-walkie-talkie-discover/#walkie-talkie---discover"
+  },"96": {
+    "doc": "5: Walkie-Talkie - Discover",
+    "title": "Before we begin",
+    "content": "For this week’s assignment, we prepared a lot of different code snippets to help you along. They are meant for you to use and modify for your specific design and device. Simple copy-pasting without at least a rough understanding of what you are copying will not work! . Although we will use a lot of code, you are not required to understand every little line, but rather analyze your needs and search for the specific code sample. As a prerequisite for this tutorial to work, make sure you followed and successfully completed Tutorial 4 of the Connected Interaction Kit website and connected your PicoExpander to the internet. After connecting to the internet, download the MQTT library: MQTT.zip. Once downloaded, extract its contents to a folder. Open the extracted MQTT folder and copy the file named MQTT.py to your the /lib folder in your CIRCUITPY drive. Make sure the MQTT.py file is successfully placed in the /lib folder before proceeding to the next step. Next we are going to update the settings.toml file in order to connect to the MQTT server. Open the settings.toml file in a text-editor (Not word, use kladblok or similar. Unfortunately mu-editor cannot open it). CIRCUITPY_WIFI_SSID = \"TUD-facility\" # name of your wifi CIRCUITPY_WIFI_PASSWORD = \"YOUR_PASSWORD\" # your iPSK code DEVICE_ID = \"YOUR_UNIQUE_NAME\" # Unique client ID for your device MQTT_BROKER = \"ide-education.cloud.shiftr.io\" # MQTT Broker URL MQTT_USERNAME = \"ide-education\" # MQTT Username MQTT_PASSWORD = \"slpfhrGJNqRgA7Qw\" # MQTT Password MQTT_PORT = 1883 # Default MQTT Port . Extend your settings.toml file with the entries for the MQTT server and fill in your iPSK code and your device id. ",
+    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#before-we-begin",
+    
+    "relUrl": "/assignments/05-walkie-talkie-discover/#before-we-begin"
+  },"97": {
+    "doc": "5: Walkie-Talkie - Discover",
+    "title": "Coding Instructions",
+    "content": "When connected to an MQTT broker, a device can subscribe to a topic to receive data, and publish to a topic to send data. Publishing sends a message to the broker, which then forwards it to all devices that are subscribed to that topic. ",
+    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#coding-instructions",
+    
+    "relUrl": "/assignments/05-walkie-talkie-discover/#coding-instructions"
+  },"98": {
+    "doc": "5: Walkie-Talkie - Discover",
+    "title": "Coding Assignment",
+    "content": "Your goal is to implement 2 buttons and an actuator of your choice (we recommend either a piezo buzzer or a vibration motor), in the following way: . | 1 button dedicated to opening the walkie-talkie channel | 1 button to send messages on the channel | 1 actuator that is triggered when a message is received | . Remember that walkie-talkies cannot receive messages while their channel is open. Just like last week, below we present a template with almost everything you need to make your walkie-talkie work. Although, one crucial part is missing, the part inside the while loop, you should use the acting machine diagram below the code to make your walkie-talkie work. Happy coding! . Code template . ##--- Library Imports import time import digitalio import board import neopixel import os from MQTT import Create_MQTT ##--- Defining states state_idle = 0 state_receive = 1 state_channel_open = 2 state_transmit = 3 current_state = 0 # Define variable to save data received from the MQTT broker last_received_value = 0 ##--- Button variables open_channel_pin = board.D6 open_channel_button = digitalio.DigitalInOut(open_channel_pin) open_channel_button.direction = digitalio.Direction.INPUT speak_channel_pin = board.D8 speak_button = digitalio.DigitalInOut(speak_channel_pin) speak_button.direction = digitalio.Direction.INPUT ##-- Led variables pin_leds = board.D10 num_leds = 1 leds = neopixel.NeoPixel(pin_leds, num_leds, auto_write=False, pixel_order=neopixel.GRBW) led_off = (0, 0, 0, 0) led_red = (255, 0, 0, 0) led_blue = (0, 0, 255, 0) led_green = (0, 255, 0, 0) led_white = (0, 0, 0, 255) def set_led_color(color): leds.fill(color) leds.show() ##--- Actuator variables actuator = digitalio.DigitalInOut(board.D12) actuator.direction = digitalio.Direction.OUTPUT # For more information on how to use PWM check this link: # https://id-studiolab.github.io/Connected-Interaction-Kit/components/piezo-buzzer/piezo-buzzer.html#define-a-tone-using-pulse-width-modulation-pwm #actuator = pwmio.PWMOut(board.GP14, variable_frequency=True) ##--- MQTT configuration device_has_received_new_value = False def handle_message(client, topic, msg): global last_received_value global device_has_received_new_value last_received_value = msg device_has_received_new_value = True # Client id from settings.toml via environment client_id = os.getenv(\"DEVICE_ID\") if not client_id: raise RuntimeError(\"settings.toml is missing DEVICE_ID\") # Create MQTT connection (returns client + safe loop timeout) mqtt_client, mqtt_loop_timeout = Create_MQTT(client_id, handle_message) # &lt;--------------------------------------------&gt; # -- DEFINE YOUR SPEAK AND LISTEN TOPIC HERE -- mqtt_speak_topic = \"Studio05-YourName-WalkieTalkie\" mqtt_listen_topic = \"Studio05-PartnerName-WalkieTalkie\" # &lt;--------------------------------------------&gt; mqtt_client.subscribe(mqtt_listen_topic) ##--- Main loop while True: try: # IMPORTANT: loop timeout must be &gt; socket_timeout mqtt_client.loop(timeout=mqtt_loop_timeout) except (ValueError, RuntimeError) as e: print(\"MQTT error, reconnecting:\", e) try: mqtt_client.reconnect() except Exception as e2: print(\"Reconnect failed:\", e2) time.sleep(2) continue # --------------------------------------------- # ^ DO NOT CHANGE ANYTHING ABOVE THIS POINT ^ | # --------------------------------------------- message = \"ping\" # Use this method to publish messages on a topic: # mqtt_client.publish(mqtt_speak_topic, message) # ----------------------------------------------------------------| # | # Use the Acting Machine Diagram to program your solution here | # | # Hint: Use of the \"device_has_received_new_value\" variable | # Use the open_channel_button and speak_button variables | # Use the led variable (copied from the reaction game code) | # ----------------------------------------------------------------| # ---------------------------------------------- # v DO NOT CHANGE ANYTHING BELOW THIS POINT v | # ---------------------------------------------- device_has_received_new_value = False time.sleep(0.1) . | Acting Machine Diagram | . | | . After running the code, you can verify whether you’re connected to the MQTT broker and see the messages sent through this website: Shiftr.io . ",
+    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#coding-assignment",
+    
+    "relUrl": "/assignments/05-walkie-talkie-discover/#coding-assignment"
+  },"99": {
+    "doc": "5: Walkie-Talkie - Discover",
+    "title": "Understanding Speak and Listen Topics",
+    "content": "In the code, you’ll find two variables called mqtt_speak_topic and mqtt_listen_topic. You can use them to establish communication between walkie-talkies. Speak Topic = where you send messages Listen Topic = where you receive messages . For two devices to communicate: . | Your speak topic must be your partner’s listen topic | Your listen topic must be your partner’s speak topic | . Example: . Your Device: - Speak Topic: \"Studio05-YourName-WalkieTalkie\" - Listen Topic: \"Studio05-PartnerName-WalkieTalkie\" Partner's Device: - Speak Topic: \"Studio05-PartnerName-WalkieTalkie\" - Listen Topic: \"Studio05-YourName-WalkieTalkie\" . Note: Topics must match exactly, including capitalization! . ",
+    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#understanding-speak-and-listen-topics",
+    
+    "relUrl": "/assignments/05-walkie-talkie-discover/#understanding-speak-and-listen-topics"
+  },"100": {
+    "doc": "5: Walkie-Talkie - Discover",
+    "title": "Extra Challenge: Interpret received messages",
+    "content": "In the current assignment, your walkie-talkie sends a fixed message (“ping”) each time you press the button. But real communication isn’t just about sending the same thing over and over; messages can carry different meanings! . For this challenge, modify your code so that different messages can be sent instead of always sending “ping”. Think about the different ways in which you could send different messages, for example, assign two buttons or create a switch to select messages before sending. When receiving messages, be sure that your walkie-talkie also interprets incoming messages and responds differently based on their content. Think about how this could enhance the interaction, different messages could trigger different responses from the actuator, maybe also triggering different actuators. Push yourself to explore how MQTT can be used for more dynamic communication! . Here below we provide a more advanced acting machine diagram to help you create your improved walkie-talkie . | Acting Machine Diagram | . | | . ",
+    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/#extra-challenge-interpret-received-messages",
+    
+    "relUrl": "/assignments/05-walkie-talkie-discover/#extra-challenge-interpret-received-messages"
+  },"101": {
+    "doc": "5: Walkie-Talkie - Discover",
+    "title": "5: Walkie-Talkie - Discover",
+    "content": " ",
+    "url": "/Digital-Interfaces/test/assignments/05-walkie-talkie-discover/",
+    
+    "relUrl": "/assignments/05-walkie-talkie-discover/"
+  },"102": {
+    "doc": "6: Walkie-Talkie - Achieve",
+    "title": "Walkie-Talkie - Achieve",
+    "content": "The week 6 lesson helps you keep your walkie-talkie working while you build it in, and make it react to what a message says. In this assignment, the goal is to give the walkie-talkie you built last week a housing. You are free to explore your creativity in terms of form and interaction, as long as the device remains operable. It must be possible to press one button to open the channel and then use the other button to send a message. What you are making this week can best be described as a hybrid between a pager and a walkie-talkie. Pagers are intended to receive short, often cryptic messages (newer models can also receive text messages), whereas walkie-talkies allow for direct two-way communication. Your design conceptually sits somewhere between these two devices. | Wireless Communicators |   | . | | | . | Pager | Walkie-Talkie | . ",
+    "url": "/Digital-Interfaces/test/assignments/06-walkie-talkie-achieve/#walkie-talkie---achieve",
+    
+    "relUrl": "/assignments/06-walkie-talkie-achieve/#walkie-talkie---achieve"
+  },"103": {
+    "doc": "6: Walkie-Talkie - Achieve",
+    "title": "Inspiration",
+    "content": "Originally, the walkie-talkie was developed during World War II by Motorola. The earliest devices were clearly designed for military use, both in form and function. After the war, the technology branched into different application domains. Simplified and inexpensive versions were developed as children’s toys, while more robust and reliable variants were designed for professional use, such as law enforcement and security services. Even today, in the era of smartphones, walkie-talkies are still widely used. For example, hikers and hunters rely on them in remote areas where there is no cellular coverage but where short-range communication remains essential. Each of these use cases comes with its own distinct design language, as illustrated in the images below. What will be your use case, and how does it define the embodiment of your device? . | Different Types of Walkie-Talkies |   | . | | | . | The First Walkie-Talkie | Walkie-Talkies in Space!! | . | | . | Professional | Outdoorsy | . ",
+    "url": "/Digital-Interfaces/test/assignments/06-walkie-talkie-achieve/#inspiration",
+    
+    "relUrl": "/assignments/06-walkie-talkie-achieve/#inspiration"
+  },"104": {
+    "doc": "6: Walkie-Talkie - Achieve",
+    "title": "6: Walkie-Talkie - Achieve",
+    "content": " ",
+    "url": "/Digital-Interfaces/test/assignments/06-walkie-talkie-achieve/",
+    
+    "relUrl": "/assignments/06-walkie-talkie-achieve/"
+  },"105": {
     "doc": "Assignments",
     "title": "Assignments",
     "content": "Here you will find necessary code examples and documentations for assignments of Digital Interfaces. ",
     "url": "/Digital-Interfaces/test/assignments/",
     
     "relUrl": "/assignments/"
+  },"106": {
+    "doc": "Week 6: A body for your walkie-talkie",
+    "title": "Week 6: A body for your walkie-talkie",
+    "content": "This week your walkie-talkie gets a housing. Most of your time goes to design: who uses it, where, and how it feels in the hand. The code changes less, but it does change. Moving parts into a housing breaks things, and a walkie-talkie that only knows “ping” has little to say. By the end of this week you can keep your walkie-talkie working while you build it in, and make it react to what a message says. | Step | What you do | You need | . | 1. Into the housing | Change connectors safely, and find out whether a fault is in the wires or the code | Your walkie-talkie from week 5 | . | 2. Messages with meaning | React differently to “ping” and to anything else | Your walkie-talkie and your partner | . | 3. Dots and dashes (extra) | Send a short or a long press, like Morse code | A working step 2 | . Step 3 is an extra, just like the extra challenge in assignment 5. Do steps 1 and 2 first. A walkie-talkie that works in a good housing is worth more than dots and dashes that half work. ",
+    "url": "/Digital-Interfaces/test/weeks/week-6/",
+    
+    "relUrl": "/weeks/week-6/"
+  },"107": {
+    "doc": "Week 6: A body for your walkie-talkie",
+    "title": "Can you still do this?",
+    "content": "A message doesn't arrive. Where do you look first? On the Shiftr dashboard. If the message is there, the problem is on the receiving side. If it isn’t, it’s on the sending side. See test with a partner. How do you measure how long something takes? Store time.monotonic() in a variable when it starts, and subtract it from time.monotonic() later. You did this for the reaction time in week 2. Start with the housing . ",
+    "url": "/Digital-Interfaces/test/weeks/week-6/#can-you-still-do-this",
+    
+    "relUrl": "/weeks/week-6/#can-you-still-do-this"
+  },"108": {
+    "doc": "Week 4: Beyond buttons",
+    "title": "Week 4: Beyond buttons",
+    "content": "This week your controller gets a body. Often a button isn’t the input that suits it best. Players could also lean, wave, squeeze or blow. Sensors for that don’t tell you True or False, but give you a number. By the end of this week you can measure a sensor, and turn its number into a button that works with the code you wrote in week 3. | Step | What you do | You need | . | 1. Measure your sensor | Find out what numbers a sensor gives | Your board and the distance sensor | . | 2. From number to button | Use a sensor as a button, without flickering | Your controller from week 3 | . | 3. Your controller | Choose the sensor that suits your design, and keep an AI log | The sensor of your choice | . Not finished with week 3? Then do step 2 and step 3 of week 3 first. This week builds on a controller that works. A good controller with a button is better than a sensor that half works. ",
+    "url": "/Digital-Interfaces/test/weeks/week-4/",
+    
+    "relUrl": "/weeks/week-4/"
+  },"109": {
+    "doc": "Week 4: Beyond buttons",
+    "title": "Can you still do this?",
+    "content": "Why does a controller need two states? Because the key must go down once when the button is pressed, and up once when it’s released. The state remembers whether the key is already down. See from diagram to code. What does if tilt &gt; 5: ask? “Is tilt greater than 5?” The answer is True or False, just like button.value. Start measuring . ",
+    "url": "/Digital-Interfaces/test/weeks/week-4/#can-you-still-do-this",
+    
+    "relUrl": "/weeks/week-4/#can-you-still-do-this"
+  },"110": {
+    "doc": "Week 7: A creature that feels alive",
+    "title": "Week 7: A creature that feels alive",
+    "content": "In weeks 7 and 8 you make an animistic creature: an object that seems to be alive. It sleeps, wakes up, gets shy or curious, and you can see and feel that in how it moves and glows. Something feels alive when it does two things at once: it keeps moving, and it notices you. This week you learn how your code can do both, and you design your creature on paper. Next week you build it. By the end of this week you can explain the difference between blocking and non-blocking code, write a movement as a sequence, and draw the diagram of your creature. | Step | What you do | You need | . | 1. Waiting without stopping | Find out why time.sleep makes a creature feel dead | This page | . | 2. Write a movement | Make a light breathe, flash or tremble with the VarSpeed library | Your board and the Chainable LED | . | 3. Your creature’s diagram | Design its states, its movements and what makes it change | Paper, and the sensor you want to use | . Weeks 7 and 8 share assignment 7+8. This week you understand and design. Next week you build. Bring your diagram and two sequences to next week’s studio. ",
+    "url": "/Digital-Interfaces/test/weeks/week-7/",
+    
+    "relUrl": "/weeks/week-7/"
+  },"111": {
+    "doc": "Week 7: A creature that feels alive",
+    "title": "Can you still do this?",
+    "content": "How does the timer from the reaction game work? It remembers when it started, and keeps checking: now, minus when I started, is that more than the duration? See inside the functions in week 2. How often does the board look at a button? Once per pass through the main loop. If the loop waits, the board doesn’t look. You saw this with dots and dashes in week 6. Start with waiting . ",
+    "url": "/Digital-Interfaces/test/weeks/week-7/#can-you-still-do-this",
+    
+    "relUrl": "/weeks/week-7/#can-you-still-do-this"
+  },"112": {
+    "doc": "Week 5: Walkie-talkie",
+    "title": "Week 5: Walkie-talkie",
+    "content": "Until now, your board only talked to your laptop. This week it sends messages to someone else’s board, over the internet. You build a walkie-talkie: open the channel, send a message, and feel or hear it when your partner sends one. By the end of this week you can explain how a message gets from one board to another, write a program from a larger diagram in small steps, and find a fault when two devices are involved. | Step | What you do | You need | . | 1. How messages travel | Find out what a broker and a topic are | This page | . | 2. Write it in parts | Build the walkie-talkie one arrow at a time | Your board, two buttons, the LED and a vibration motor or buzzer | . | 3. Test with a partner | Make two walkie-talkies work together | Your partner and their walkie-talkie | . Your board has to be connected to the internet first. Follow the steps at the top of assignment 5 before Wednesday. ",
+    "url": "/Digital-Interfaces/test/weeks/week-5/",
+    
+    "relUrl": "/weeks/week-5/"
+  },"113": {
+    "doc": "Week 5: Walkie-talkie",
+    "title": "Can you still do this?",
+    "content": "How do you turn a diagram into code? Every circle becomes if current_state == ...:. Every arrow becomes a question inside it, the action below the line, and a new value for current_state. See from diagram to code. What is an AI log? A comment at the top of your code.py: what you asked AI, what you checked, and what you kept. See your controller. Start with the messages . ",
+    "url": "/Digital-Interfaces/test/weeks/week-5/#can-you-still-do-this",
+    
+    "relUrl": "/weeks/week-5/#can-you-still-do-this"
+  },"114": {
+    "doc": "Week 8: Bring your creature to life",
+    "title": "Week 8: Bring your creature to life",
+    "content": "Last week you designed your creature on paper. This week you build it: its states, its movements, and the sensor that makes it change. It’s the last week, so it’s also the week where everything from the course comes together: states from week 3, thresholds from week 4, building in parts from week 5, timers and sequences from week 7. By the end of this week you can turn your diagram into a working creature, give it a second movement, and explain every line of your code. | Step | What you do | You need | . | 1. From diagram to creature | Build the states and their movements, one part at a time | Your diagram and sequences from week 7, your board and sensor | . | 2. A second movement | Add a motor that moves along with the light | A servo or another actuator | . | 3. Test and finish | Test every arrow, tidy your code, and look back | Your creature, and someone from another team | . Haven’t finished the design from week 7? Do that first. It takes half an hour, and it saves you hours of code that does the wrong thing. ",
+    "url": "/Digital-Interfaces/test/weeks/week-8/",
+    
+    "relUrl": "/weeks/week-8/"
+  },"115": {
+    "doc": "Week 8: Bring your creature to life",
+    "title": "Can you still do this?",
+    "content": "How do you turn a circle and an arrow into code? Every circle becomes if current_state == ...:. Every arrow becomes a question inside it, with the action and the new value of current_state below. See from diagram to code in week 3. Why does a sensor need two thresholds? Because its number jumps up and down a little. With one threshold, a hand that stops at the line switches on and off. See from number to button in week 4. What does vs.sequence() give back? Three values: position (the value for now), running (still going?) and changed (different from the last pass?). See write a movement in week 7. Start building . ",
+    "url": "/Digital-Interfaces/test/weeks/week-8/#can-you-still-do-this",
+    
+    "relUrl": "/weeks/week-8/#can-you-still-do-this"
+  },"116": {
+    "doc": "Week 3: Game controller",
+    "title": "Week 3: Game controller",
+    "content": "So far you read code and repaired a piece of it. This week you write your first complete main loop, starting from a diagram. It turns your board into a controller for a game on your laptop. | Step | What you do | You need | . | 1. Your board is a keyboard | Let your board press a key, and learn how to stop it | Your board | . | 2. From diagram to code | Write the main loop yourself | Your board and one button | . | 3. Add a button with AI | Let AI write a small piece, and check it | Your working controller and a second button | . Step 3 only makes sense when your own controller works. Not there yet on Wednesday? Then spend your time on step 2. That’s where you learn the most. ",
+    "url": "/Digital-Interfaces/test/weeks/week-3/",
+    
+    "relUrl": "/weeks/week-3/"
+  },"117": {
+    "doc": "Week 3: Game controller",
+    "title": "Can you still do this?",
+    "content": "Answer without looking back. What does if not button.value: ask? “Is the button not pressed right now?” See inside the functions. What's the difference between = and ==? = means “becomes” and changes something. == asks “is it equal to?” and changes nothing. See four ideas. How does a program go from one state to another? It gives current_state a new value. The next time around the loop, another part is active. See four ideas. Start with the keyboard . ",
+    "url": "/Digital-Interfaces/test/weeks/week-3/#can-you-still-do-this",
+    
+    "relUrl": "/weeks/week-3/#can-you-still-do-this"
+  },"118": {
+    "doc": "Week 2: Make it fair",
+    "title": "Week 2: Make it fair",
+    "content": "Last week you found a way to win every round: hold your button before the light turns white. This week you repair that. By the end you can read what a function does, and add a rule of your own to the game. | Step | What you do | You need | . | 1. Inside the functions | Look at how the commands and the timer work | Your board, to try things | . | 2. Repair the game | Choose a rule, write it, and test it | Your working game from week 1 | . | 3. Your own game | Add one idea that fits what you’re making | Your repaired game | . This week you also build the physical game, so keep the code small. Do steps 1 and 2. From step 3, choose one idea that suits your design. ",
+    "url": "/Digital-Interfaces/test/weeks/week-2/",
+    
+    "relUrl": "/weeks/week-2/"
+  },"119": {
+    "doc": "Week 2: Make it fair",
+    "title": "Can you still do this?",
+    "content": "Answer without looking back. If one is difficult, open that page of week 1 again. What does current_state remember? Which part of the game is active: preparing, waiting, checking the buttons, or showing a winner. See four ideas. How many parts of an if / elif can run in one go? One at most: the first one that is true. See four ideas. Why does holding your button always win? While the timer runs, nobody checks the buttons. As soon as the light is white, the first check already finds your button pressed. See read the game. Start with the functions . ",
+    "url": "/Digital-Interfaces/test/weeks/week-2/#can-you-still-do-this",
+    
+    "relUrl": "/weeks/week-2/#can-you-still-do-this"
+  },"120": {
+    "doc": "Week 1: Reaction game",
+    "title": "Week 1: Reaction game",
+    "content": "This week you get a working game of almost a hundred lines. You don’t have to write it. By the end of this lesson you can follow one round of the game through the code, and change how it plays. | Step | What you do | You need | . | 1. Your board | Find out how your board runs code, and how to ask it questions | Pico Expander, USB cable, Mu Editor | . | 2. Four ideas | Learn the four ideas that the game is built from | Your board, to try things | . | 3. Read the game | Follow one round through the code | Two buttons and the LED | . | 4. Change the game | Make it play differently | Everything from step 3 | . ",
+    "url": "/Digital-Interfaces/test/weeks/week-1/",
+    
+    "relUrl": "/weeks/week-1/"
+  },"121": {
+    "doc": "Week 1: Reaction game",
+    "title": "How to work",
+    "content": ". | Predict. Say what you think will happen. Out loud or in the text box, but before you look. | Run. Try it on your board. | Compare. If it did something else, find the line that explains why. | . Work in pairs if you can. Explaining a line to someone else is the quickest way to notice what you don’t understand yet. What you type on these pages stays in your browser. It is not saved and nobody else sees it. ",
+    "url": "/Digital-Interfaces/test/weeks/week-1/#how-to-work",
+    
+    "relUrl": "/weeks/week-1/#how-to-work"
+  },"122": {
+    "doc": "Week 1: Reaction game",
+    "title": "No experience needed",
+    "content": "Is this your first time programming? Then this lesson is made for you. Haven’t installed Mu Editor yet? Do that first. Start with your board . ",
+    "url": "/Digital-Interfaces/test/weeks/week-1/#no-experience-needed",
+    
+    "relUrl": "/weeks/week-1/#no-experience-needed"
+  },"123": {
+    "doc": "Weekly lessons",
+    "title": "Weekly lessons",
+    "content": "In these lessons you learn to read code: to look at a program and know what it will do. You also change it a little. Each week uses the code of that week’s assignment. You learn most if you guess first and look afterwards. A wrong guess is useful, because it shows you exactly what to look at next. ",
+    "url": "/Digital-Interfaces/test/weeks/",
+    
+    "relUrl": "/weeks/"
   },"124": {
     "doc": "01 Time in CircuitPython",
     "title": "Dealing with Time in CircuitPython",
@@ -895,61 +895,61 @@
     
     "relUrl": "/tutorials/01-time/"
   },"128": {
-    "doc": "Coding Challenge",
-    "title": "Coding Challenge - Sound sensitive light",
-    "content": "This section is not a full tutorial but more a challenge of you coding skills. You will be building an increasingly more complicated sound activated LED. Every step consists of the following: . | A detailed explanation of what the end result of this step should be. | A button that leads to a page with the solution. | . We really encourage you to try before taking a peak at the hints and solution. If you get stuck on a step then don’t forget to check the solutions to a previous step before checking the solution of the current step, as it might help you solve it on your own. ",
-    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#coding-challenge---sound-sensitive-light",
-    
-    "relUrl": "/tutorials/coding-challenge/#coding-challenge---sound-sensitive-light"
-  },"129": {
-    "doc": "Coding Challenge",
-    "title": "Step 1 - Sound activated LED",
-    "content": "For the first step you are going to create a sound activated LED. For this LED we will be using the Neopixel Chainable LED and the Sound Sensor. We want the sound sensor to trigger when it’s value exceeds 30000 and the led should stay on for 1 second. The color of the LED should be a dim white with the value of (0,0,0,50). Do not forget to turn of the LED at the start of you code. Show Solution . ",
-    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#step-1---sound-activated-led",
-    
-    "relUrl": "/tutorials/coding-challenge/#step-1---sound-activated-led"
-  },"130": {
-    "doc": "Coding Challenge",
-    "title": "Step 2 - No sleep for the wicked",
-    "content": "There is a good change that in Step 1 you used time.sleep() in order to make the LED stay on for one second. For this next step we challenge you to improve your code to no longer use any time.sleep(). Removing the time.sleep() will allow us to preform more multitasking in the next steps. Show Solution . ",
-    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#step-2---no-sleep-for-the-wicked",
-    
-    "relUrl": "/tutorials/coding-challenge/#step-2---no-sleep-for-the-wicked"
-  },"131": {
-    "doc": "Coding Challenge",
-    "title": "Step 3 - Taste the rainbow",
-    "content": "For this step we want to change the behaviour of the LED. Every time the sound sensor triggers, the LED should light up with a random color. An important part of this is that for every trigger it should only pick one color. Meaning that if I were to snap my fingers and it picks a color it should only pick a new color after it has become quite again (a sensor value of less than 30000). A good way to test this is by printing every color picked to the serial monitor! . Show Solution . ",
-    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#step-3---taste-the-rainbow",
-    
-    "relUrl": "/tutorials/coding-challenge/#step-3---taste-the-rainbow"
-  },"132": {
-    "doc": "Coding Challenge",
-    "title": "Step 4 - Perfect Memory",
-    "content": "For our final step, we are going to add a button. When the user presses the button, the following should happen: It should show every color chosen since the board started for 1 second each. After having shown all the colors, it should forget them. So, suppose the sensor has been triggered three times since the restart and shows red, purple, and orange. In that case, if the user presses the button, it should show red for one second, purple for one second, and orange for one second. You are allowed to use time.sleep() here again. Show Solution . ",
-    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#step-4---perfect-memory",
-    
-    "relUrl": "/tutorials/coding-challenge/#step-4---perfect-memory"
-  },"133": {
-    "doc": "Coding Challenge",
-    "title": "Coding Challenge",
-    "content": " ",
-    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/",
-    
-    "relUrl": "/tutorials/coding-challenge/"
-  },"134": {
     "doc": "02 Pomodoro",
     "title": "02 Pomodoro Timer",
     "content": "In this tutorial, you will learn how to build a Pomodoro Timer. The Pomodoro Technique is a time management method that allows you to take regular breaks when working on a task. We will use CircuitPython as a programming language, and use Mu Editor as our programming environment. Get Started . ",
     "url": "/Digital-Interfaces/test/tutorials/02-pomodoro/#02-pomodoro-timer",
     
     "relUrl": "/tutorials/02-pomodoro/#02-pomodoro-timer"
-  },"135": {
+  },"129": {
     "doc": "02 Pomodoro",
     "title": "02 Pomodoro",
     "content": " ",
     "url": "/Digital-Interfaces/test/tutorials/02-pomodoro/",
     
     "relUrl": "/tutorials/02-pomodoro/"
+  },"130": {
+    "doc": "Coding Challenge",
+    "title": "Coding Challenge - Sound sensitive light",
+    "content": "This section is not a full tutorial but more a challenge of you coding skills. You will be building an increasingly more complicated sound activated LED. Every step consists of the following: . | A detailed explanation of what the end result of this step should be. | A button that leads to a page with the solution. | . We really encourage you to try before taking a peak at the hints and solution. If you get stuck on a step then don’t forget to check the solutions to a previous step before checking the solution of the current step, as it might help you solve it on your own. ",
+    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#coding-challenge---sound-sensitive-light",
+    
+    "relUrl": "/tutorials/coding-challenge/#coding-challenge---sound-sensitive-light"
+  },"131": {
+    "doc": "Coding Challenge",
+    "title": "Step 1 - Sound activated LED",
+    "content": "For the first step you are going to create a sound activated LED. For this LED we will be using the Neopixel Chainable LED and the Sound Sensor. We want the sound sensor to trigger when it’s value exceeds 30000 and the led should stay on for 1 second. The color of the LED should be a dim white with the value of (0,0,0,50). Do not forget to turn of the LED at the start of you code. Show Solution . ",
+    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#step-1---sound-activated-led",
+    
+    "relUrl": "/tutorials/coding-challenge/#step-1---sound-activated-led"
+  },"132": {
+    "doc": "Coding Challenge",
+    "title": "Step 2 - No sleep for the wicked",
+    "content": "There is a good change that in Step 1 you used time.sleep() in order to make the LED stay on for one second. For this next step we challenge you to improve your code to no longer use any time.sleep(). Removing the time.sleep() will allow us to preform more multitasking in the next steps. Show Solution . ",
+    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#step-2---no-sleep-for-the-wicked",
+    
+    "relUrl": "/tutorials/coding-challenge/#step-2---no-sleep-for-the-wicked"
+  },"133": {
+    "doc": "Coding Challenge",
+    "title": "Step 3 - Taste the rainbow",
+    "content": "For this step we want to change the behaviour of the LED. Every time the sound sensor triggers, the LED should light up with a random color. An important part of this is that for every trigger it should only pick one color. Meaning that if I were to snap my fingers and it picks a color it should only pick a new color after it has become quite again (a sensor value of less than 30000). A good way to test this is by printing every color picked to the serial monitor! . Show Solution . ",
+    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#step-3---taste-the-rainbow",
+    
+    "relUrl": "/tutorials/coding-challenge/#step-3---taste-the-rainbow"
+  },"134": {
+    "doc": "Coding Challenge",
+    "title": "Step 4 - Perfect Memory",
+    "content": "For our final step, we are going to add a button. When the user presses the button, the following should happen: It should show every color chosen since the board started for 1 second each. After having shown all the colors, it should forget them. So, suppose the sensor has been triggered three times since the restart and shows red, purple, and orange. In that case, if the user presses the button, it should show red for one second, purple for one second, and orange for one second. You are allowed to use time.sleep() here again. Show Solution . ",
+    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/#step-4---perfect-memory",
+    
+    "relUrl": "/tutorials/coding-challenge/#step-4---perfect-memory"
+  },"135": {
+    "doc": "Coding Challenge",
+    "title": "Coding Challenge",
+    "content": " ",
+    "url": "/Digital-Interfaces/test/tutorials/coding-challenge/",
+    
+    "relUrl": "/tutorials/coding-challenge/"
   },"136": {
     "doc": "Tutorials",
     "title": "Tutorials",
@@ -1183,32 +1183,32 @@
     "relUrl": "/weeks/week-6/messages-with-meaning.html#before-you-go-on"
   },"169": {
     "doc": "Chainable LED ChaiNEO",
-    "title": "Fading and blinking a Chainable LED",
-    "content": "This example uses the Chainable LED of the Connected Interaction Kit, connected to D10 of the Expander Board. ##--- Library Imports import time import board import neopixel from varspeed import Vspeed ##--- VarSpeed Variables MIN = 0.0 # The minimum possible value of our component MAX = 1.0 # The maximum possible value of our component vs = Vspeed(init_position=MIN, result=\"float\") # init_position = initial start position // result = float, int vs.set_bounds(lower_bound=MIN, upper_bound=MAX) # make the output of the function be within the bounds set ##--- Hardware Setup pin_leds = board.D10 num_leds = 1 leds = neopixel.NeoPixel(pin_leds, num_leds, brightness=0.5, auto_write=False, pixel_order=neopixel.GRBW) ##--- Custom Movement Sequence # This is where we can define the brightness of our LED # The sequence will go through each entry and move to the next entry # The sequence is defined in this format: (next-position,seconds-to-move,number-of-steps,easing function) # Take a look at different easing functions here: https://easings.net led_sequence = [ (MAX, 0.1, 5, \"QuadEaseIn\"), # Translates to: Go to the MAX value within 0.1 seconds and 5 steps, and use a QuadEaseIn easing function (MIN, 1.0, 40, \"QuadEaseInOut\") # Translates to: Go to the MIN value within 1 second and 40 steps, and use a QuadEaseInOut easing function ] # Define what should happen when we get to the end of our sequence led_looping = 0 # play the sequence in an endless loop # led_looping = 1 # play the sequence only once # led_looping = 10 # play the sequence 10 times # led_looping = 15 # play the sequence 15 times leds.fill((0, 255, 0)) # Color the LED green leds.show() ##--- Main loop while True: # Make a call to the library and request the desired brightness of our LED position, running, changed = vs.sequence(sequence=led_sequence, loop_max=led_looping) # See if the values changed for the next move, then do so if changed: print( f'Sequence Num: {vs.seq_pos}, Step: {vs.step}, Position: {position}') leds.brightness = position leds.show() . ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/fading-and-blinking-a-chainable-led/neopixel.html#fading-and-blinking-a-chainable-led",
-    
-    "relUrl": "/assignments/07+08-animistic-design/fading-and-blinking-a-chainable-led/neopixel.html#fading-and-blinking-a-chainable-led"
-  },"170": {
-    "doc": "Chainable LED ChaiNEO",
-    "title": "Chainable LED ChaiNEO",
-    "content": " ",
-    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/fading-and-blinking-a-chainable-led/neopixel.html",
-    
-    "relUrl": "/assignments/07+08-animistic-design/fading-and-blinking-a-chainable-led/neopixel.html"
-  },"171": {
-    "doc": "Chainable LED ChaiNEO",
     "title": "Triggering different sequences based on context or interaction",
     "content": "How could we trigger different sequences based on user interaction or context? In this example, we will create a little PicoCreature that sleeps peacefully until disturbed – in that case it wakes up and gets angry at the disturbance! . Connect the Chainable LED to pin D10, the Servo Motor to pin D12 and the Touch Sensor to D6. By default, the creature will “sleep” in peace, but when touched, it gets angry until the sensor is released again. ##--- Library Imports import time import board import neopixel import pwmio import digitalio from adafruit_motor import servo from varspeed import Vspeed ##--- VarSpeed Variables MIN_LED = 0 # The minimum possible value of our component MAX_LED = 255 # The maximum possible value of our component vs_led = Vspeed(init_position=MIN_LED, result=\"int\") # init_position = initial start position // result = float, int vs_led.set_bounds(lower_bound=MIN_LED, upper_bound=MAX_LED) # make the output of the function be within the bounds set MIN_SERVO = 0 # The minimum possible value of our component MAX_SERVO = 180 # The maximum possible value of our component vs_servo = Vspeed(init_position=MIN_SERVO, result=\"int\") # init_position = initial start position // result = float, int vs_servo.set_bounds(lower_bound=MIN_SERVO, upper_bound=MAX_SERVO) # make the output of the function be within the bounds set ##--- Hardware Setup # Add a touch sensor touch = digitalio.DigitalInOut(board.D6) touch.direction = digitalio.Direction.INPUT pin_leds = board.D10 num_leds = 1 leds = neopixel.NeoPixel(pin_leds, num_leds, auto_write=False, pixel_order=neopixel.GRBW) pwm = pwmio.PWMOut(board.D12, duty_cycle=2 ** 15, frequency=50) # create a PWMOut object on Pin D12. my_servo = servo.Servo(pwm) # Create a servo object, my_servo my_servo.angle = MIN_SERVO # set the servo to a known starting point ##--- Custom Movement Sequence # This is where we can define the brightness of our LED # The sequence will go through each entry and move to the next entry # The sequence is defined in this format: (next-position,seconds-to-move,number-of-steps,easing function) # Take a look at different easing functions here: https://easings.net led_sequence_sleep = [ (80, 3, 80, \"QuadEaseIn\"), (80, 2, 1, \"LinearInOut\"), (0, 3, 80, \"QuadEaseInOut\"), (0, 2, 1, \"LinearInOut\") ] led_sequence_angry = [ (MAX_LED, 0.01, 1, \"QuadEaseInOut\"), (MIN_LED, 0.01, 1, \"QuadEaseInOut\") ] servo_sequence_sleep = [ (0, 1.0, 1, \"LinearInOut\"), (10, 0.1, 2, \"LinearInOut\"), (0, 0.1, 2, \"LinearInOut\"), (10, 0.1, 2, \"LinearInOut\"), (0, 0.1, 2, \"LinearInOut\"), (0, 10.0, 11, \"LinearInOut\") ] servo_sequence_angry = [ (10, 0.01, 1, \"LinearInOut\"), (MIN_SERVO, 0.01, 1, \"LinearInOut\") ] # Define what should happen when we get to the end of our LED sequence led_looping = 0 # play the sequence in an endless loop forever # led_looping = 1 # play the sequence only once # led_looping = 10 # play the sequence 10 times # led_looping = 15 # play the sequence 15 times # Define what should happen when we get to the end of our servo sequence servo_looping = 0 # play the sequence in an endless loop forever # servo_looping = 1 # play the sequence only once # servo_looping = 10 # play the sequence 10 times # servo_looping = 15 # play the sequence 15 times # Set the LEDs to off leds.fill((0, 0, 0)) leds.show() ##--- Main loop while True: if touch.value == False: print(\"sleeping 😴\") # Make a call to the library and request the desired of our LED position_led, running_led, changed_led = vs_led.sequence(sequence=led_sequence_sleep, loop_max=led_looping) # See if the values changed for the next move, then do so if changed_led: # print(f'Sequence Num: {vs_led.seq_pos}, Step: {vs_led.step}, Position: {position_led}') # Turn LED White led_value = int(position_led) leds.fill((0, 0, 0, led_value)) leds.show() # Make a call to the library and request the desired of our servo motor position_servo, running_servo, changed_servo = vs_servo.sequence(sequence=servo_sequence_sleep, loop_max=servo_looping) # See if the values changed for the next move, then do so if changed_servo: # print(f'Sequence Num: {vs_servo.seq_pos}, Step: {vs_servo.step}, Position: {position_servo}') my_servo.angle = position_servo elif touch.value == True: print(\"angry!!! 😡\") # Make a call to the library and request the desired of our LED position_led, running_led, changed_led = vs_led.sequence(sequence=led_sequence_angry, loop_max=led_looping) # See if the values changed for the next move, then do so if changed_led: # print(f'Sequence Num: {vs_led.seq_pos}, Step: {vs_led.step}, Position: {position_led}') # Turn LED Red led_value = int(position_led) leds.fill((led_value, 0, 0)) leds.show() # Make a call to the library and request the desired of our servo motor position_servo, running_servo, changed_servo = vs_servo.sequence(sequence=servo_sequence_angry, loop_max=servo_looping) # See if the values changed for the next move, then do so if changed_servo: # print(f'Sequence Num: {vs_servo.seq_pos}, Step: {vs_servo.step}, Position: {position_servo}') my_servo.angle = position_servo time.sleep(0.05) . ",
     "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/trigger-different-sequences/neopixel.html#triggering-different-sequences-based-on-context-or-interaction",
     
     "relUrl": "/assignments/07+08-animistic-design/trigger-different-sequences/neopixel.html#triggering-different-sequences-based-on-context-or-interaction"
-  },"172": {
+  },"170": {
     "doc": "Chainable LED ChaiNEO",
     "title": "Chainable LED ChaiNEO",
     "content": " ",
     "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/trigger-different-sequences/neopixel.html",
     
     "relUrl": "/assignments/07+08-animistic-design/trigger-different-sequences/neopixel.html"
+  },"171": {
+    "doc": "Chainable LED ChaiNEO",
+    "title": "Fading and blinking a Chainable LED",
+    "content": "This example uses the Chainable LED of the Connected Interaction Kit, connected to D10 of the Expander Board. ##--- Library Imports import time import board import neopixel from varspeed import Vspeed ##--- VarSpeed Variables MIN = 0.0 # The minimum possible value of our component MAX = 1.0 # The maximum possible value of our component vs = Vspeed(init_position=MIN, result=\"float\") # init_position = initial start position // result = float, int vs.set_bounds(lower_bound=MIN, upper_bound=MAX) # make the output of the function be within the bounds set ##--- Hardware Setup pin_leds = board.D10 num_leds = 1 leds = neopixel.NeoPixel(pin_leds, num_leds, brightness=0.5, auto_write=False, pixel_order=neopixel.GRBW) ##--- Custom Movement Sequence # This is where we can define the brightness of our LED # The sequence will go through each entry and move to the next entry # The sequence is defined in this format: (next-position,seconds-to-move,number-of-steps,easing function) # Take a look at different easing functions here: https://easings.net led_sequence = [ (MAX, 0.1, 5, \"QuadEaseIn\"), # Translates to: Go to the MAX value within 0.1 seconds and 5 steps, and use a QuadEaseIn easing function (MIN, 1.0, 40, \"QuadEaseInOut\") # Translates to: Go to the MIN value within 1 second and 40 steps, and use a QuadEaseInOut easing function ] # Define what should happen when we get to the end of our sequence led_looping = 0 # play the sequence in an endless loop # led_looping = 1 # play the sequence only once # led_looping = 10 # play the sequence 10 times # led_looping = 15 # play the sequence 15 times leds.fill((0, 255, 0)) # Color the LED green leds.show() ##--- Main loop while True: # Make a call to the library and request the desired brightness of our LED position, running, changed = vs.sequence(sequence=led_sequence, loop_max=led_looping) # See if the values changed for the next move, then do so if changed: print( f'Sequence Num: {vs.seq_pos}, Step: {vs.step}, Position: {position}') leds.brightness = position leds.show() . ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/fading-and-blinking-a-chainable-led/neopixel.html#fading-and-blinking-a-chainable-led",
+    
+    "relUrl": "/assignments/07+08-animistic-design/fading-and-blinking-a-chainable-led/neopixel.html#fading-and-blinking-a-chainable-led"
+  },"172": {
+    "doc": "Chainable LED ChaiNEO",
+    "title": "Chainable LED ChaiNEO",
+    "content": " ",
+    "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/fading-and-blinking-a-chainable-led/neopixel.html",
+    
+    "relUrl": "/assignments/07+08-animistic-design/fading-and-blinking-a-chainable-led/neopixel.html"
   },"173": {
     "doc": "Chainable LED ChaiNEO",
     "title": "Running two sequences simultaneously",
@@ -1688,7 +1688,7 @@
   },"241": {
     "doc": "VarSpeed Library Guide",
     "title": "Detailed example with a servo",
-    "content": "In this example we will take a detailed look at how to use the VarSpeed library to gradually move a servo. | As always, we start by importing all the libraries we need to run our code. ##--- Library Imports import time import board import pwmio from adafruit_motor import servo from varspeed import Vspeed . | Next, we need to configure the VarSpeed library and define what the minimum and maximum values of our sequence will be as well as pass these values on to the library itself. For the result we chose int because our output should only contain whole numbers. ##--- VarSpeed Variables MIN = 0 # The minimum possible value of our component MAX = 180 # The maximum possible value of our component vs = Vspeed(init_position=MIN, result=\"int\") # init_position = initial start position // result = float, int vs.set_bounds(lower_bound=MIN, upper_bound=MAX) # make the output of the function be within the bounds set . | Afterwards we can configure our servo motor by defining the pin we connect it to (Pin D12), creating a variable for the motor we can use to steer it, and set an initial angle. If you haven’t worked with a servo before, take a look at its documentation page. ##--- Hardware Setup pwm = pwmio.PWMOut(board.D12, duty_cycle=2 ** 15, frequency=50) # create a PWMOut object on Pin D12. my_servo = servo.Servo(pwm) # Create a servo object, my_servo my_servo.angle = MIN # set the servo to a known starting point . | Now instead of having to fiddle with code ourselves to define the motor movement, we can do so by writing it into a sequence that then gets interpreted by the VarSpeed library into the actual angle values. You can add as many entries into the servo_sequence array as you like, as well as define the servo_looping to define how often the sequence should be executed. Learn more about different easing functions here: https://easings.net . ##--- Custom Movement Sequence # This is where we can define the movement of our motor # The sequence will go through each entry and move to the next entry # The sequence is defined in this format: (next-position,seconds-to-move,number-of-steps,easing function) # Take a look at different easing functions here: https://easings.net servo_sequence = [ (180, 5.0, 100, \"LinearInOut\"), # Go to 180, in 5 seconds, in 100 steps, using a linear function (0, 2.0, 5, \"QuadEaseOut\"), # Go to 0, in 2 seconds, in 5 steps, using a quadratic easing function (90, 2.0, 10, \"SineEaseInOut\") # Go to 90, in 2 seconds, in 10 steps, using a sine function ] # Define how many times the defined sequence should be repeated #servo_looping = 0 # play the sequence in an endless loop forever servo_looping = 1 # play the sequence only once #servo_looping = 10 # play the sequence 10 times . | The last thing to do is to add our main loop, so that the code gets executed continuously. ##--- Main loop while True: # Make a call to the library and request the desired position of our servo motor position, running, changed = vs.sequence(sequence=servo_sequence, loop_max=servo_looping) # - Position: The new value to assign to our servo # - Running: False if the sequence is finished, True if it's still running # - Changed: False if the value hasn't changed since the last function call, True if it has # See if the values changed for the next move, then do so if changed: print(f'Sequence Num: {vs.seq_pos}, Step: {vs.step}, Position: {position}') my_servo.angle = position . Let’s have a look at the following statement: . position, running, changed = vs.sequence(sequence=servo_sequence, loop_max=servo_looping) . What happens here is that the VarSpeed library contains a function sequence() which takes two variables: the desired sequence (servo_sequence) and the amount of loops (servo_looping). It also returns three variables: . | The current position in the sequence (position) | Whether the sequence is running (running) | If the value has changed (changed) | . | . Combined together, the final code for controlling a servo motor with a sequence is this: . ##--- Library Imports import time import board import pwmio from adafruit_motor import servo from varspeed import Vspeed ##--- VarSpeed Variables MIN = 0 # The minimum possible value of our component MAX = 180 # The maximum possible value of our component vs = Vspeed(init_position=MIN, result=\"int\") # init_position = initial start position // result = float, int vs.set_bounds(lower_bound=MIN, upper_bound=MAX) # make the output of the function be within the bounds set ##--- Hardware Setup pwm = pwmio.PWMOut(board.D12, duty_cycle=2 ** 15, frequency=50) # create a PWMOut object on Pin D12. my_servo = servo.Servo(pwm) # Create a servo object, my_servo my_servo.angle = MIN # set the servo to a known starting point ##--- Custom Movement Sequence # This is where we can define the movement of our motor # The sequence will go through each entry and move to the next entry # The sequence is defined in this format: (next-position,seconds-to-move,number-of-steps,easing function) # Take a look at different easing functions here: https://easings.net servo_sequence = [ (180, 5.0, 100, \"LinearInOut\"), # Go to 180, in 5 seconds, in 100 steps, using a linear function (0, 2.0, 5, \"QuadEaseOut\"), # Go to 0, in 2 seconds, in 5 steps, using a quadratic easing function (90, 2.0, 10, \"SineEaseInOut\") # Got to 90, in 2 seconds, in 10 steps, using a sine function ] # Define how many times the defined sequence should be repeated #servo_looping = 0 # play the sequence in an endless loop forever servo_looping = 1 # play the sequence only once #servo_looping = 10 # play the sequence 10 times while True: # Make a call to the library and request the desired of our servo motor position, running, changed = vs.sequence(sequence=servo_sequence, loop_max=servo_looping) # - Position: The new value to assign to our servo # - Running: False if the sequence is finished, True if it's still running # - Changed: False if the value hasn't changed since the last function call, True if it has # See if the values changed for the next move, then do so if changed: print(f'Sequence Num: {vs.seq_pos}, Step: {vs.step}, Position: {position}') my_servo.angle = position time.sleep(0.1) . Go back to the assignment . ",
+    "content": "In this example we will take a detailed look at how to use the VarSpeed library to gradually move a servo. | As always, we start by importing all the libraries we need to run our code. ##--- Library Imports import time import board import pwmio from adafruit_motor import servo from varspeed import Vspeed . | Next, we need to configure the VarSpeed library and define what the minimum and maximum values of our sequence will be as well as pass these values on to the library itself. For the result we chose int because our output should only contain whole numbers. ##--- VarSpeed Variables MIN = 0 # The minimum possible value of our component MAX = 180 # The maximum possible value of our component vs = Vspeed(init_position=MIN, result=\"int\") # init_position = initial start position // result = float, int vs.set_bounds(lower_bound=MIN, upper_bound=MAX) # make the output of the function be within the bounds set . | Afterwards we can configure our servo motor by defining the pin we connect it to (Pin D12), creating a variable for the motor we can use to steer it, and set an initial angle. If you haven’t worked with a servo before, take a look at its documentation page. ##--- Hardware Setup pwm = pwmio.PWMOut(board.D12, duty_cycle=2 ** 15, frequency=50) # create a PWMOut object on Pin D12. my_servo = servo.Servo(pwm) # Create a servo object, my_servo my_servo.angle = MIN # set the servo to a known starting point . | Now instead of having to fiddle with code ourselves to define the motor movement, we can do so by writing it into a sequence that then gets interpreted by the VarSpeed library into the actual angle values. You can add as many entries into the servo_sequence array as you like, as well as define the servo_looping to define how often the sequence should be executed. Learn more about different easing functions here: https://easings.net . ##--- Custom Movement Sequence # This is where we can define the movement of our motor # The sequence will go through each entry and move to the next entry # The sequence is defined in this format: (next-position,seconds-to-move,number-of-steps,easing function) # Take a look at different easing functions here: https://easings.net servo_sequence = [ (180, 5.0, 100, \"LinearInOut\"), # Go to 180, in 5 seconds, in 100 steps, using a linear function (0, 2.0, 5, \"QuadEaseOut\"), # Go to 0, in 2 seconds, in 5 steps, using a quadratic easing function (90, 2.0, 10, \"SineEaseInOut\") # Go to 90, in 2 seconds, in 10 steps, using a sine function ] # Define how many times the defined sequence should be repeated #servo_looping = 0 # play the sequence in an endless loop forever servo_looping = 1 # play the sequence only once #servo_looping = 10 # play the sequence 10 times . | The last thing to do is to add our main loop, so that the code gets executed continuously. ##--- Main loop while True: # Make a call to the library and request the desired position of our servo motor position, running, changed = vs.sequence(sequence=servo_sequence, loop_max=servo_looping) # - Position: The new value to assign to our servo # - Running: False if the sequence is finished, True if it's still running # - Changed: False if the value hasn't changed since the last function call, True if it has # See if the values changed for the next move, then do so if changed: print(f'Sequence Num: {vs.seq_pos}, Step: {vs.step}, Position: {position}') my_servo.angle = position . Let’s have a look at the following statement: . position, running, changed = vs.sequence(sequence=servo_sequence, loop_max=servo_looping) . What happens here is that the VarSpeed library contains a function sequence() which takes two variables: the desired sequence (servo_sequence) and the amount of loops (servo_looping). It also returns three variables: . | The current position in the sequence (position) | Whether the sequence is running (running) | If the value has changed (changed) | . | . Combined together, the final code for controlling a servo motor with a sequence is this: . ##--- Library Imports import time import board import pwmio from adafruit_motor import servo from varspeed import Vspeed ##--- VarSpeed Variables MIN = 0 # The minimum possible value of our component MAX = 180 # The maximum possible value of our component vs = Vspeed(init_position=MIN, result=\"int\") # init_position = initial start position // result = float, int vs.set_bounds(lower_bound=MIN, upper_bound=MAX) # make the output of the function be within the bounds set ##--- Hardware Setup pwm = pwmio.PWMOut(board.D12, duty_cycle=2 ** 15, frequency=50) # create a PWMOut object on Pin D12. my_servo = servo.Servo(pwm) # Create a servo object, my_servo my_servo.angle = MIN # set the servo to a known starting point ##--- Custom Movement Sequence # This is where we can define the movement of our motor # The sequence will go through each entry and move to the next entry # The sequence is defined in this format: (next-position,seconds-to-move,number-of-steps,easing function) # Take a look at different easing functions here: https://easings.net servo_sequence = [ (180, 5.0, 100, \"LinearInOut\"), # Go to 180, in 5 seconds, in 100 steps, using a linear function (0, 2.0, 5, \"QuadEaseOut\"), # Go to 0, in 2 seconds, in 5 steps, using a quadratic easing function (90, 2.0, 10, \"SineEaseInOut\") # Got to 90, in 2 seconds, in 10 steps, using a sine function ] # Define how many times the defined sequence should be repeated #servo_looping = 0 # play the sequence in an endless loop forever servo_looping = 1 # play the sequence only once #servo_looping = 10 # play the sequence 10 times while True: # Make a call to the library and request the desired of our servo motor position, running, changed = vs.sequence(sequence=servo_sequence, loop_max=servo_looping) # - Position: The new value to assign to our servo # - Running: False if the sequence is finished, True if it's still running # - Changed: False if the value hasn't changed since the last function call, True if it has # See if the values changed for the next move, then do so if changed: print(f'Sequence Num: {vs.seq_pos}, Step: {vs.step}, Position: {position}') my_servo.angle = position time.sleep(0.01) . Go back to the assignment . ",
     "url": "/Digital-Interfaces/test/assignments/07+08-animistic-design/varspeed-library-guide.html#detailed-example-with-a-servo",
     
     "relUrl": "/assignments/07+08-animistic-design/varspeed-library-guide.html#detailed-example-with-a-servo"
