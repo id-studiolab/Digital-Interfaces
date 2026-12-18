@@ -96,3 +96,8 @@
 .net-got.flash { color: #1c7a3d; font-weight: 600; }
 .net-broker { margin-top: 1rem; }
 @media (max-width: 640px) { .net { grid-template-columns: 1fr; } }
+.press-hold { min-width: 11rem; min-height: 3rem; touch-action: none; user-select: none; -webkit-user-select: none; }
+.press-hold.is-down { background: #c4392b; color: #fff; }
+.press-got { min-height: 2.4rem; padding: 0.3rem 0.6rem; background: #f5f6fa; border-radius: 4px; font-size: 1.6rem; line-height: 1.5; letter-spacing: 0.3rem; word-break: break-all; }
+.press-mark.dash { color: #c4392b; }
+.press-sim .net-device { margin: 1rem 0; }
