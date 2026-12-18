@@ -57,12 +57,10 @@ You also move the motor, from D12 to D6. Which is the safest way to change the c
 
 Each time you've built something in, test it as in week 5: one part at a time.
 
-| Test | Expected | OK? |
-|:--|:--|:--|
-| Hold the channel button | The LED changes | |
-| Press the speak button while the channel is open | A message appears on the Shiftr dashboard | |
-| Your partner sends a ping | Your actuator reacts, and you can feel or hear it through the housing | |
-| Shake the housing gently | Nothing comes loose, nothing is sent by itself | |
+1. Hold the channel button. Does the LED change?
+2. Press the speak button while the channel is open. Does a message appear on the Shiftr dashboard?
+3. Let your partner send a ping. Does your actuator react, and can you feel or hear it through the housing?
+4. Shake the housing gently. Does everything stay in place, and is nothing sent by itself?
 
 ## Wires or code?
 

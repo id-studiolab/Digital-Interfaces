@@ -122,12 +122,10 @@ Put the template from the [assignment](../../assignments/07+08-animistic-design/
 
 ## Design two movements
 
-Make two movements that feel **opposite**, for example calm and nervous, or sleepy and curious. Try them on your board, and write them down. You need them next week.
+Make two movements that feel **opposite**, for example calm and nervous, or sleepy and curious. Try them on your board, and save them in your code. You need them next week.
 
-| Feeling | My steps |
-|:--|:--|
-| | |
-| | |
+- Which two feelings did you choose?
+- What are the steps of each movement?
 
 ## AI
 

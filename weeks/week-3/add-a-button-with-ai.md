@@ -86,14 +86,14 @@ With one shared variable and only two states, the program forgets about one butt
 
 ## 4. Predict, then try to break it
 
-First fill in the middle column. Then put the code on your board, and test in an empty text document with two different letters.
+First answer these questions from the code, without trying anything:
 
-| Test | What do you expect? | What happened? |
-|:--|:--|:--|
-| Only button 1 | | |
-| Only button 2 | | |
-| Hold 1, then tap 2 | | |
-| Hold both, then let go of **one** | | |
+1. What do you expect when you press only button 1?
+2. And only button 2?
+3. What do you expect when you hold 1, then tap 2?
+4. What do you expect when you hold both, then let go of **one**?
+
+Then put the code on your board, and test in an empty text document with two different letters. Did each test do what you expected?
 
 The last test is the most important one. In a game you often hold two buttons: walk *and* jump.
 

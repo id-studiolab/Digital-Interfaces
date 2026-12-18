@@ -168,16 +168,14 @@ With a second, separate `if`, Python would ask about the timer even after someon
 
 ## Test it like a designer
 
-"It works" means: you tried to break it and couldn't. Write down what you expect **before** each test.
+"It works" means: you tried to break it and couldn't. Before each test, say what should happen. Then try it.
 
-| Test | What should happen? |
-|:--|:--|
-| Red presses after the white light | |
-| Blue presses after the white light | |
-| Red presses too early | |
-| Blue presses too early | |
-| Someone holds the button down from the previous round | |
-| Nobody presses | |
+1. What should happen when red presses after the white light?
+2. And when blue presses after the white light?
+3. What should happen when red presses too early?
+4. And when blue presses too early?
+5. What should happen when someone holds the button down from the previous round?
+6. What should happen when nobody presses?
 
 <div class="predict" markdown="1">
 The fifth test is the interesting one. With your rule, what happens if the winner **never lets go** of the button?

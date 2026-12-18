@@ -151,12 +151,10 @@ Only open this when you have a version of your own.
 
 ## Test it
 
-| Test | Expected | OK? |
-|:--|:--|:--|
-| A short press | Your partner feels a short buzz | |
-| A long press | Your partner feels a long buzz | |
-| Your partner sends `"ping"` | Your walkie-talkie prints `unknown message: ping`, and still receives after that | |
-| A press of exactly about `dash_time` | Sometimes a dot, sometimes a dash. Why? | |
+1. Give a short press. Does your partner feel a short buzz?
+2. Give a long press. Does your partner feel a long buzz?
+3. Let your partner send `"ping"`. Does your walkie-talkie print `unknown message: ping`, and does it still receive after that?
+4. Press for about `dash_time`. Sometimes you get a dot, sometimes a dash. Why?
 
 ## What can you do now?
 

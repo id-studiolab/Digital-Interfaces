@@ -75,13 +75,11 @@ Or add a timer: once it's awake, it stays awake for at least 3 seconds.
 
 Go through these questions. Each "no" is something you can fix now, on paper, instead of next week in your code.
 
-| Question | Yes? |
-|:--|:--|
-| Does every state have at least one arrow out of it? | |
-| Can you get back to the starting state from every other state? | |
-| Does every arrow have a cause that the board can measure? | |
-| Does every state have a movement, written as steps? | |
-| Are your fast movements still fast with your main loop's `time.sleep()`? Check them in the simulation. | |
+1. Does every state have at least one arrow out of it?
+2. Can you get back to the starting state from every other state?
+3. Does every arrow have a cause that the board can measure?
+4. Does every state have a movement, written as steps?
+5. Are your fast movements still fast with your main loop's `time.sleep()`? Check them in the simulation.
 
 ## Ask for a second opinion
 

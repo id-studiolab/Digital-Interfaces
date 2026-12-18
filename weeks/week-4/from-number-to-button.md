@@ -137,13 +137,13 @@ Each time you write `dist_sensor.range`, the sensor measures again, and that tak
 
 ## Test it
 
-| Test | What should happen? |
-|:--|:--|
-| Move your hand slowly closer | |
-| Hold it just below the first threshold | |
-| Hold it between the two thresholds | |
-| Pull your hand away completely | |
-| Nothing in front of the sensor for a minute | |
+Before each test, say what should happen. Then try it.
+
+1. What should happen when you move your hand slowly closer?
+2. And when you hold it just below the first threshold?
+3. And when you hold it between the two thresholds?
+4. And when you pull your hand away completely?
+5. What should happen with nothing in front of the sensor for a minute?
 
 <div class="predict" markdown="1">
 Look at the last test. With nothing in front of it, the sensor may give `8190`. Does your controller do the right thing?

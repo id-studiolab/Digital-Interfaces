@@ -35,16 +35,16 @@ It's the same idea as `changed` in the library: only act when something is diffe
 
 ## Test every arrow
 
-Write down every arrow in your diagram, what should make it happen, and what you expect to see. Then try each one, and also try what should **not** make it happen.
+Go through every arrow in your diagram. What should make it happen, and what do you expect to see? Try each one, and also try what should **not** make it happen.
 
-| Arrow | Try this | Expected | OK? |
-|:--|:--|:--|:--|
-| *sleeping* to *awake* | Hand closer than 100 mm | Wakes up | |
-| *awake* to *sleeping* | Hand away, wait 3 s | Falls asleep | |
-| (none) | Hand still at about 120 mm | Stays in its state | |
-| (none) | Nothing in front of the sensor | Keeps sleeping | |
+For the example creature, the questions are:
 
-Replace these rows with your own arrows.
+1. *sleeping* to *awake*: bring your hand closer than 100 mm. Does it wake up?
+2. *awake* to *sleeping*: take your hand away and wait 3 s. Does it fall asleep?
+3. No arrow: hold your hand still at about 120 mm. Does it stay in its state?
+4. No arrow: leave nothing in front of the sensor. Does it keep sleeping?
+
+Ask the same questions about your own arrows.
 
 ## Let someone else try it
 
@@ -60,13 +60,11 @@ Each surprise is either a new arrow in your diagram, or a reason to change a mov
 
 Code that you hand in is read by others: your coach, and maybe a teammate next year. Go through this list:
 
-| Question | Yes? |
-|:--|:--|
-| Do the names of states say what the creature does, such as `state_sleeping`, and not `state_behaviour_1`? | |
-| Are all pins and thresholds at the top, with a comment saying what they're for? | |
-| Did you remove code that isn't used anymore? | |
-| Does each sequence have a comment saying what it should look like? | |
-| Is your AI log at the top complete? | |
+1. Do the names of states say what the creature does, such as `state_sleeping`, and not `state_behaviour_1`?
+2. Are all pins and thresholds at the top, with a comment saying what they're for?
+3. Did you remove code that isn't used anymore?
+4. Does each sequence have a comment saying what it should look like?
+5. Is your AI log at the top complete?
 
 ## The explain test
 

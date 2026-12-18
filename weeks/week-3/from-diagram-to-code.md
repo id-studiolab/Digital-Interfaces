@@ -189,14 +189,12 @@ while True:
 
 ## Test it
 
-You can't see a space very well. For the first tests, change the key to `Keycode.A` and use an empty text document. Write down what you expect before each test.
+You can't see a space very well. For the first tests, change the key to `Keycode.A` and use an empty text document. Before each test, say what should happen. Then try it.
 
-| Test | What should happen? |
-|:--|:--|
-| Tap the button once | |
-| Hold it for three seconds | |
-| Let go | |
-| Tap five times quickly | |
+1. What should happen when you tap the button once?
+2. And when you hold it for three seconds?
+3. And when you let go?
+4. And when you tap five times quickly?
 
 <div class="predict" markdown="1">
 When you hold the button, a whole row of letters may appear: `aaaaaaa`. But your code runs `press` only **once**. Where do the others come from?

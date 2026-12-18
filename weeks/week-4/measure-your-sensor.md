@@ -68,17 +68,15 @@ Remember this wobble. It will cause a problem in the next step.
 </div>
 </div>
 
-## Fill in your own measurements
+## Measure your own sensor
 
-Write down what your sensor gives. Use the numbers, not what you expect.
+Look at the numbers your sensor gives, not at what you expect.
 
-| Situation | Your number |
-|:--|:--|
-| Hand 5 cm above the sensor | |
-| Hand 20 cm above the sensor | |
-| Hand very close, almost touching | |
-| Nothing in front of it | |
-| Your hand still, how much does it wobble? | |
+1. What number do you get with your hand 5 cm above the sensor?
+2. And with your hand 20 cm above it?
+3. And with your hand very close, almost touching?
+4. And with nothing in front of it?
+5. Hold your hand still. How much does the number wobble?
 
 <div class="quiz" markdown="1">
 With nothing in front of the sensor, you may see a very large number, such as `8190`. What does that mean?

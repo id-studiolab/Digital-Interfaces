@@ -13,26 +13,22 @@ Two walkie-talkies, two programs, a broker and WiFi in between. When something d
 
 ## Agree on the topics
 
-Write down both topics, and check them together, letter for letter:
+Check your topics together, letter for letter:
 
-| | Speak topic | Listen topic |
-|:--|:--|:--|
-| You | | |
-| Your partner | | |
+- What are your speak topic and your listen topic?
+- What are your partner's speak topic and listen topic?
 
 Your speak topic must be exactly your partner's listen topic, including capital letters.
 
 ## Test plan
 
-Write down what you expect before each test. Do every test in both directions.
+Before each test, say what should happen. Then try it. Do every test in both directions.
 
-| Test | What should happen? |
-|:--|:--|
-| A sends a ping, B's channel is closed | |
-| B sends a ping, A's channel is closed | |
-| A sends while B's channel is open | |
-| A opens the channel, presses transmit, then releases the **channel** button first | |
-| A sends three pings quickly | |
+1. What should happen when A sends a ping and B's channel is closed?
+2. And when B sends a ping and A's channel is closed?
+3. What should happen when A sends while B's channel is open?
+4. A opens the channel, presses transmit, then releases the **channel** button first. What should happen?
+5. What should happen when A sends three pings quickly?
 
 <div class="predict" markdown="1">
 The third test: B's channel is open when A's ping arrives. What happens on B's side, and is that what the assignment asks?
