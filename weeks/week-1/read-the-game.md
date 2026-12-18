@@ -185,6 +185,20 @@ Watch out: *start game* in the diagram is **not** `state_start_game` in the code
 </div>
 </div>
 
+## Watch the diagram and the code together
+
+Here is the same game again, now with the diagram next to the code. The circle that lights up is where the game is in the diagram. The yellow code is where it is in the code. When the game follows an arrow, the arrow lights up too.
+
+<div class="sim game-sim" data-diagram markdown="0">
+<h4>Reaction game with its diagram</h4>
+</div>
+
+Play a round, and watch both:
+
+- Which circle is lit while the code is in `state_wait`? And in `state_start_game`?
+- Which arrow lights up when the light turns white?
+- Win as blue. Which circle lights up, and which part of the code?
+
 ## Be a detective
 
 Work these out from the code. Then test them, on your board or in the game on this page.

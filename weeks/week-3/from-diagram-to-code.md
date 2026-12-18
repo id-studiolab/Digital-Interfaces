@@ -210,6 +210,16 @@ You can check this in the serial monitor: `button is pressed` appears only once.
 
 Everything right? Change the key to the one your game needs, and play.
 
+## Watch the diagram and the code together
+
+This is the working controller again, now with its code and its diagram. The circle that lights up is where the controller is in the diagram, and the yellow code is where it is in the code. When it follows an arrow, the arrow lights up.
+
+<div class="sim pad-sim" data-pad="diagram" markdown="0"></div>
+
+- Hold the button. Which arrow lights up, and which lines of code ran just then?
+- Keep holding. Which part of the code runs now, over and over? Does an arrow light up?
+- Compare the code with yours. Do your lines belong to the same arrows?
+
 ## Before you go on
 
 Point to an arrow in the diagram and let someone else point to the lines that belong to it. Then swap.

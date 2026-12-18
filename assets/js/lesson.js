@@ -22,9 +22,10 @@
    Simulations (add markdown="0"):
      <div class="sim game-sim"></div>               the reaction game with its code
      <div class="sim game-sim" data-rules></div>    the same game with a choice of rules, without code
+     <div class="sim game-sim" data-diagram></div>  the game with its diagram: the current state lights up
      <div class="sim timer-sim"></div>              what timer_expired() works out
      <div class="sim pin-practice"></div>           cable and pin number
-     <div class="sim pad-sim" data-pad="stuck"></div>   game controller; also "flood" and "works"
+     <div class="sim pad-sim" data-pad="stuck"></div>   game controller; also "flood", "works", and "diagram" (works, with code and diagram)
      <div class="sim threshold-sim"></div>          distance sensor as a button; data-two for two thresholds
      <div class="sim network-sim"></div>            two walkie-talkies, a broker and their topics
      <div class="sim press-sim"></div>              hold a button: dot or dash, as the board measures it
@@ -154,6 +155,109 @@
     [3, '        current_state = state_wait']
   ];
 
+  /* --- A state diagram drawn on the page, so the current state can light up ---
+     spec: { w, h, states: [{ id, x, y, r, lines: [..], start: true }], arrows: [{ id, d, label: [..], lx, ly, anchor }] } */
+  function stateDiagram(spec) {
+    var NS = 'http://www.w3.org/2000/svg';
+    function svg(tag, attrs, text) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (text !== undefined) e.textContent = text; return e; }
+    var root = svg('svg', { viewBox: '0 0 ' + spec.w + ' ' + spec.h, 'class': 'sd' + (spec.big ? ' sd-big' : ''), role: 'img' });
+    var slh = spec.big ? 21 : 17;
+    var uid = 'sd' + Math.random().toString(36).slice(2, 8);
+    var defs = svg('defs', {});
+    [['', '#8a8690'], ['-on', '#b57900']].forEach(function (m) {
+      var mk = svg('marker', { id: uid + m[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' });
+      mk.appendChild(svg('path', { d: 'M0,0 L10,5 L0,10 z', fill: m[1] }));
+      defs.appendChild(mk);
+    });
+    root.appendChild(defs);
+    var arrows = {}, states = {};
+    spec.arrows.forEach(function (a) {
+      var g = svg('g', { 'class': 'sd-arrow' });
+      var path = svg('path', { d: a.d, 'marker-end': 'url(#' + uid + ')' });
+      g.appendChild(path);
+      (a.label || []).forEach(function (t, i) { g.appendChild(svg('text', { x: a.lx, y: a.ly + i * (spec.big ? 21 : 15), 'text-anchor': a.anchor || 'middle' }, t)); });
+      root.appendChild(g);
+      arrows[a.id] = { g: g, path: path };
+    });
+    spec.states.forEach(function (st) {
+      var g = svg('g', { 'class': 'sd-state' });
+      g.appendChild(svg('circle', { cx: st.x, cy: st.y, r: st.r }));
+      if (st.start) g.appendChild(svg('circle', { cx: st.x, cy: st.y, r: st.r - 6, 'class': 'sd-inner' }));
+      var n = st.lines.length;
+      st.lines.forEach(function (t, i) { g.appendChild(svg('text', { x: st.x, y: st.y + 6 + (i - (n - 1) / 2) * slh, 'text-anchor': 'middle' }, t)); });
+      root.appendChild(g);
+      states[st.id] = g;
+    });
+    if (spec.entry) {
+      root.appendChild(svg('circle', { cx: spec.entry.x, cy: spec.entry.y, r: 7, 'class': 'sd-dot' }));
+      var e = svg('path', { d: spec.entry.d, 'class': 'sd-entry', 'marker-end': 'url(#' + uid + ')' });
+      root.appendChild(e);
+    }
+    var flashTimer = null;
+    return {
+      el: root,
+      show: function (id, label) {
+        for (var k in states) states[k].classList.toggle('on', id !== null && k === String(id));
+        root.setAttribute('aria-label', 'State diagram. The active state is ' + label + '.');
+      },
+      flash: function (id) {
+        function off(k) { arrows[k].g.classList.remove('on'); arrows[k].path.setAttribute('marker-end', 'url(#' + uid + ')'); }
+        for (var k in arrows) off(k);
+        if (!arrows[id]) return;
+        arrows[id].g.classList.add('on'); arrows[id].path.setAttribute('marker-end', 'url(#' + uid + '-on)');
+        clearTimeout(flashTimer);
+        flashTimer = setTimeout(function () { off(id); }, 1200);
+      }
+    };
+  }
+
+  /* The reaction game's diagram from assignment 1. Two states in the code belong to the circle "wait". */
+  var GAME_DIAGRAM = {
+    w: 570, h: 450,
+    entry: { x: 24, y: 160, d: 'M31,158 Q60,150 74,196' },
+    states: [
+      { id: 'wait', x: 110, y: 240, r: 44, lines: ['wait'], start: true },
+      { id: 'start', x: 320, y: 70, r: 44, lines: ['start', 'game'] },
+      { id: 'p1', x: 320, y: 240, r: 44, lines: ['player1', 'wins'] },
+      { id: 'p2', x: 320, y: 395, r: 44, lines: ['player2', 'wins'] }
+    ],
+    arrows: [
+      { id: 'timeout', d: 'M128,199 Q170,90 274,68', label: ['game timeout /', 'make LED white'], lx: 150, ly: 112, anchor: 'end' },
+      { id: 'b1', d: 'M320,115 L320,194', label: ['button1 pressed /', 'make LED blue'], lx: 312, ly: 148, anchor: 'end' },
+      { id: 'b2', d: 'M361,88 Q480,230 362,380', label: ['button2 pressed /', 'make LED red'], lx: 418, ly: 236, anchor: 'start' },
+      { id: 'back1', d: 'M275,244 L157,244', label: ['/ start', 'game timer'], lx: 216, ly: 266 },
+      { id: 'back2', d: 'M276,402 Q150,410 124,286', label: ['/ start game timer'], lx: 200, ly: 432 }
+    ]
+  };
+  /* Code on the left, diagram on the right; stacked on a phone */
+  function codeAndDiagram(codeEl, diagram) {
+    var panels = el('div', 'sim-panels with-diagram'), a = el('div'), b = el('div');
+    a.append(el('p', 'sim-caption', 'The code'), codeEl);
+    b.append(el('p', 'sim-caption', 'The diagram'), diagram.el);
+    panels.append(a, b);
+    return panels;
+  }
+  /* Two states side by side, as in the diagrams of assignment 3 and week 7 */
+  function twoStates(a, b, top, bottom) {
+    var lh = 21, t = top.length, n = bottom.length, y = 92 + t * lh;
+    return {
+      big: true, w: 460, h: y + 96 + n * lh,
+      entry: { x: 16, y: y - 78, d: 'M22,' + (y - 74) + ' Q42,' + (y - 64) + ' 52,' + (y - 40) },
+      states: [
+        { id: 0, x: 90, y: y, r: 54, lines: a, start: true },
+        { id: 1, x: 370, y: y, r: 54, lines: b }
+      ],
+      arrows: [
+        { id: '0>1', d: 'M130,' + (y - 37) + ' Q230,' + (y - 100) + ' 330,' + (y - 39), label: top, lx: 230, ly: y - 79 - (t - 1) * lh },
+        { id: '1>0', d: 'M330,' + (y + 37) + ' Q230,' + (y + 100) + ' 132,' + (y + 39), label: bottom, lx: 230, ly: y + 92 }
+      ]
+    };
+  }
+
+  var GAME_CIRCLE = ['wait', 'wait', 'start', 'p2', 'p1'];
+  var GAME_ARROW = { '1>2': 'timeout', '2>4': 'b1', '2>3': 'b2', '4>0': 'back1', '3>0': 'back2' };
+  var GAMES = [];
+
   function game(box) {
     var TICK = 40, state, entered, clock, busyUntil, timerMark, timerDuration, led, timer = null;
     var down = { red: false, blue: false };
@@ -201,8 +305,19 @@
     if (!choose) left.append(el('p', 'sim-caption', 'The main loop'), codeEl);
     (choose ? left : right).append(el('p', 'sim-caption', 'Variables right now'), vars);
     right.append(el('p', 'sim-caption', 'Serial monitor'), serial);
-    var panels = el('div', 'sim-panels'); panels.append(left, right);
-    box.append(row, table, panels);
+    var diagram = box.hasAttribute('data-diagram') && !choose ? stateDiagram(GAME_DIAGRAM) : null;
+    var panels = el('div', 'sim-panels');
+    if (diagram) {
+      var dcol = el('div');
+      dcol.append(el('p', 'sim-caption', 'The diagram'), diagram.el);
+      panels.classList.add('with-diagram');
+      panels.append(left, dcol);
+      right.classList.add('sim-below');
+      box.append(row, table, panels, right);
+    } else {
+      panels.append(left, right);
+      box.append(row, table, panels);
+    }
 
     function press(colour, v) {
       down[colour] = v;
@@ -211,7 +326,10 @@
       draw();
     }
     function say(t) { serial.textContent += t + '\n'; serial.scrollTop = serial.scrollHeight; }
-    function go(next) { state = next; entered = false; }
+    function go(next) {
+      if (diagram && GAME_ARROW[state + '>' + next]) diagram.flash(GAME_ARROW[state + '>' + next]);
+      state = next; entered = false;
+    }
 
     /* One pass through `while True`, same order of checks as the Python code.
        state_wait is held for a moment, otherwise it is too fast to see. */
@@ -244,6 +362,7 @@
       ledEl.textContent = led;
       ledEl.setAttribute('aria-label', 'LED is ' + led);
       lines.forEach(function (d, i) { d.classList.toggle('on', CODE[i][0] === lit); });
+      if (diagram) diagram.show(started() ? GAME_CIRCLE[state] : null, started() ? GAME_CIRCLE[state] : 'none');
       var t = 'current_state = ' + state + '\n  (' + NAMES[state] + ')\n' +
         'red_button.value = ' + (pressed('red') ? 'True' : 'False') + '\n' +
         'blue_button.value = ' + (pressed('blue') ? 'True' : 'False');
@@ -253,6 +372,7 @@
     }
     function started() { return clock > 0; }
     function run(on) {
+      if (on) GAMES.forEach(function (g) { if (g !== api) g.run(false); });
       clearInterval(timer);
       timer = on ? setInterval(function () { clock += TICK; pass(); draw(); tapped.red = tapped.blue = false; }, TICK) : null;
       start.textContent = on ? 'Pause' : 'Start';
@@ -263,6 +383,9 @@
       serial.textContent = '';
       draw();
     }
+    var api = { run: run };
+    GAMES.push(api);
+    box._sim = { state: function () { return state; }, press: press, run: run };
     start.addEventListener('click', function () { run(!timer); });
     again.addEventListener('click', function () { reset(); run(true); });
     showTimer.addEventListener('change', draw);
@@ -347,6 +470,22 @@
     strips.setAttribute('aria-hidden', 'true');
     strips.append(buttonStrip.el, keyStrip.el);
     box.append(row, strips);
+    /* data-pad="diagram": the working controller, with its code and diagram lighting up */
+    var diagram = null, codeRows = null;
+    if (kind === 'diagram') {
+      var PAD_CODE = [
+        [-1, 'while True:'], [0, '    if current_state == state_wait:'], [0, '        if button.value:'], [0, '            keyboard.press(key)'],
+        [0, '            print("button is pressed")'], [0, '            current_state = state_button_is_pressed'], [-1, ''],
+        [1, '    elif current_state == state_button_is_pressed:'], [1, '        if not button.value:'], [1, '            keyboard.release_all()'],
+        [1, '            print("button is released")'], [1, '            current_state = state_wait'], [-1, ''], [-1, '    time.sleep(0.07)']
+      ];
+      var codeEl = el('div', 'sim-code');
+      codeEl.tabIndex = 0;
+      codeEl.setAttribute('aria-label', 'Main loop of the controller, the active part is highlighted');
+      codeRows = PAD_CODE.map(function (l) { var d = el('div', '', l[1] || ' '); codeEl.appendChild(d); return d; });
+      diagram = stateDiagram(twoStates(['wait'], ['key is', 'pressed'], ['button is pressed /', 'activate keypress'], ['button is released /', 'deactivate keypress']));
+      box.append(codeAndDiagram(codeEl, diagram));
+    }
 
     /* One pass every 0.07 s, just like the code of the assignment */
     function pass() {
@@ -355,9 +494,14 @@
       if (kind === 'flood') {
         if (pressed) { count++; mark = 'tap'; }
       } else {
-        if (pressed && !keyDown) { keyDown = true; count++; }
-        else if (!pressed && keyDown && kind === 'works') keyDown = false;
+        if (pressed && !keyDown) { keyDown = true; count++; if (diagram) diagram.flash('0>1'); }
+        else if (!pressed && keyDown && kind !== 'stuck') { keyDown = false; if (diagram) diagram.flash('1>0'); }
         mark = keyDown ? 'down' : '';
+      }
+      if (diagram) {
+        var st = keyDown ? 1 : 0;
+        diagram.show(st, keyDown ? 'key is pressed' : 'wait');
+        codeRows.forEach(function (d, i) { d.classList.toggle('on', PAD_CODE[i][0] === st); });
       }
       buttonStrip.push(pressed ? 'down' : '');
       keyStrip.push(mark);
@@ -792,9 +936,18 @@
     var code = el('div', 'sim-code'), rows = CODE.map(function (l) { var x = el('div', '', l || ' '); code.appendChild(x); return x; });
     var restart = button('Start again');
     restart.addEventListener('click', function () { flips = 0; });
-    var top = el('div', 'blk-heads'); top.append(head, info);
     var row = el('div', 'sim-row'); row.append(hl);
-    box.append(row, top, code, restart);
+    var diagram = stateDiagram(naive
+      ? twoStates(['sleeping'], ['awake'], ['hand closer', 'than 100 mm'], ['hand further than 100 mm'])
+      : twoStates(['sleeping'], ['awake'], ['hand closer than 100 mm /', 'start a 3 s timer'], ['hand further than 150 mm', 'and the timer has expired']));
+    code.tabIndex = 0;
+    code.setAttribute('aria-label', 'Main loop of the creature, the active part is highlighted');
+    /* The code lines are long: the diagram goes next to the creature, the code gets the full width */
+    var top = el('div', 'sim-panels with-diagram'), side = el('div', 'creature-side'), dcol = el('div');
+    side.append(head, info);
+    dcol.append(el('p', 'sim-caption', 'The diagram'), diagram.el);
+    top.append(side, dcol);
+    box.append(row, top, el('p', 'sim-caption', 'The code'), code, restart);
     function pass() {
       now = Math.round((now + PASS) * 1e6) / 1e6;
       var target = +hand.value, noise = (Math.random() * 2 - 1) * 12;
@@ -803,20 +956,21 @@
       var r;
       if (state === 0) {
         r = vs.sequence(SLEEP, 0, now); if (r[2]) { pos = r[0]; colour = 'white'; }
-        if (distance < (naive ? 100 : 100)) { state = 1; flips++; timerMark = now; }
+        if (distance < (naive ? 100 : 100)) { state = 1; flips++; timerMark = now; diagram.flash('0>1'); }
       } else {
         r = vs.sequence(AWAKE, 0, now); if (r[2]) { pos = r[0]; colour = 'red'; }
-        if (naive ? distance > 100 : (distance > 150 && now - timerMark > 3)) { state = 0; flips++; }
+        if (naive ? distance > 100 : (distance > 150 && now - timerMark > 3)) { state = 0; flips++; diagram.flash('1>0'); }
       }
       led.className = 'blk-led ' + (pos > 0 ? colour : '');
       led.style.opacity = 0.25 + 0.75 * pos / 255;
       said.textContent = state === 0 ? 'sleeping' : 'awake';
+      diagram.show(state, state === 0 ? 'sleeping' : 'awake');
       var left = Math.max(0, 3 - (now - timerMark));
       info.textContent = 'distance      = ' + distance + ' mm\ncurrent_state = ' + (state === 0 ? 'state_sleeping' : 'state_awake') +
         (naive ? '' : '\ntimer left    = ' + (state === 1 ? left.toFixed(1) + ' s' : '-')) + '\nposition      = ' + pos + '\nTimes it woke up or fell asleep: ' + flips;
       rows.forEach(function (x, i) { x.classList.toggle('on', state === 0 ? (i >= 3 && i < awakeFrom - 1) : (i >= awakeFrom && i < CODE.length - 2)); });
     }
-    box._sim = { pass: pass, hand: hand, info: info, flips: function () { return flips; } };
+    box._sim = { pass: pass, hand: hand, info: info, flips: function () { return flips; }, state: function () { return state; } };
     setInterval(function () { if (document.hidden) return; for (var k = 0; k < 4; k++) pass(); }, 40);
   }
 

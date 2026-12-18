@@ -110,3 +110,22 @@
 .seq-dot { fill: #c4392b; }
 .block-sim .sim-code { font-size: 0.72rem; margin: 0.5rem 0 0; }
 .blk-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.sd { width: 100%; height: auto; background: #fff; border: 1px solid #e3e1e8; border-radius: 4px; }
+.sd text { font: 15px system-ui, sans-serif; fill: #57545f; }
+.sd-state circle { fill: #fff; stroke: #57545f; stroke-width: 2; }
+.sd-state .sd-inner { fill: none; }
+.sd-state text { font-size: 17px; fill: #1d1c20; }
+.sd-state.on circle { fill: #ffe9a8; stroke: #b57900; stroke-width: 3; }
+.sd-state.on .sd-inner { fill: none; }
+.sd-arrow path, .sd-entry { fill: none; stroke: #8a8690; stroke-width: 1.6; }
+.sd-arrow.on path { stroke: #b57900; stroke-width: 3.5; }
+.sd-arrow.on text { fill: #1d1c20; font-weight: 600; }
+.sd-dot { fill: #1d1c20; }
+.sim-panels.with-diagram { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.sim-below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+.sim-below .sim-caption { grid-row: 1; }
+@media (max-width: 640px) { .sim-panels.with-diagram, .sim-below { grid-template-columns: minmax(0, 1fr); } .sim-below .sim-caption { grid-row: auto; } }
+.sd-big text { font-size: 20px; }
+.sd-big .sd-state text { font-size: 22px; }
+.creature-side { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.creature-side .sim-vars { flex: 1 1 16rem; }
